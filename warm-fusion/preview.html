@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-wf-intensity="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warm Fusion preview</title>
+<meta name="robots" content="noindex">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search), r = document.documentElement;
+    r.setAttribute("data-wf-intensity", q.get("intensity") === "subtle" ? "subtle" : "full");
+    if (q.get("theme") === "dark") { r.classList.add("dark"); r.setAttribute("data-theme", "dark"); }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600;700&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@500;600&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Doto:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/warm-fusion/tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; padding: 0; font-size: 14px; }
+  .pv { padding: var(--wf-sheet-gap, 0); }
+  .wf-sheet { width: 100%; margin: 0; }
+  [data-wf-intensity="full"] .pv { padding: 14px; }
+  .pv-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: var(--wf-bw) solid var(--wf-border); }
+  .pv-brand { display: flex; align-items: center; gap: 8px; font: var(--wf-w-disp) 14px/1 var(--wf-f-disp); letter-spacing: var(--wf-track-disp); color: var(--wf-ink); }
+  .wf-row { --wf-row-pad: 16px; }
+  [data-wf-intensity="subtle"] .wf-row { --wf-gutter: 34px; }
+  [data-wf-intensity="subtle"] .wf-row::before { padding-left: 8px; font-size: 9.5px; letter-spacing: .06em; }
+  [data-wf-intensity="full"] .wf-row { padding: 14px 0; margin: 0; }
+  .wf-row:last-child { border-bottom: 0; }
+  h1 { font-size: 26px; line-height: 1.08; color: var(--wf-ink); font-family: var(--wf-f-disp); font-weight: var(--wf-w-disp); letter-spacing: var(--wf-track-disp); }
+  [data-wf-intensity="subtle"] .wf-accent { font-weight: 800; letter-spacing: 0; }
+  p { color: var(--wf-ink-2); line-height: 1.55; margin-top: 8px; font-size: 14px; }
+  .lbl { font: var(--wf-tag-weight) 10.5px/1 var(--wf-f-mono); letter-spacing: var(--wf-tag-track); text-transform: uppercase; color: var(--wf-muted); display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .wf-btn { font-size: 13px; padding: 8px 16px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .wf-input, .wf-select { font-size: 13px; padding-top: 8px; padding-bottom: 8px; }
+  .wf-card { padding: 14px; }
+  .wf-card h3 { font-size: 15px; color: var(--wf-ink); font-family: var(--wf-f-disp); font-weight: var(--wf-w-disp); }
+  .wf-toast { margin-top: 10px; padding: 10px 14px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+  <div class="pv">
+    <div class="wf-sheet">
+      <div class="pv-bar">
+        <span class="pv-brand"><span class="wf-dot"></span>Warm Fusion</span>
+        <span class="tags"><span class="mono-tag mono-tag--terra">New</span><span class="mono-tag mono-tag--green">Live</span></span>
+      </div>
+      <div class="wf-rows">
+        <section class="wf-row">
+          <div class="lbl"><span class="wf-dot"></span>Specimen</div>
+          <h1>Build with a <span class="wf-accent">designer's</span> eye.</h1>
+          <p>The same system at two volumes. Tokens change, components stay the same.</p>
+          <div class="btns">
+            <button class="wf-btn" type="button">Start building</button>
+            <button class="wf-btn wf-btn--secondary" type="button">See the work</button>
+          </div>
+        </section>
+        <section class="wf-row">
+          <div class="two">
+            <input class="wf-input" placeholder="Your email" aria-label="Your email">
+            <select class="wf-select" aria-label="Cohort"><option>Cohort 2</option></select>
+          </div>
+          <div class="wf-card" style="margin-top:10px;">
+            <h3>Ruled rows, quiet edges</h3>
+            <p style="margin-top:4px;">Cards, tags and inputs stay flat in Subtle.</p>
+          </div>
+          <div class="wf-toast wf-toast--success">
+            <span class="wf-toast__meta">Saved</span>
+            <span class="wf-toast__body">Your project is on the board.</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

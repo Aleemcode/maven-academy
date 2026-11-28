@@ -13,11 +13,19 @@
   <meta property="og:url" content="https://www.mavenbuilderacademy.com.ng/warm-fusion" />
   <link rel="canonical" href="https://www.mavenbuilderacademy.com.ng/warm-fusion" />
   <script src="/assets/site-config.js"></script>
+  <script>
+    /* Warm Fusion intensity: Full (default) or Subtle. Applied before paint. */
+    (function () {
+      var m = "full";
+      try { if (localStorage.getItem("wf-intensity") === "subtle") m = "subtle"; } catch (e) {}
+      document.documentElement.setAttribute("data-wf-intensity", m);
+    })();
+  </script>
 
   <!-- Google & Web Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Cinzel:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Cinzel:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@500;600&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Doto:wght@700;800&display=swap" rel="stylesheet" />
 
   <!-- Official Icon Family: Phosphor Icons -->
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -133,6 +141,96 @@
       --wf-dur: 200ms;
       --wf-dur-fast: 120ms;
       --wf-ease: cubic-bezier(.2,.7,.3,1);
+
+      /* — Intensity hooks (Full values; the Subtle layer overrides them) — */
+      --wf-hairline: var(--wf-border);
+      --wf-edge: var(--wf-border);
+      --wf-bw-strong: var(--wf-bw);
+      --wf-shadow-xs: 2px 2px 0 var(--wf-border);
+      --wf-f-accent: var(--wf-f-disp);
+      --wf-accent-ink: inherit;
+      --wf-terra-display: var(--wf-terra-text, var(--wf-terra));
+      --wf-w-disp: 800;
+      --wf-w-ui: 700;
+      --wf-track-disp: -0.025em;
+      --wf-btn-bg: var(--wf-terra);
+      --wf-btn-ink: var(--wf-on-terra, #FFFFFF);
+      --wf-btn-edge: var(--wf-border);
+      --wf-btn-radius: var(--wf-r-pill);
+      --wf-btn-font: var(--wf-f-disp);
+      --wf-btn-weight: 700;
+      --wf-btn-shadow: var(--wf-shadow);
+      --wf-btn-shadow-sm: var(--wf-shadow-sm);
+      --wf-btn-shadow-hover: var(--wf-shadow-lg);
+      --wf-btn-lift: translate(-1.5px, -1.5px);
+      --wf-btn-press: translate(2px, 2px);
+      --wf-btn-shadow-press: 2px 2px 0 var(--wf-border);
+      --wf-btn2-bg: var(--wf-surface);
+      --wf-btn2-ink: var(--wf-ink);
+      --wf-btn2-edge: var(--wf-border);
+      --wf-btn2-bw: var(--wf-bw);
+      --wf-btn2-shadow: var(--wf-shadow);
+      --wf-btn2-shadow-sm: var(--wf-shadow-sm);
+      --wf-btn2-shadow-hover: var(--wf-shadow-lg);
+      --wf-btn2-lift: translate(-1.5px, -1.5px);
+      --wf-tag-radius: var(--wf-r-pill);
+      --wf-tag-bw: var(--wf-bw-thin);
+      --wf-tag-size: 11px;
+      --wf-tag-weight: 700;
+      --wf-tag-track: 0.08em;
+      --wf-tag-ink: var(--wf-ink);
+      --wf-dialog-radius: var(--wf-r-xl);
+      --wf-dialog-edge: var(--wf-border);
+      --wf-dialog-bw: var(--wf-bw);
+      --wf-dialog-shadow: var(--wf-shadow-lg);
+      --wf-dialog-from: scale(0.95) translateY(12px);
+      --wf-nav-radius: 0;
+      --wf-nav-shadow: none;
+      --wf-sheet-bg: transparent;
+      --wf-sheet-border: 0 solid transparent;
+      --wf-sheet-radius: 0;
+      --wf-sheet-shadow: none;
+      --wf-sheet-gap: 0px;
+      --wf-page-bg: var(--wf-ground);
+      --wf-flare: none;
+      --wf-gutter: 0px;
+      --wf-gutter-num: none;
+      --wf-row-pad: 0px;
+      --wf-row-gap: 48px;
+      --wf-list-divider: var(--wf-bw-thin) solid var(--wf-border);
+      --wf-notch: none;
+      --wf-enter: none;
+      --wf-sheet-max: none;
+      --wf-on-green: #FFFFFF;
+      --wf-on-danger: #FFFFFF;
+      --wf-on-gold: var(--slate-12);
+      --wf-scrim: rgba(0, 18, 48, 0.6);
+      --wf-chip-active-bg: var(--wf-terra);
+      --wf-chip-active-ink: var(--wf-on-terra, #FFFFFF);
+      --wf-quote-rule: 6px solid var(--wf-terra);
+      --wf-traffic-1: #FB5707;
+      --wf-traffic-2: #FFCB66;
+      --wf-traffic-3: #1BC67F;
+      --wf-input-radius: var(--wf-r-pill);
+      --wf-toast-success-bg: #E1F8EC;
+      --wf-toast-success-ink: #006634;
+      --wf-toast-caution-bg: #FFF8E8;
+      --wf-toast-caution-ink: #916100;
+      --wf-toast-error-bg: #FFEBE1;
+      --wf-toast-error-ink: #9F1239;
+      --wf-toast-info-bg: #EEF4FF;
+      --wf-toast-info-ink: #0A2D6E;
+      --wf-input-error-bg: #FFF5F5;
+      --wf-input-success-bg: #F4FDF8;
+      --wf-spring-ui: 200ms cubic-bezier(.2,.7,.3,1);
+      --wf-spring-page: 200ms cubic-bezier(.2,.7,.3,1);
+      --wf-content-pad: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 56px);
+      --wf-section-pb: 52px;
+      --wf-active-ink: var(--wf-terra-text, var(--wf-terra));
+      --wf-fab-shadow: var(--wf-shadow-lg);
+      --wf-flare-h: 0px;
+      --wf-content-max: 1040px;
+      --wf-row-measure: none;
     }
 
     /* Soft Ambiance Dark Mode (Retains Warm Ambiance with Soft Luminous Alpha Borders) */
@@ -174,7 +272,7 @@
       -webkit-text-size-adjust: 100%;
     }
     body {
-      background: var(--wf-ground);
+      background: var(--wf-page-bg);
       color: var(--wf-ink);
       font-family: var(--wf-f-body);
       font-size: 15.5px;
@@ -213,21 +311,21 @@
       flex-shrink: 0;
     }
     .wf-logo__badge {
-      background: var(--wf-terra);
-      color: var(--wf-on-terra, #FFFFFF);
+      background: var(--wf-chip-active-bg);
+      color: var(--wf-chip-active-ink);
       font-family: var(--wf-f-disp);
-      font-weight: 800;
+      font-weight: var(--wf-w-disp);
       font-size: 13px;
       padding: 4px 9px;
       border-radius: var(--wf-r-sm);
       border: var(--wf-bw-thin) solid var(--wf-border);
-      box-shadow: 2px 2px 0 var(--wf-border);
+      box-shadow: var(--wf-shadow-xs);
     }
     .wf-logo__title {
       font-family: var(--wf-f-disp);
-      font-weight: 800;
+      font-weight: var(--wf-w-disp);
       font-size: 17.5px;
-      letter-spacing: -0.02em;
+      letter-spacing: var(--wf-track-disp);
       white-space: nowrap;
     }
 
@@ -238,11 +336,11 @@
       gap: 8px;
       background: var(--wf-surface);
       border: var(--wf-bw-thin) solid var(--wf-border);
-      border-radius: var(--wf-r-pill);
+      border-radius: var(--wf-input-radius);
       padding: 7px 14px;
       width: 100%;
       max-width: 360px;
-      box-shadow: 2px 2px 0 var(--wf-border);
+      box-shadow: var(--wf-shadow-xs);
       position: relative;
     }
     .wf-search-box input {
@@ -314,9 +412,9 @@
     .sidebar-heading {
       font-family: var(--wf-f-disp);
       font-size: 11px;
-      font-weight: 800;
+      font-weight: var(--wf-w-ui);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: var(--wf-tag-track);
       color: var(--wf-muted);
       padding: 6px 10px;
       display: flex;
@@ -331,10 +429,11 @@
       padding: 7px 10px;
       font-family: var(--wf-f-disp);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: var(--wf-w-ui);
       color: var(--wf-ink);
       text-decoration: none;
       border-radius: var(--wf-r-sm);
+      position: relative;
       border: 1px solid transparent;
       transition: all 0.15s;
       white-space: nowrap !important;
@@ -354,8 +453,14 @@
     .sidebar-link.active {
       background: var(--wf-surface);
       border-color: var(--wf-border);
-      box-shadow: 2px 2px 0 var(--wf-border);
-      color: var(--wf-terra-text, var(--wf-terra));
+      box-shadow: var(--wf-shadow-xs);
+      color: var(--wf-active-ink);
+    }
+    /* Subtle: the active item gets a small orange notch instead of colour */
+    .sidebar-link.active::before {
+      content: ""; display: var(--wf-notch);
+      position: absolute; left: -1px; top: 50%; width: 4px; height: 12px;
+      background: var(--wf-terra); transform: translateY(-50%);
     }
     .sidebar-link__tag {
       font-family: var(--wf-f-mono);
@@ -372,28 +477,44 @@
 
     /* Main Content Area */
     .portal-content {
-      padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 56px);
-      max-width: 1040px;
+      padding: var(--wf-content-pad);
+      max-width: var(--wf-content-max);
+      counter-reset: wf-row;
       min-width: 0;
     }
 
     /* Content Typography & Sections */
     .doc-section {
-      padding-bottom: 52px;
-      margin-bottom: 48px;
+      position: relative;
+      counter-increment: wf-row;
+      padding: var(--wf-row-pad) var(--wf-row-pad) var(--wf-section-pb) calc(var(--wf-gutter) + var(--wf-row-pad));
+      margin-bottom: var(--wf-row-gap);
       border-bottom: var(--wf-bw) solid var(--wf-border);
+    }
+    /* Ruled rows: numbered gutter (zero-width in Full) */
+    .doc-section::before {
+      content: counter(wf-row, decimal-leading-zero);
+      display: var(--wf-gutter-num);
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: var(--wf-gutter);
+      padding: calc(var(--wf-row-pad) + 4px) 0 0 18px;
+      border-right: 1px solid var(--wf-hairline);
+      font: 500 10.5px/1 var(--wf-f-mono);
+      letter-spacing: 0.12em;
+      color: var(--wf-muted);
     }
     .doc-section:last-child {
       border-bottom: none;
       margin-bottom: 0;
-      padding-bottom: 24px;
+      padding-bottom: max(24px, var(--wf-row-pad));
     }
     .doc-tag { margin-bottom: 12px; }
+    .doc-section > * { max-width: var(--wf-row-measure); }
     .doc-title {
       font-family: var(--wf-f-disp);
       font-size: clamp(24px, 4vw, 38px);
-      font-weight: 800;
-      letter-spacing: -0.025em;
+      font-weight: var(--wf-w-disp);
+      letter-spacing: var(--wf-track-disp);
       line-height: 1.15;
       color: var(--wf-ink);
       margin-bottom: 12px;
@@ -409,7 +530,8 @@
     .doc-h3 {
       font-family: var(--wf-f-disp);
       font-size: 19px;
-      font-weight: 800;
+      font-weight: var(--wf-w-disp);
+      letter-spacing: var(--wf-track-disp);
       color: var(--wf-ink);
       margin: 26px 0 10px;
     }
@@ -424,7 +546,7 @@
     .manifesto-box {
       background: var(--wf-ground-2);
       border: var(--wf-bw) solid var(--wf-border);
-      border-left: 6px solid var(--wf-terra);
+      border-left: var(--wf-quote-rule);
       border-radius: var(--wf-r-md);
       padding: 20px 24px;
       margin: 20px 0;
@@ -432,7 +554,7 @@
     }
     .manifesto-box__title {
       font-family: var(--wf-f-disp);
-      font-weight: 800;
+      font-weight: var(--wf-w-disp);
       font-size: 16px;
       color: var(--wf-ink);
       margin-bottom: 10px;
@@ -474,53 +596,62 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-family: var(--wf-f-disp);
-      font-weight: 700;
+      font-family: var(--wf-btn-font);
+      font-weight: var(--wf-btn-weight);
       font-size: 14px;
       padding: 9px 20px;
-      border-radius: var(--wf-r-pill);
-      border: var(--wf-bw) solid var(--wf-border);
-      background: var(--wf-terra);
-      color: var(--wf-on-terra, #FFFFFF);
+      border-radius: var(--wf-btn-radius);
+      border: var(--wf-bw-strong) solid var(--wf-btn-edge);
+      background: var(--wf-btn-bg);
+      color: var(--wf-btn-ink);
       text-decoration: none;
-      box-shadow: var(--wf-shadow);
+      box-shadow: var(--wf-btn-shadow);
       cursor: pointer;
       white-space: nowrap !important;
       user-select: none;
       transition: transform var(--wf-dur) var(--wf-ease), box-shadow var(--wf-dur) var(--wf-ease), background var(--wf-dur), border-color var(--wf-dur);
     }
     .wf-btn:hover {
-      transform: translate(-1.5px, -1.5px);
-      box-shadow: var(--wf-shadow-lg);
+      transform: var(--wf-btn-lift);
+      box-shadow: var(--wf-btn-shadow-hover);
     }
     .wf-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 var(--wf-border);
+      transform: var(--wf-btn-press);
+      box-shadow: var(--wf-btn-shadow-press);
     }
     .wf-btn--secondary {
-      background: var(--wf-surface);
-      color: var(--wf-ink);
+      background: var(--wf-btn2-bg);
+      color: var(--wf-btn2-ink);
+      border: var(--wf-btn2-bw) solid var(--wf-btn2-edge);
+      box-shadow: var(--wf-btn2-shadow);
+    }
+    .wf-btn--secondary:hover {
+      transform: var(--wf-btn2-lift);
+      box-shadow: var(--wf-btn2-shadow-hover);
     }
     .wf-btn--gold {
       background: var(--wf-gold);
-      color: var(--slate-12);
+      color: var(--wf-on-gold);
     }
     .wf-btn--green {
       background: var(--wf-green);
-      color: #FFFFFF;
+      color: var(--wf-on-green);
     }
     .wf-btn--danger {
       background: var(--wf-danger);
-      color: #FFFFFF;
+      color: var(--wf-on-danger);
     }
     .wf-btn--danger:hover {
-      background: #BE123C;
+      filter: brightness(0.92);
     }
     .wf-btn--sm {
       padding: 6px 14px;
       font-size: 12.5px;
-      box-shadow: var(--wf-shadow-sm);
+      box-shadow: var(--wf-btn-shadow-sm);
     }
+    .wf-btn--secondary.wf-btn--sm { box-shadow: var(--wf-btn2-shadow-sm); }
+    /* Flat (non-primary) buttons stay flat in Subtle */
+    .wf-btn--gold, .wf-btn--green, .wf-btn--danger { border-color: var(--wf-btn2-edge); }
 
     /* Badges & Monospace Tags */
     .mono-tag {
@@ -528,23 +659,23 @@
       align-items: center;
       gap: 6px;
       font-family: var(--wf-f-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: var(--wf-tag-size);
+      font-weight: var(--wf-tag-weight);
+      letter-spacing: var(--wf-tag-track);
       text-transform: uppercase;
       padding: 4px 11px;
-      border-radius: var(--wf-r-pill);
-      border: var(--wf-bw-thin) solid var(--wf-border);
+      border-radius: var(--wf-tag-radius);
+      border: var(--wf-tag-bw) solid var(--wf-border);
       background: var(--wf-surface);
-      color: var(--wf-ink);
+      color: var(--wf-tag-ink);
       white-space: nowrap !important;
     }
     .mono-tag--terra { background: var(--wf-terra-tint); color: var(--wf-terra-text, var(--wf-terra)); }
-    .mono-tag--green { background: var(--wf-green-tint); color: var(--wf-green); }
+    .mono-tag--green { background: var(--wf-green-tint); color: var(--wf-tag-green, var(--wf-green)); }
     .mono-tag--gold { background: var(--wf-gold-tint); color: var(--amber-11); }
     .mono-tag--blue { background: var(--wf-blue-tint); color: var(--wf-blue-text, var(--blue-9)); }
-    html.dark .mono-tag--terra, html.dark .sidebar-link.active { color: var(--wf-terra); }
-    html.dark .mono-tag--blue { color: var(--blue-9); }
+    html.dark:not([data-wf-intensity="subtle"]) .mono-tag--terra, html.dark:not([data-wf-intensity="subtle"]) .sidebar-link.active { color: var(--wf-terra); }
+    html.dark:not([data-wf-intensity="subtle"]) .mono-tag--blue { color: var(--blue-9); }
 
     /* Toast Cards */
     .wf-toast {
@@ -584,9 +715,10 @@
     .wf-toast--error .wf-toast__meta { color: var(--wf-danger); }
     .wf-toast--info { background: linear-gradient(var(--wf-blue-tint), var(--wf-blue-tint)), var(--wf-surface); }
     .wf-toast--info .wf-toast__meta { color: var(--wf-blue-text, var(--blue-9)); }
-    html.dark .wf-toast--info .wf-toast__meta { color: var(--blue-9); }
+    html.dark:not([data-wf-intensity="subtle"]) .wf-toast--info .wf-toast__meta { color: var(--blue-9); }
     /* caution's dark-brown meta is low-contrast on the dark toast — use bright gold in dark mode */
-    .dark .wf-toast--caution .wf-toast__meta, [data-theme="dark"] .wf-toast--caution .wf-toast__meta { color: var(--wf-gold); }
+    html.dark:not([data-wf-intensity="subtle"]) .wf-toast--caution .wf-toast__meta { color: var(--wf-gold); }
+    [data-wf-intensity="subtle"] .wf-toast--caution .wf-toast__meta { color: var(--wf-terra-text); }
 
     /* Form Inputs */
     .wf-input {
@@ -617,7 +749,7 @@
       border: var(--wf-bw) solid var(--wf-border);
       border-radius: var(--wf-r-md);
       background-color: var(--wf-surface);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23FB5707' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-image: var(--wf-chevron, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23FB5707' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"));
       background-repeat: no-repeat;
       background-position: calc(100% - 16px) center;
       background-size: 16px;
@@ -674,9 +806,9 @@
       border: 1px solid var(--wf-border);
       display: inline-block;
     }
-    .terminal-dot--red { background: #FB5707; }
-    .terminal-dot--yellow { background: #FFCB66; }
-    .terminal-dot--green { background: #1BC67F; }
+    .terminal-dot--red { background: var(--wf-traffic-1); }
+    .terminal-dot--yellow { background: var(--wf-traffic-2); }
+    .terminal-dot--green { background: var(--wf-traffic-3); }
 
     .terminal-tabs {
       display: flex;
@@ -688,7 +820,7 @@
       font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
-      border-radius: var(--wf-r-pill);
+      border-radius: var(--wf-tag-radius);
       background: var(--wf-ground);
       color: var(--wf-ink);
       border: var(--wf-bw-thin) solid var(--wf-border);
@@ -696,9 +828,9 @@
       transition: all 0.15s;
     }
     .terminal-tab.active {
-      background: var(--wf-terra);
-      color: var(--wf-on-terra, #FFFFFF);
-      box-shadow: 2px 2px 0 var(--wf-border);
+      background: var(--wf-chip-active-bg);
+      color: var(--wf-chip-active-ink);
+      box-shadow: var(--wf-shadow-xs);
     }
     .terminal-code {
       background: var(--wf-code-bg, #001230);
@@ -718,7 +850,7 @@
     .wf-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 18, 48, 0.6);
+      background: var(--wf-scrim);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       z-index: 1050;
@@ -736,16 +868,16 @@
     }
     .wf-modal-dialog {
       background: var(--wf-surface);
-      border: var(--wf-bw) solid var(--wf-border);
-      border-radius: var(--wf-r-xl);
-      box-shadow: var(--wf-shadow-lg);
+      border: var(--wf-dialog-bw) solid var(--wf-dialog-edge);
+      border-radius: var(--wf-dialog-radius);
+      box-shadow: var(--wf-dialog-shadow);
       width: 100%;
       max-width: 640px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 24px 28px;
-      transform: scale(0.95) translateY(12px);
-      transition: transform var(--wf-dur) var(--wf-ease);
+      transform: var(--wf-dialog-from);
+      transition: transform var(--wf-spring-ui);
       -webkit-overflow-scrolling: touch;
       position: relative;
     }
@@ -785,15 +917,15 @@
       bottom: max(20px, env(safe-area-inset-bottom, 20px));
       right: 20px;
       z-index: 990;
-      background: var(--wf-terra);
-      color: var(--wf-on-terra, #FFFFFF);
-      border: var(--wf-bw) solid var(--wf-border);
-      border-radius: var(--wf-r-pill);
+      background: var(--wf-btn-bg);
+      color: var(--wf-btn-ink);
+      border: var(--wf-bw-strong) solid var(--wf-edge);
+      border-radius: var(--wf-btn-radius);
       padding: 12px 20px;
-      font-family: var(--wf-f-disp);
-      font-weight: 800;
+      font-family: var(--wf-btn-font);
+      font-weight: var(--wf-btn-weight);
       font-size: 14px;
-      box-shadow: var(--wf-shadow-lg);
+      box-shadow: var(--wf-fab-shadow);
       cursor: pointer;
       align-items: center;
       gap: 8px;
@@ -813,8 +945,8 @@
       .wf-modal-dialog {
         max-width: 100%;
         border-bottom: none;
-        border-radius: var(--wf-r-xl) var(--wf-r-xl) 0 0;
-        box-shadow: 0 -6px 0 var(--wf-border);
+        border-radius: var(--wf-dialog-radius) var(--wf-dialog-radius) 0 0;
+        box-shadow: 0 -6px 0 var(--wf-dialog-edge);
         transform: translateY(100%);
         padding: 20px 20px max(24px, env(safe-area-inset-bottom, 24px));
       }
@@ -829,6 +961,287 @@
         opacity: 0.35;
       }
       .toast-container { right: 16px; left: 16px; bottom: 16px; max-width: none; width: auto; }
+    }
+
+    /* ============================================================
+       WARM FUSION SUBTLE: the same system at a lower volume.
+       A token layer only. Turn it on with <html data-wf-intensity="subtle">.
+       Same orange, same warmth, same hard edges, used quietly.
+       ============================================================ */
+    [data-wf-intensity="subtle"] {
+      --wf-ground: #F4F3EF;
+      --wf-ground-2: #ECEAE4;
+      --wf-surface: #FFFFFF;
+      --wf-hairline: #DDDAD2;
+      --wf-edge: #141414;
+      --wf-border: var(--wf-hairline);
+      --wf-ink: #141414;
+      --wf-ink-2: #57544E;
+      --wf-muted: #6A665E;
+      --wf-forest: #121212;
+      --wf-pine: #121212;
+      --wf-ink-inv: #F2F0EA;
+      --wf-ink-inv-2: #A7A39B;
+      --wf-code-bg: #121212;
+      --wf-terra: #FB5707;
+      --wf-terra-deep: #D94600;
+      --wf-terra-display: #D94600;
+      --wf-terra-text: #B83B00;
+      --wf-terra-tint: #FCE4D6;
+      --wf-on-terra: #141414;
+      --wf-green: #1E7445;
+      --wf-green-dark: #1E7445;
+      --wf-green-tint: #ECEAE4;
+      --wf-gold: #ECEAE4;
+      --wf-gold-dark: #57544E;
+      --wf-gold-tint: #ECEAE4;
+      --amber-11: #57544E;
+      --wf-blue: #57544E;
+      --wf-blue-text: #57544E;
+      --wf-blue-tint: #ECEAE4;
+      --blue-9: #57544E;
+      --wf-danger: #B42318;
+      --wf-danger-tint: #FBE5E2;
+      --wf-lime: #ECEAE4;
+      --wf-sky: #ECEAE4;
+      --wf-pink: #ECEAE4;
+      --wf-peach: #FCE4D6;
+      --wf-bw: 1px;
+      --wf-bw-thin: 1px;
+      --wf-bw-strong: 1.5px;
+      --wf-shadow: none;
+      --wf-shadow-sm: none;
+      --wf-shadow-lg: none;
+      --wf-shadow-xs: none;
+      --wf-r-xl: 8px;
+      --wf-r-lg: 6px;
+      --wf-r-md: 4px;
+      --wf-r-sm: 3px;
+      --wf-f-disp: "Space Grotesk", -apple-system, sans-serif;
+      --wf-f-body: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+      --wf-f-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+      --wf-f-accent: "Doto", "Geist Mono", monospace;
+      --wf-accent-ink: var(--wf-terra-display);
+      --wf-w-disp: 500;
+      --wf-w-ui: 500;
+      --wf-track-disp: -0.03em;
+      --wf-btn-bg: var(--wf-ink);
+      --wf-btn-ink: var(--wf-ground);
+      --wf-btn-edge: var(--wf-ink);
+      --wf-btn-radius: 2px;
+      --wf-btn-font: var(--wf-f-body);
+      --wf-btn-weight: 500;
+      --wf-btn-shadow: none;
+      --wf-btn-shadow-sm: none;
+      --wf-btn-shadow-hover: 4px 4px 0 var(--wf-terra);
+      --wf-btn-lift: translateY(-2px);
+      --wf-btn-press: translateY(0);
+      --wf-btn-shadow-press: none;
+      --wf-btn2-bg: var(--wf-surface);
+      --wf-btn2-ink: var(--wf-ink);
+      --wf-btn2-edge: var(--wf-hairline);
+      --wf-btn2-bw: 1px;
+      --wf-btn2-shadow: none;
+      --wf-btn2-shadow-sm: none;
+      --wf-btn2-shadow-hover: none;
+      --wf-btn2-lift: none;
+      --wf-tag-radius: 2px;
+      --wf-tag-bw: 1px;
+      --wf-tag-size: 10.5px;
+      --wf-tag-weight: 500;
+      --wf-tag-track: 0.12em;
+      --wf-tag-ink: var(--wf-muted);
+      --wf-dialog-radius: 8px;
+      --wf-dialog-edge: var(--wf-edge);
+      --wf-dialog-bw: 1.5px;
+      --wf-dialog-shadow: 6px 6px 0 var(--wf-edge);
+      --wf-dialog-from: scale(0.97);
+      --wf-nav-radius: 4px;
+      --wf-nav-shadow: 4px 4px 0 var(--wf-edge);
+      --wf-sheet-bg: var(--wf-ground);
+      --wf-sheet-border: 1.5px solid var(--wf-edge);
+      --wf-sheet-radius: 6px;
+      --wf-sheet-shadow: 6px 6px 0 var(--wf-edge);
+      --wf-sheet-gap: 28px;
+      --wf-page-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 10% 0%, #EBA67F 0%, transparent 55%), #E2611B;
+      --wf-flare: radial-gradient(40% 60% at 25% 100%, rgba(251,87,7,.55), transparent 70%), radial-gradient(35% 55% at 60% 100%, rgba(255,190,150,.6), transparent 70%), radial-gradient(30% 50% at 85% 100%, rgba(214,40,20,.45), transparent 70%);
+      --wf-gutter: 76px;
+      --wf-gutter-num: block;
+      --wf-row-pad: 40px;
+      --wf-row-gap: 0px;
+      --wf-list-divider: 1px dashed var(--wf-hairline);
+      --wf-notch: block;
+      --wf-dur: 220ms;
+      --wf-dur-fast: 140ms;
+      --wf-ease: cubic-bezier(.22,1,.36,1);
+      --wf-spring-ui: 260ms cubic-bezier(.22,1,.36,1);
+      --wf-spring-page: 420ms cubic-bezier(.16,1,.3,1);
+      --wf-enter: wf-enter var(--wf-spring-page) both;
+      --wf-sheet-max: 1400px;
+      --slate-12: #141414;
+      --wf-scrim: rgba(20, 20, 20, 0.45);
+      --wf-chip-active-bg: var(--wf-ink);
+      --wf-chip-active-ink: var(--wf-ground);
+      --wf-quote-rule: 2px solid var(--wf-edge);
+      --wf-traffic-1: #FB5707;
+      --wf-traffic-2: var(--wf-hairline);
+      --wf-traffic-3: var(--wf-hairline);
+      --wf-input-radius: 3px;
+      --wf-tag-green: var(--wf-ink-2);
+      --wf-on-gold: var(--wf-ink);
+      --wf-toast-success-bg: var(--wf-surface);
+      --wf-toast-success-ink: var(--wf-green);
+      --wf-toast-caution-bg: var(--wf-surface);
+      --wf-toast-caution-ink: var(--wf-terra-text);
+      --wf-toast-error-bg: var(--wf-surface);
+      --wf-toast-error-ink: var(--wf-danger);
+      --wf-toast-info-bg: var(--wf-surface);
+      --wf-toast-info-ink: var(--wf-ink-2);
+      --wf-input-error-bg: var(--wf-surface);
+      --wf-input-success-bg: var(--wf-surface);
+      --wf-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      --wf-content-pad: 0;
+      --wf-section-pb: var(--wf-row-pad);
+      --wf-active-ink: var(--wf-ink);
+      --wf-fab-shadow: var(--wf-nav-shadow);
+      --wf-flare-h: 200px;
+      --wf-content-max: none;
+      --wf-row-measure: 960px;
+      --wf-code-accent: var(--wf-terra-text);
+    }
+
+    [data-wf-intensity="subtle"].dark,
+    [data-wf-intensity="subtle"][data-theme="dark"],
+    .dark [data-wf-intensity="subtle"],
+    [data-theme="dark"] [data-wf-intensity="subtle"] {
+      --wf-ground: #151515;
+      --wf-ground-2: #1F1F1F;
+      --wf-surface: #1C1C1C;
+      --wf-hairline: #2A2A2A;
+      --wf-edge: #000000;
+      --wf-border: var(--wf-hairline);
+      --wf-ink: #F2F0EA;
+      --wf-ink-2: #A7A39B;
+      --wf-muted: #908C84;
+      --wf-forest: #0D0D0D;
+      --wf-code-bg: #0D0D0D;
+      --wf-terra-deep: #FF7A33;
+      --wf-terra-display: #FF7A33;
+      --wf-terra-text: #FF7A33;
+      --wf-terra-tint: #3A1A08;
+      --wf-on-terra: #151515;
+      --wf-green: #4CC38A;
+      --wf-green-dark: #4CC38A;
+      --wf-green-tint: #1F1F1F;
+      --wf-gold: #1F1F1F;
+      --wf-gold-dark: #A7A39B;
+      --wf-gold-tint: #1F1F1F;
+      --amber-11: #A7A39B;
+      --wf-blue: #A7A39B;
+      --wf-blue-text: #A7A39B;
+      --wf-blue-tint: #1F1F1F;
+      --blue-9: #A7A39B;
+      --wf-danger: #FF6B5B;
+      --wf-danger-tint: #3A1512;
+      --wf-lime: #1F1F1F;
+      --wf-sky: #1F1F1F;
+      --wf-pink: #1F1F1F;
+      --wf-peach: #3A1A08;
+      --wf-shadow: none;
+      --wf-shadow-sm: none;
+      --wf-shadow-lg: none;
+      --wf-btn-bg: var(--wf-ink);
+      --wf-btn-ink: #151515;
+      --wf-btn-edge: var(--wf-ink);
+      --slate-12: #F2F0EA;
+      --wf-on-green: #151515;
+      --wf-on-danger: #151515;
+      --wf-scrim: rgba(0, 0, 0, 0.6);
+      --wf-chip-active-ink: #151515;
+      --wf-page-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 10% 0%, #6B2A0C 0%, transparent 60%), #2A1206;
+      --wf-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F2F0EA' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    }
+
+    @keyframes wf-enter {
+      from { opacity: 0; transform: translateY(28px); filter: blur(4px); }
+      to   { opacity: 1; transform: none; filter: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-wf-intensity="subtle"] { --wf-enter: none; --wf-dialog-from: none; --wf-btn-lift: none; }
+    }
+
+    /* ===== Intensity-aware layout pieces ===== */
+    .wf-sheet {
+      width: calc(100% - 2 * var(--wf-sheet-gap));
+      max-width: var(--wf-sheet-max);
+      margin: var(--wf-sheet-gap) auto;
+      background: var(--wf-sheet-bg);
+      border: var(--wf-sheet-border);
+      border-radius: var(--wf-sheet-radius);
+      box-shadow: var(--wf-sheet-shadow);
+      overflow: clip;
+    }
+    .wf-flare {
+      height: var(--wf-flare-h);
+      background: var(--wf-flare);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 75%);
+              mask-image: linear-gradient(to bottom, transparent, #000 75%);
+      margin-top: calc(-1 * var(--wf-sheet-gap));
+      pointer-events: none;
+    }
+    .wf-accent { font-family: var(--wf-f-accent); color: var(--wf-accent-ink); }
+    [data-wf-intensity="subtle"] .wf-accent { font-weight: 800; letter-spacing: 0; }
+    .wf-enter > * { animation: var(--wf-enter); }
+    .wf-enter > *:nth-child(2) { animation-delay: 30ms; }
+    .wf-enter > *:nth-child(3) { animation-delay: 60ms; }
+    .wf-enter > *:nth-child(4) { animation-delay: 90ms; }
+    .wf-enter > *:nth-child(n+5) { animation-delay: 120ms; }
+
+    /* Intensity switch: Full / Subtle */
+    .wf-seg {
+      display: inline-flex; align-items: stretch;
+      border: var(--wf-bw-thin) solid var(--wf-border);
+      border-radius: var(--wf-tag-radius);
+      background: var(--wf-surface);
+      padding: 2px; gap: 2px;
+      box-shadow: var(--wf-shadow-xs);
+    }
+    .wf-seg__label {
+      align-self: center; padding: 0 6px 0 8px;
+      font: var(--wf-tag-weight) 10.5px/1 var(--wf-f-mono);
+      letter-spacing: var(--wf-tag-track); text-transform: uppercase; color: var(--wf-muted);
+    }
+    .wf-seg button {
+      font: var(--wf-w-ui) 12px/1 var(--wf-f-mono);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      min-height: 30px; padding: 0 11px;
+      border: 0; border-radius: calc(var(--wf-tag-radius) - 1px);
+      background: transparent; color: var(--wf-ink-2); cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--wf-dur-fast), color var(--wf-dur-fast);
+    }
+    .wf-seg button:hover { color: var(--wf-ink); }
+    .wf-seg button[aria-pressed="true"] { background: var(--wf-chip-active-bg); color: var(--wf-chip-active-ink); }
+    .wf-seg button:focus-visible { outline: 2px solid var(--wf-terra); outline-offset: 2px; }
+    @media (max-width: 680px) {
+      .wf-topbar .wf-seg { display: none; }
+      [data-wf-intensity="subtle"] { --wf-gutter: 34px; --wf-row-pad: 20px; --wf-sheet-gap: 10px; --wf-tag-track: 0.06em; }
+      .doc-section::before { padding-left: 7px; font-size: 9.5px; letter-spacing: 0.06em; }
+    }
+
+    /* Intensity docs: side-by-side preview */
+    .wf-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 18px 0 8px; }
+    .wf-compare__pane { min-width: 0; }
+    .wf-compare__cap { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font: var(--wf-tag-weight) 11px/1 var(--wf-f-mono); letter-spacing: var(--wf-tag-track); text-transform: uppercase; color: var(--wf-muted); }
+    .wf-compare iframe { display: block; width: 100%; height: 430px; border: var(--wf-bw-thin) solid var(--wf-border); border-radius: var(--wf-r-md); background: var(--wf-ground); }
+    .wf-rules { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 14px; }
+    .wf-rules th, .wf-rules td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: var(--wf-list-divider); }
+    .wf-rules th { font: var(--wf-tag-weight) 10.5px/1.2 var(--wf-f-mono); letter-spacing: var(--wf-tag-track); text-transform: uppercase; color: var(--wf-muted); }
+    .wf-rules td:first-child { font-weight: var(--wf-w-ui); color: var(--wf-ink); white-space: nowrap; }
+    .wf-rules td { color: var(--wf-ink-2); }
+    @media (prefers-reduced-motion: reduce) {
+      .wf-enter > * { animation: none; }
+      .wf-btn, .wf-modal-dialog, .wf-seg button { transition: none; }
     }
 
     /* === Launch audit: kill horizontal overflow + phone topbar === */
@@ -855,6 +1268,8 @@
 </head>
 <body>
 
+  <!-- One content sheet: invisible in Full, framed in Subtle -->
+  <div class="wf-sheet">
   <!-- Top Navigation Bar -->
   <nav class="wf-topbar">
     <div class="wf-topbar__inner">
@@ -874,6 +1289,7 @@
       </div>
 
       <div class="wf-topbar__actions">
+        <div class="wf-seg" role="group" aria-label="Warm Fusion intensity" data-wf-seg="topbar"><span class="wf-seg__label">Intensity</span><button type="button" data-intensity="full" aria-pressed="true" onclick="setIntensity('full')">Full</button><button type="button" data-intensity="subtle" aria-pressed="false" onclick="setIntensity('subtle')">Subtle</button></div>
         <a href="/#price" data-register class="wf-btn wf-btn--sm wf-btn--secondary mab-cta">
           <i class="ph-bold ph-graduation-cap"></i>
           <span class="mab-cta__long">Learn to build with it</span><span class="mab-cta__short">Join</span>
@@ -922,6 +1338,10 @@
         </a>
         <a href="#typography" class="sidebar-link">
           <span class="sidebar-link__title">Typography Pairings</span>
+        </a>
+        <a href="#intensity" class="sidebar-link">
+          <span class="sidebar-link__title">Intensity: Full / Subtle</span>
+          <span class="sidebar-link__tag">New</span>
         </a>
       </div>
 
@@ -998,14 +1418,14 @@
     <main class="portal-content" id="main-content">
 
       <!-- 1. Hero Overview Section -->
-      <header class="doc-section" id="overview">
+      <header class="doc-section wf-enter" id="overview">
         <div class="doc-tag">
           <span class="mono-tag mono-tag--terra"><i class="ph-bold ph-sparkle ph-sm"></i> Warm Fusion v1.1.0</span>
           <span class="mono-tag mono-tag--green">12-Step Radix Engine</span>
           <span class="mono-tag mono-tag--gold"><i class="ph-bold ph-palette ph-sm"></i> Phosphor Icons</span>
         </div>
         <h1 class="doc-title">
-          Warm Fusion Design System
+          Warm <span class="wf-accent">Fusion</span> Design System
         </h1>
         <p class="doc-lead">
           Design Maven's design system that tones down the harshness of neo-brutalism with warm colors, mild corner radii (against brutalist sharp edges), controllable tactile physics, parameterized entirely by <strong>12-step Radix semantic tokens</strong> for expressive, multi-faceted brand identities.
@@ -1043,7 +1463,7 @@
             </button>
           </div>
           <div style="display:flex; align-items:center; gap:10px; background:var(--wf-code-bg, #001230); padding:12px 16px; border-radius:var(--wf-r-md); border:var(--wf-bw-thin) solid var(--wf-border); font-family:var(--wf-f-mono); font-size:13px; overflow-x:auto;">
-            <span style="color:var(--wf-terra); font-weight:700;">$</span>
+            <span style="color:var(--wf-terra); font-weight:var(--wf-w-ui,700);">$</span>
             <code id="cli-command-display" style="color:#F8FAFC; white-space:nowrap;">npm install @designmaven/design-system @phosphor-icons/react</code>
           </div>
         </div>
@@ -1071,7 +1491,7 @@
           <p class="manifesto-box__quote" style="margin-top:12px;">
             Its superpower is the <code>SKILL.md</code> exporter. Give it to Claude, Cursor or any coding agent and it builds in the same system, every time. That is how the academy stays consistent from website to flyer to video, and it is the system every Maven builder ships their own product with. I have open-sourced it as my contribution to the design and developer community."
           </p>
-          <div style="margin-top:16px; font-size:13.5px; font-weight:700; color:var(--wf-ink);">
+          <div style="margin-top:16px; font-size:13.5px; font-weight:var(--wf-w-ui,700); color:var(--wf-ink);">
             — Aleem Akinyoola, creator of Warm Fusion and Maven Builder Academy
           </div>
         </div>
@@ -1088,7 +1508,7 @@
         <div class="grid-3">
           <div class="sandbox-card">
             <span class="mono-tag mono-tag--terra" style="margin-bottom:10px;">The Bone</span>
-            <h3 style="font-family:var(--wf-f-disp); font-size:18px; font-weight:800; margin-bottom:8px;">Tactile Brutalist Physics</h3>
+            <h3 style="font-family:var(--wf-f-disp); font-size:18px; font-weight:var(--wf-w-disp,800); margin-bottom:8px;">Tactile Brutalist Physics</h3>
             <p style="font-size:13.5px; color:var(--wf-ink-2);">
               Crisp 2.5px borders, hard drop shadows with zero blur, and physical press animations (<code>translate(2px, 2px)</code>) that give clicks real mechanical punch.
             </p>
@@ -1096,7 +1516,7 @@
 
           <div class="sandbox-card">
             <span class="mono-tag mono-tag--green" style="margin-bottom:10px;">The Soul</span>
-            <h3 style="font-family:var(--wf-f-disp); font-size:18px; font-weight:800; margin-bottom:8px;">Swiss Typographic Warmth</h3>
+            <h3 style="font-family:var(--wf-f-disp); font-size:18px; font-weight:var(--wf-w-disp,800); margin-bottom:8px;">Swiss Typographic Warmth</h3>
             <p style="font-size:13.5px; color:var(--wf-ink-2);">
               Warm organic cream grounds (<code>#F9F6F0</code>), generous whitespace rhythm, human-centered typography (<em>Bricolage Grotesque</em> & <em>Instrument Sans</em>), and rounded 16px corners.
             </p>
@@ -1104,7 +1524,7 @@
 
           <div class="sandbox-card">
             <span class="mono-tag mono-tag--blue" style="margin-bottom:10px;">The Harmony</span>
-            <h3 style="font-family:var(--wf-f-disp); font-size:18px; font-weight:800; margin-bottom:8px;">Multi-Color Brand Balance</h3>
+            <h3 style="font-family:var(--wf-f-disp); font-size:18px; font-weight:var(--wf-w-disp,800); margin-bottom:8px;">Multi-Color Brand Balance</h3>
             <p style="font-size:13.5px; color:var(--wf-ink-2);">
               Engineered specifically for expressive, multi-color brands. Plug in diverse palette colors and the Radix 12-step parameter engine blends them into balanced harmony.
             </p>
@@ -1149,36 +1569,36 @@
 
         <div class="sandbox-card">
           <div class="sandbox-card__header">
-            <span style="font-family:var(--wf-f-disp); font-weight:800; font-size:15px;">Live Parameter Token Scale</span>
+            <span style="font-family:var(--wf-f-disp); font-weight:var(--wf-w-disp,800); font-size:15px;">Live Parameter Token Scale</span>
             <span class="mono-tag mono-tag--terra">WCAG AA/AAA Compliant</span>
           </div>
           <div class="grid-2">
             <div>
               <div style="display:flex; justify-content:space-between; font-size:13.5px; padding:8px 0; border-bottom:1px solid var(--wf-ground-2);">
                 <span>Ground / Canvas</span>
-                <code style="font-family:var(--wf-f-mono); font-weight:700; color:var(--wf-terra);" id="scale-ground-val">var(--sand-2) · #F9F6F0</code>
+                <code style="font-family:var(--wf-f-mono); font-weight:var(--wf-w-ui,700); color:var(--wf-code-accent, var(--wf-terra));" id="scale-ground-val">var(--sand-2) · #F9F6F0</code>
               </div>
               <div style="display:flex; justify-content:space-between; font-size:13.5px; padding:8px 0; border-bottom:1px solid var(--wf-ground-2);">
                 <span>Raised Section Wash</span>
-                <code style="font-family:var(--wf-f-mono); font-weight:700; color:var(--wf-terra);" id="scale-wash-val">var(--sand-3) · Alpha 85%</code>
+                <code style="font-family:var(--wf-f-mono); font-weight:var(--wf-w-ui,700); color:var(--wf-code-accent, var(--wf-terra));" id="scale-wash-val">var(--sand-3) · Alpha 85%</code>
               </div>
               <div style="display:flex; justify-content:space-between; font-size:13.5px; padding:8px 0; border-bottom:1px solid var(--wf-ground-2);">
                 <span>Structural Border & Ink</span>
-                <code style="font-family:var(--wf-f-mono); font-weight:700; color:var(--wf-terra);" id="scale-ink-val">var(--slate-12) · #001F51</code>
+                <code style="font-family:var(--wf-f-mono); font-weight:var(--wf-w-ui,700); color:var(--wf-code-accent, var(--wf-terra));" id="scale-ink-val">var(--slate-12) · #001F51</code>
               </div>
             </div>
             <div>
               <div style="display:flex; justify-content:space-between; font-size:13.5px; padding:8px 0; border-bottom:1px solid var(--wf-ground-2);">
                 <span>Primary CTA (Energy)</span>
-                <code style="font-family:var(--wf-f-mono); font-weight:700; color:var(--wf-terra);" id="scale-terra-val">var(--orange-9) · #FB5707</code>
+                <code style="font-family:var(--wf-f-mono); font-weight:var(--wf-w-ui,700); color:var(--wf-code-accent, var(--wf-terra));" id="scale-terra-val">var(--orange-9) · #FB5707</code>
               </div>
               <div style="display:flex; justify-content:space-between; font-size:13.5px; padding:8px 0; border-bottom:1px solid var(--wf-ground-2);" id="scale-green-row">
                 <span>Secondary Growth</span>
-                <code style="font-family:var(--wf-f-mono); font-weight:700; color:var(--wf-green);" id="scale-green-val">var(--grass-9) · #1BC67F</code>
+                <code style="font-family:var(--wf-f-mono); font-weight:var(--wf-w-ui,700); color:var(--wf-green);" id="scale-green-val">var(--grass-9) · #1BC67F</code>
               </div>
               <div style="display:flex; justify-content:space-between; font-size:13.5px; padding:8px 0; border-bottom:1px solid var(--wf-ground-2);">
                 <span>Accent Gold</span>
-                <code style="font-family:var(--wf-f-mono); font-weight:700; color:var(--amber-11);" id="scale-gold-val">var(--amber-9) · #FFCB66</code>
+                <code style="font-family:var(--wf-f-mono); font-weight:var(--wf-w-ui,700); color:var(--amber-11);" id="scale-gold-val">var(--amber-9) · #FFCB66</code>
               </div>
             </div>
           </div>
@@ -1196,7 +1616,7 @@
         <div class="grid-2">
           <div class="sandbox-card" style="cursor:pointer;" onclick="setTypographyPairing('humanist')">
             <span class="mono-tag mono-tag--terra" style="margin-bottom:8px;">Stack 1 · Default</span>
-            <h3 style="font-family:'Bricolage Grotesque', sans-serif; font-size:18px; font-weight:800; margin-bottom:4px;">The Humanist Grotesque</h3>
+            <h3 style="font-family:'Bricolage Grotesque', sans-serif; font-size:18px; font-weight:var(--wf-w-disp,800); margin-bottom:4px;">The Humanist Grotesque</h3>
             <p style="font-family:'Instrument Sans', sans-serif; font-size:13.5px; color:var(--wf-ink-2);">
               Bricolage Grotesque (Display) + Instrument Sans (Body) + Space Mono (Code).
             </p>
@@ -1204,7 +1624,7 @@
 
           <div class="sandbox-card" style="cursor:pointer;" onclick="setTypographyPairing('geist')">
             <span class="mono-tag mono-tag--blue" style="margin-bottom:8px;">Stack 2 · Digital</span>
-            <h3 style="font-family:'Inter', sans-serif; font-size:18px; font-weight:800; margin-bottom:4px;">The Modern Digital (Geist Stack)</h3>
+            <h3 style="font-family:'Inter', sans-serif; font-size:18px; font-weight:var(--wf-w-disp,800); margin-bottom:4px;">The Modern Digital (Geist Stack)</h3>
             <p style="font-family:'Inter', sans-serif; font-size:13.5px; color:var(--wf-ink-2);">
               Inter / Geist (Display & Body) + Space Mono (Code). Ultra-clean precision.
             </p>
@@ -1212,7 +1632,7 @@
 
           <div class="sandbox-card" style="cursor:pointer;" onclick="setTypographyPairing('swiss')">
             <span class="mono-tag mono-tag--green" style="margin-bottom:8px;">Stack 3 · Editorial</span>
-            <h3 style="font-family:'Plus Jakarta Sans', sans-serif; font-size:18px; font-weight:800; margin-bottom:4px;">The Swiss Editorial</h3>
+            <h3 style="font-family:'Plus Jakarta Sans', sans-serif; font-size:18px; font-weight:var(--wf-w-disp,800); margin-bottom:4px;">The Swiss Editorial</h3>
             <p style="font-family:'DM Sans', sans-serif; font-size:13.5px; color:var(--wf-ink-2);">
               Plus Jakarta Sans (Display) + DM Sans (Body) + JetBrains Mono (Code).
             </p>
@@ -1220,7 +1640,7 @@
 
           <div class="sandbox-card" style="cursor:pointer;" onclick="setTypographyPairing('heritage')">
             <span class="mono-tag mono-tag--gold" style="margin-bottom:8px;">Stack 4 · Heritage</span>
-            <h3 style="font-family:'Amiri', serif; font-size:20px; font-weight:700; margin-bottom:4px;">The Classical Heritage</h3>
+            <h3 style="font-family:'Amiri', serif; font-size:20px; font-weight:var(--wf-w-ui,700); margin-bottom:4px;">The Classical Heritage</h3>
             <p style="font-family:'Instrument Sans', sans-serif; font-size:13.5px; color:var(--wf-ink-2);">
               Amiri / Cinzel (Display) + Instrument Sans (Body) + Space Mono (Code).
             </p>
@@ -1229,6 +1649,44 @@
       </section>
 
       <!-- 7. Interactive Theme Studio Sandbox (On-Page) -->
+      <section class="doc-section" id="intensity">
+        <span class="mono-tag mono-tag--terra doc-tag">Intensity</span>
+        <h2 class="doc-title">Full and Subtle</h2>
+        <p class="doc-lead">
+          Warm Fusion comes at two volumes. <strong>Full</strong> is the system as you know it: rich colour, bold type, thick borders and hard shadows everywhere. <strong>Subtle</strong> is the same system turned down: the same orange, the same warmth and the same tactile hard edges, used quietly, for work that should look calm and professional rather than loud.
+        </p>
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px;">
+          <div class="wf-seg" role="group" aria-label="Warm Fusion intensity" data-wf-seg="docs"><span class="wf-seg__label">Intensity</span><button type="button" data-intensity="full" aria-pressed="true" onclick="setIntensity('full')">Full</button><button type="button" data-intensity="subtle" aria-pressed="false" onclick="setIntensity('subtle')">Subtle</button></div>
+          <span style="font-size:13px; color:var(--wf-muted);">Switches this whole page. Your choice is remembered on this device.</span>
+        </div>
+
+        <div class="wf-compare">
+          <div class="wf-compare__pane">
+            <div class="wf-compare__cap">Intensity · Full</div>
+            <iframe title="Warm Fusion Full preview" loading="lazy" data-wf-preview="full" src="/warm-fusion/preview.html?intensity=full"></iframe>
+          </div>
+          <div class="wf-compare__pane">
+            <div class="wf-compare__cap">Intensity · Subtle</div>
+            <iframe title="Warm Fusion Subtle preview" loading="lazy" data-wf-preview="subtle" src="/warm-fusion/preview.html?intensity=subtle"></iframe>
+          </div>
+        </div>
+
+        <table class="wf-rules">
+          <thead><tr><th></th><th>Full</th><th>Subtle</th></tr></thead>
+          <tbody>
+            <tr><td>Colour</td><td>Warm cream grounds and the multi-colour brand set (terra, green, gold, blue).</td><td>Neutral paper surfaces with one orange accent. Orange fills only small squares, the active notch and the button hover shadow.</td></tr>
+            <tr><td>Edges</td><td>2.5px ink borders and hard shadows on most components.</td><td>One content sheet with a 1.5px edge and 6px hard shadow. Dialogs, the floating nav and the primary button keep the edge; everything else is flat with 1px hairlines.</td></tr>
+            <tr><td>Type</td><td>Bricolage Grotesque 800, Instrument Sans, Space Mono.</td><td>Space Grotesk 500, Geist 400/500, Geist Mono labels. Doto for one word or one stat, in orange.</td></tr>
+            <tr><td>Layout</td><td>Cards on a cream ground.</td><td>Ruled rows with numbered gutters on a grainy orange ground, with one flare at the very bottom.</td></tr>
+            <tr><td>Motion</td><td>Tactile press and lift.</td><td>Small springs, a 2px lift, a 28px blur-in on enter. All motion respects reduced-motion settings.</td></tr>
+            <tr><td>Choose it for</td><td>Learning products, launches, playful brands.</td><td>Portfolios, consulting, finance and B2B work, documentation.</td></tr>
+          </tbody>
+        </table>
+        <p class="doc-p" style="margin-top:14px;">
+          Subtle is a token layer, not a fork: add <code>data-wf-intensity="subtle"</code> to <code>&lt;html&gt;</code> and every component re-reads its tokens, in light and dark. Ask any AI tool for <strong>“Warm Fusion Subtle”</strong> and point it at the SKILL.md below.
+        </p>
+      </section>
+
       <section class="doc-section" id="studio">
         <span class="mono-tag mono-tag--terra doc-tag">Interactive Controls</span>
         <h2 class="doc-title">Live Theme Studio & Parameter Engine</h2>
@@ -1321,7 +1779,7 @@ import { Lightning } from "@phosphor-icons/react";
               <span class="mono-tag mono-tag--terra">Active Surface</span>
               <i class="ph-bold ph-cube ph-lg" style="color:var(--wf-terra);"></i>
             </div>
-            <h3 style="font-family:var(--wf-f-disp); font-size:18px; font-weight:800; margin-bottom:6px;">Standard Tactile Card</h3>
+            <h3 style="font-family:var(--wf-f-disp); font-size:18px; font-weight:var(--wf-w-disp,800); margin-bottom:6px;">Standard Tactile Card</h3>
             <p style="font-size:13.5px; color:var(--wf-ink-2);">
               Structured boundaries, generous 24px padding, and mechanical drop shadows that anchor information with confidence.
             </p>
@@ -1332,7 +1790,7 @@ import { Lightning } from "@phosphor-icons/react";
               <span class="mono-tag mono-tag--blue">Raised Ground</span>
               <i class="ph-bold ph-layers ph-lg" style="color:var(--wf-blue);"></i>
             </div>
-            <h3 style="font-family:var(--wf-f-disp); font-size:18px; font-weight:800; margin-bottom:6px;">Subtle Section Wash</h3>
+            <h3 style="font-family:var(--wf-f-disp); font-size:18px; font-weight:var(--wf-w-disp,800); margin-bottom:6px;">Subtle Section Wash</h3>
             <p style="font-size:13.5px; color:var(--wf-ink-2);">
               Raised canvas wash (<code>var(--wf-ground-2)</code>) designed for sidebars, callout panels, and nested metadata groupings.
             </p>
@@ -1431,26 +1889,26 @@ import { Lightning } from "@phosphor-icons/react";
         <div class="sandbox-card">
           <div class="grid-2" style="margin-bottom:16px;">
             <div>
-              <label style="font-family:var(--wf-f-disp); font-size:12.5px; font-weight:700; margin-bottom:5px; display:block;">Full Name (Default)</label>
+              <label style="font-family:var(--wf-f-disp); font-size:12.5px; font-weight:var(--wf-w-ui,700); margin-bottom:5px; display:block;">Full Name (Default)</label>
               <input type="text" class="wf-input" placeholder="e.g. Aleem Akinyoola" value="Aleem Akinyoola" />
             </div>
 
             <div>
-              <label style="font-family:var(--wf-f-disp); font-size:12.5px; font-weight:700; margin-bottom:5px; display:block;">Email Address (Focus Active)</label>
+              <label style="font-family:var(--wf-f-disp); font-size:12.5px; font-weight:var(--wf-w-ui,700); margin-bottom:5px; display:block;">Email Address (Focus Active)</label>
               <input type="email" class="wf-input" style="border-color:var(--wf-terra); box-shadow:0 0 0 3px rgba(251, 87, 7, 0.18);" value="aleem@dmaven.design" />
             </div>
           </div>
 
           <div class="grid-2">
             <div>
-              <label style="font-family:var(--wf-f-disp); font-size:12.5px; font-weight:700; color:var(--wf-danger); margin-bottom:5px; display:flex; align-items:center; gap:4px;">
+              <label style="font-family:var(--wf-f-disp); font-size:12.5px; font-weight:var(--wf-w-ui,700); color:var(--wf-danger); margin-bottom:5px; display:flex; align-items:center; gap:4px;">
                 <i class="ph-bold ph-warning-circle"></i> Workspace URL (Error State)
               </label>
               <input type="text" class="wf-input wf-input--error" value="invalid space name" />
             </div>
 
             <div>
-              <label style="font-family:var(--wf-f-disp); font-size:12.5px; font-weight:700; color:var(--wf-green); margin-bottom:5px; display:flex; align-items:center; gap:4px;">
+              <label style="font-family:var(--wf-f-disp); font-size:12.5px; font-weight:var(--wf-w-ui,700); color:var(--wf-green); margin-bottom:5px; display:flex; align-items:center; gap:4px;">
                 <i class="ph-bold ph-check-circle"></i> Handle (Success State)
               </label>
               <input type="text" class="wf-input wf-input--success" value="@aleemcode" />
@@ -1471,15 +1929,15 @@ import { Lightning } from "@phosphor-icons/react";
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
             <div style="display:flex; align-items:center; gap:8px;">
               <input type="checkbox" id="demo-check" checked style="width:20px; height:20px; accent-color:var(--wf-terra); cursor:pointer;" />
-              <label for="demo-check" style="font-family:var(--wf-f-disp); font-size:13.5px; font-weight:700; cursor:pointer;">Enforce Guardrails</label>
+              <label for="demo-check" style="font-family:var(--wf-f-disp); font-size:13.5px; font-weight:var(--wf-w-ui,700); cursor:pointer;">Enforce Guardrails</label>
             </div>
 
             <div style="display:flex; align-items:center; gap:8px;">
               <input type="radio" id="radio-1" name="demo-radio" checked style="width:18px; height:18px; accent-color:var(--wf-terra); cursor:pointer;" />
-              <label for="radio-1" style="font-family:var(--wf-f-disp); font-size:13.5px; font-weight:700; cursor:pointer;">Radix 12-Step</label>
+              <label for="radio-1" style="font-family:var(--wf-f-disp); font-size:13.5px; font-weight:var(--wf-w-ui,700); cursor:pointer;">Radix 12-Step</label>
               
               <input type="radio" id="radio-2" name="demo-radio" style="width:18px; height:18px; accent-color:var(--wf-terra); cursor:pointer; margin-left:12px;" />
-              <label for="radio-2" style="font-family:var(--wf-f-disp); font-size:13.5px; font-weight:700; cursor:pointer;">Alpha Tints</label>
+              <label for="radio-2" style="font-family:var(--wf-f-disp); font-size:13.5px; font-weight:var(--wf-w-ui,700); cursor:pointer;">Alpha Tints</label>
             </div>
           </div>
         </div>
@@ -1523,6 +1981,7 @@ import { Lightning } from "@phosphor-icons/react";
           <p class="mab-files__p">These are the default Warm Fusion files, hosted here so they never move. Paste a link into Claude, Cursor or any coding agent and tell it to follow the file.</p>
           <ul class="mab-files__list">
             <li><a href="/warm-fusion/SKILL.md">mavenbuilderacademy.com.ng/warm-fusion/SKILL.md</a><span>Design rules and components for AI</span></li>
+            <li><a href="/warm-fusion/design.md">mavenbuilderacademy.com.ng/warm-fusion/design.md</a><span>DESIGN.md with both intensities</span></li>
             <li><a href="/warm-fusion/tokens.css">mavenbuilderacademy.com.ng/warm-fusion/tokens.css</a><span>CSS tokens</span></li>
             <li><a href="/warm-fusion/tailwind.preset.js">mavenbuilderacademy.com.ng/warm-fusion/tailwind.preset.js</a><span>Tailwind preset</span></li>
           </ul>
@@ -1539,12 +1998,12 @@ import { Lightning } from "@phosphor-icons/react";
 
         <div class="grid-2">
           <div class="sandbox-card">
-            <h3 style="font-family:var(--wf-f-disp); font-size:16px; font-weight:800; margin-bottom:8px;">1. Import Tokens</h3>
+            <h3 style="font-family:var(--wf-f-disp); font-size:16px; font-weight:var(--wf-w-disp,800); margin-bottom:8px;">1. Import Tokens</h3>
             <pre style="background:var(--wf-code-bg, #001230); color:#CBD5E1; padding:12px; border-radius:var(--wf-r-sm); font-family:var(--wf-f-mono); font-size:12px; overflow-x:auto;">import "@designmaven/design-system/tokens.css";</pre>
           </div>
 
           <div class="sandbox-card">
-            <h3 style="font-family:var(--wf-f-disp); font-size:16px; font-weight:800; margin-bottom:8px;">2. Use Tailwind Utilities</h3>
+            <h3 style="font-family:var(--wf-f-disp); font-size:16px; font-weight:var(--wf-w-disp,800); margin-bottom:8px;">2. Use Tailwind Utilities</h3>
             <pre style="background:var(--wf-code-bg, #001230); color:#CBD5E1; padding:12px; border-radius:var(--wf-r-sm); font-family:var(--wf-f-mono); font-size:12px; overflow-x:auto;">&lt;button className="bg-terra text-white font-display font-bold border-2.5 border-forest shadow-wf rounded-full px-5 py-2.5 whitespace-nowrap active:translate-x-0.5 active:translate-y-0.5"&gt;
   Action
 &lt;/button&gt;</pre>
@@ -1563,7 +2022,7 @@ import { Lightning } from "@phosphor-icons/react";
         <div class="grid-2" style="margin-bottom:24px;">
           <div class="sandbox-card">
             <span class="mono-tag mono-tag--terra" style="margin-bottom:8px;">1. Fork & Branch</span>
-            <h3 style="font-family:var(--wf-f-disp); font-size:17px; font-weight:800; margin-bottom:6px;">Create Your Feature Branch</h3>
+            <h3 style="font-family:var(--wf-f-disp); font-size:17px; font-weight:var(--wf-w-disp,800); margin-bottom:6px;">Create Your Feature Branch</h3>
             <p style="font-size:13.5px; color:var(--wf-ink-2);">
               Fork <code>Aleemcode/warm-fusion</code> on GitHub and create a clean branch: <code>git checkout -b feat/my-new-component</code>.
             </p>
@@ -1571,7 +2030,7 @@ import { Lightning } from "@phosphor-icons/react";
 
           <div class="sandbox-card">
             <span class="mono-tag mono-tag--green" style="margin-bottom:8px;">2. Build with Tokens</span>
-            <h3 style="font-family:var(--wf-f-disp); font-size:17px; font-weight:800; margin-bottom:6px;">Wrap in Warm Fusion Tokens</h3>
+            <h3 style="font-family:var(--wf-f-disp); font-size:17px; font-weight:var(--wf-w-disp,800); margin-bottom:6px;">Wrap in Warm Fusion Tokens</h3>
             <p style="font-size:13.5px; color:var(--wf-ink-2);">
               Use 2.5px solid ink borders, hard 5px drop shadows, Radix color semantics, and Phosphor Icons (<code>ph-bold</code>).
             </p>
@@ -1594,7 +2053,7 @@ import { Lightning } from "@phosphor-icons/react";
       <!-- Footer & Creator Attribution -->
       <footer style="padding:48px 0 24px; border-top:var(--wf-bw) solid var(--wf-border); text-align:center;">
         <span class="mono-tag mono-tag--terra" style="margin-bottom:12px;">Warm Fusion Design System</span>
-        <h3 style="font-family:var(--wf-f-disp); font-size:22px; font-weight:800; color:var(--wf-ink); margin-bottom:6px;">
+        <h3 style="font-family:var(--wf-f-disp); font-size:22px; font-weight:var(--wf-w-disp,800); color:var(--wf-ink); margin-bottom:6px;">
           Created by Design Maven Studio
         </h3>
         <p style="font-size:14.5px; color:var(--wf-ink-2); margin-bottom:18px;">
@@ -1625,6 +2084,9 @@ import { Lightning } from "@phosphor-icons/react";
 
     </main>
   </div>
+
+  </div><!-- /.wf-sheet -->
+  <div class="wf-flare" aria-hidden="true"></div>
 
   <!-- Theme Studio Modal Dialog -->
   <div class="wf-modal-backdrop" id="studio-modal-backdrop" onclick="if(event.target===this) closeThemeStudioModal()">
@@ -1659,7 +2121,7 @@ import { Lightning } from "@phosphor-icons/react";
           <i class="ph-bold ph-x ph-lg"></i>
         </button>
       </div>
-      <h3 style="font-family:var(--wf-f-disp); font-size:20px; font-weight:800; margin-bottom:8px;">
+      <h3 style="font-family:var(--wf-f-disp); font-size:20px; font-weight:var(--wf-w-disp,800); margin-bottom:8px;">
         Harmonized Dialog & Mobile Bottom-Sheet
       </h3>
       <p style="font-size:14px; color:var(--wf-ink-2); margin-bottom:18px; line-height:1.5;">
@@ -1910,7 +2372,7 @@ import { Lightning } from "@phosphor-icons/react";
       // otherwise override .dark/:root and break the toggle. Clear them so each mode
       // resolves to its canonical values (brand accents & physics still persist).
       ['--wf-ground','--wf-ground-2','--wf-surface','--wf-ink','--wf-ink-2','--wf-muted','--wf-forest','--wf-border']
-        .forEach(p => document.documentElement.style.removeProperty(p));
+        .forEach(p => { document.documentElement.style.removeProperty(p); if (wfStash) delete wfStash[p]; });
       if (isDarkMode) {
         document.documentElement.classList.add('dark');
         document.documentElement.setAttribute('data-theme', 'dark');
@@ -1924,6 +2386,8 @@ import { Lightning } from "@phosphor-icons/react";
         btn.title = isDarkMode ? 'Switch to Warm Light Mode' : 'Switch to Warm Dark Ambiance';
       }
       fireToast('info', isDarkMode ? 'Warm Dark Mode activated with soft luminous borders' : 'Warm Light Mode activated');
+      syncPreviews();
+      if (getIntensity() === 'subtle') syncToastCodes();
       renderCode();
     }
 
@@ -1944,8 +2408,13 @@ import { Lightning } from "@phosphor-icons/react";
     // Studio Controls Component Generator
     function generateControlsTemplate(prefix) {
       return `
+        <div style="margin-bottom:16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="wf-seg" role="group" aria-label="Warm Fusion intensity" data-wf-seg="studio-${prefix}"><span class="wf-seg__label">Intensity</span><button type="button" data-intensity="full" aria-pressed="true" onclick="setIntensity('full')">Full</button><button type="button" data-intensity="subtle" aria-pressed="false" onclick="setIntensity('subtle')">Subtle</button></div>
+          <span style="font-size:12px; color:var(--wf-muted);">The controls below tune Full. Using one switches back to Full.</span>
+        </div>
+
         <div style="margin-bottom:16px;">
-          <span style="font-family:var(--wf-f-disp); font-size:12px; font-weight:700; text-transform:uppercase; color:var(--wf-muted); display:block; margin-bottom:8px;">11 Curated Brand Presets</span>
+          <span style="font-family:var(--wf-f-disp); font-size:12px; font-weight:var(--wf-w-ui,700); text-transform:uppercase; color:var(--wf-muted); display:block; margin-bottom:8px;">11 Curated Brand Presets</span>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
             ${Object.keys(presets).map(k => `
               <button class="preset-btn terminal-tab ${k===DEFAULT_PRESET?'active':''}" data-preset="${k}" onclick="applyPreset('${k}')">${presets[k].name}</button>
@@ -1954,7 +2423,7 @@ import { Lightning } from "@phosphor-icons/react";
         </div>
 
         <div style="margin-bottom:16px;">
-          <span style="font-family:var(--wf-f-disp); font-size:12px; font-weight:700; text-transform:uppercase; color:var(--wf-muted); display:block; margin-bottom:8px;">Curated Typography Stacks</span>
+          <span style="font-family:var(--wf-f-disp); font-size:12px; font-weight:var(--wf-w-ui,700); text-transform:uppercase; color:var(--wf-muted); display:block; margin-bottom:8px;">Curated Typography Stacks</span>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
             ${Object.keys(typographyStacks).map(k => `
               <button class="terminal-tab ${currentTheme.fontPairing===k?'active':''}" onclick="setTypographyPairing('${k}')">${typographyStacks[k].name}</button>
@@ -1963,12 +2432,12 @@ import { Lightning } from "@phosphor-icons/react";
         </div>
 
         <div style="margin-bottom:16px;">
-          <span style="font-family:var(--wf-f-disp); font-size:12px; font-weight:700; text-transform:uppercase; color:var(--wf-muted); display:block; margin-bottom:8px;">12-Step Radix Color Parameters</span>
+          <span style="font-family:var(--wf-f-disp); font-size:12px; font-weight:var(--wf-w-ui,700); text-transform:uppercase; color:var(--wf-muted); display:block; margin-bottom:8px;">12-Step Radix Color Parameters</span>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px;">
             <div style="display:flex; align-items:center; gap:8px; background:var(--wf-ground); border:var(--wf-bw-thin) solid var(--wf-border); padding:6px 10px; border-radius:var(--wf-r-sm);">
               <input type="color" id="${prefix}-picker-ground" value="${currentTheme.ground}" onchange="updateToken('--wf-ground', this.value)" style="width:24px; height:24px; border-radius:50%; border:none; cursor:pointer;" />
               <div>
-                <span style="font-size:11px; font-weight:700; display:block;">Ground</span>
+                <span style="font-size:11px; font-weight:var(--wf-w-ui,700); display:block;">Ground</span>
                 <span id="${prefix}-picker-ground-hex" style="font-size:10px; font-family:var(--wf-f-mono); color:var(--wf-muted);">${currentTheme.ground}</span>
               </div>
             </div>
@@ -1976,7 +2445,7 @@ import { Lightning } from "@phosphor-icons/react";
             <div style="display:flex; align-items:center; gap:8px; background:var(--wf-ground); border:var(--wf-bw-thin) solid var(--wf-border); padding:6px 10px; border-radius:var(--wf-r-sm);">
               <input type="color" id="${prefix}-picker-surface" value="${currentTheme.surface}" onchange="updateToken('--wf-surface', this.value)" style="width:24px; height:24px; border-radius:50%; border:none; cursor:pointer;" />
               <div>
-                <span style="font-size:11px; font-weight:700; display:block;">Surface</span>
+                <span style="font-size:11px; font-weight:var(--wf-w-ui,700); display:block;">Surface</span>
                 <span id="${prefix}-picker-surface-hex" style="font-size:10px; font-family:var(--wf-f-mono); color:var(--wf-muted);">${currentTheme.surface}</span>
               </div>
             </div>
@@ -1984,7 +2453,7 @@ import { Lightning } from "@phosphor-icons/react";
             <div style="display:flex; align-items:center; gap:8px; background:var(--wf-ground); border:var(--wf-bw-thin) solid var(--wf-border); padding:6px 10px; border-radius:var(--wf-r-sm);">
               <input type="color" id="${prefix}-picker-ink" value="${currentTheme.ink}" onchange="updateInk(this.value)" style="width:24px; height:24px; border-radius:50%; border:none; cursor:pointer;" />
               <div>
-                <span style="font-size:11px; font-weight:700; display:block;">Ink & Border</span>
+                <span style="font-size:11px; font-weight:var(--wf-w-ui,700); display:block;">Ink & Border</span>
                 <span id="${prefix}-picker-ink-hex" style="font-size:10px; font-family:var(--wf-f-mono); color:var(--wf-muted);">${currentTheme.ink}</span>
               </div>
             </div>
@@ -1992,7 +2461,7 @@ import { Lightning } from "@phosphor-icons/react";
             <div style="display:flex; align-items:center; gap:8px; background:var(--wf-ground); border:var(--wf-bw-thin) solid var(--wf-border); padding:6px 10px; border-radius:var(--wf-r-sm);">
               <input type="color" id="${prefix}-picker-terra" value="${currentTheme.terra}" onchange="updateToken('--wf-terra', this.value)" style="width:24px; height:24px; border-radius:50%; border:none; cursor:pointer;" />
               <div>
-                <span style="font-size:11px; font-weight:700; display:block;">Primary CTA</span>
+                <span style="font-size:11px; font-weight:var(--wf-w-ui,700); display:block;">Primary CTA</span>
                 <span id="${prefix}-picker-terra-hex" style="font-size:10px; font-family:var(--wf-f-mono); color:var(--wf-muted);">${currentTheme.terra}</span>
               </div>
             </div>
@@ -2000,7 +2469,7 @@ import { Lightning } from "@phosphor-icons/react";
             <div style="display:flex; align-items:center; gap:8px; background:var(--wf-ground); border:var(--wf-bw-thin) solid var(--wf-border); padding:6px 10px; border-radius:var(--wf-r-sm);">
               <input type="color" id="${prefix}-picker-green" value="${currentTheme.green}" onchange="updateToken('--wf-green', this.value)" style="width:24px; height:24px; border-radius:50%; border:none; cursor:pointer;" />
               <div>
-                <span style="font-size:11px; font-weight:700; display:block;">Secondary</span>
+                <span style="font-size:11px; font-weight:var(--wf-w-ui,700); display:block;">Secondary</span>
                 <span id="${prefix}-picker-green-hex" style="font-size:10px; font-family:var(--wf-f-mono); color:var(--wf-muted);">${currentTheme.green}</span>
               </div>
             </div>
@@ -2008,7 +2477,7 @@ import { Lightning } from "@phosphor-icons/react";
             <div style="display:flex; align-items:center; gap:8px; background:var(--wf-ground); border:var(--wf-bw-thin) solid var(--wf-border); padding:6px 10px; border-radius:var(--wf-r-sm);">
               <input type="color" id="${prefix}-picker-gold" value="${currentTheme.gold}" onchange="updateToken('--wf-gold', this.value)" style="width:24px; height:24px; border-radius:50%; border:none; cursor:pointer;" />
               <div>
-                <span style="font-size:11px; font-weight:700; display:block;">Accent Gold</span>
+                <span style="font-size:11px; font-weight:var(--wf-w-ui,700); display:block;">Accent Gold</span>
                 <span id="${prefix}-picker-gold-hex" style="font-size:10px; font-family:var(--wf-f-mono); color:var(--wf-muted);">${currentTheme.gold}</span>
               </div>
             </div>
@@ -2016,12 +2485,12 @@ import { Lightning } from "@phosphor-icons/react";
         </div>
 
         <div>
-          <span style="font-family:var(--wf-f-disp); font-size:12px; font-weight:700; text-transform:uppercase; color:var(--wf-muted); display:block; margin-bottom:8px;">Tactile Physics & Corner Radii</span>
+          <span style="font-family:var(--wf-f-disp); font-size:12px; font-weight:var(--wf-w-ui,700); text-transform:uppercase; color:var(--wf-muted); display:block; margin-bottom:8px;">Tactile Physics & Corner Radii</span>
           
           <div style="margin-bottom:10px;">
             <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
               <span>Border Width</span>
-              <span id="${prefix}-label-bw" style="font-family:var(--wf-f-mono); font-weight:700;">${currentTheme.bw}</span>
+              <span id="${prefix}-label-bw" style="font-family:var(--wf-f-mono); font-weight:var(--wf-w-ui,700);">${currentTheme.bw}</span>
             </div>
             <input type="range" min="1" max="4" step="0.5" value="${parseFloat(currentTheme.bw)}" oninput="updatePhysics('bw', this.value)" style="width:100%; accent-color:var(--wf-terra); cursor:pointer;" />
           </div>
@@ -2029,7 +2498,7 @@ import { Lightning } from "@phosphor-icons/react";
           <div style="margin-bottom:10px;">
             <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
               <span>Drop Shadow Depth</span>
-              <span id="${prefix}-label-shadow" style="font-family:var(--wf-f-mono); font-weight:700;">${currentTheme.shadow}</span>
+              <span id="${prefix}-label-shadow" style="font-family:var(--wf-f-mono); font-weight:var(--wf-w-ui,700);">${currentTheme.shadow}</span>
             </div>
             <input type="range" min="2" max="10" step="1" value="${parseFloat(currentTheme.shadow)}" oninput="updatePhysics('shadow', this.value)" style="width:100%; accent-color:var(--wf-terra); cursor:pointer;" />
           </div>
@@ -2037,7 +2506,7 @@ import { Lightning } from "@phosphor-icons/react";
           <div>
             <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
               <span>Card Radius</span>
-              <span id="${prefix}-label-radius" style="font-family:var(--wf-f-mono); font-weight:700;">${currentTheme.radius}</span>
+              <span id="${prefix}-label-radius" style="font-family:var(--wf-f-mono); font-weight:var(--wf-w-ui,700);">${currentTheme.radius}</span>
             </div>
             <input type="range" min="6" max="28" step="2" value="${parseFloat(currentTheme.radius)}" oninput="updatePhysics('radius', this.value)" style="width:100%; accent-color:var(--wf-terra); cursor:pointer;" />
           </div>
@@ -2070,9 +2539,102 @@ import { Lightning } from "@phosphor-icons/react";
     }
 
     // Dynamic AI Agent Skill Generator (Captures Live Values & Theme Mode)
+    const WF_SUBTLE_MD = `## Warm Fusion Subtle
+
+Subtle is the same Warm Fusion system at a lower volume: the same orange, the same warmth and the same tactile hard edges, used quietly. It is not a separate theme and not a cut-down copy. It is a token layer on top of Full.
+
+### When to choose it
+- Choose **Subtle** for portfolios, consulting, finance, B2B products, documentation, and anything that should look calm and professional.
+- Choose **Full** (the default) for learning products, launches, campaigns and playful brands.
+- If the user says "Warm Fusion Subtle", use Subtle. If they just say "Warm Fusion", use Full.
+
+### How to turn it on
+- CSS: load \`tokens.css\`, then set \`<html data-wf-intensity="subtle">\`. Light and dark both work (\`.dark\` or \`data-theme="dark"\`).
+- Tailwind: \`presets: [require("./tailwind.preset.js").subtle]\`. The \`subtle:\` and \`full:\` variants respond to the attribute.
+- Never fork components for Subtle. Every component reads tokens; Subtle only changes token values.
+
+### Colour: neutral paper, one orange accent
+| Token | Light | Dark | Use |
+| :--- | :--- | :--- | :--- |
+| \`--wf-ground\` (paper) | \`#F4F3EF\` | \`#151515\` | Page sheet |
+| \`--wf-surface\` (raised) | \`#FFFFFF\` | \`#1C1C1C\` | Inputs, panels |
+| \`--wf-ground-2\` (sunk) | \`#ECEAE4\` | \`#1F1F1F\` | Wells, code, quiet chips |
+| \`--wf-hairline\` | \`#DDDAD2\` | \`#2A2A2A\` | All inner borders and row rules |
+| \`--wf-edge\` | \`#141414\` | \`#000000\` | The one hard edge (sheet, dialog, nav, primary button) |
+| \`--wf-ink\` | \`#141414\` | \`#F2F0EA\` | Text |
+| \`--wf-ink-2\` | \`#57544E\` | \`#A7A39B\` | Secondary text |
+| \`--wf-muted\` (faint labels) | \`#6A665E\` | \`#908C84\` | Mono labels, captions |
+| \`--wf-terra\` | \`#FB5707\` | \`#FB5707\` | Orange **fills only** |
+| \`--wf-terra-text\` | \`#B83B00\` | \`#FF7A33\` | Small orange text |
+| \`--wf-terra-display\` | \`#D94600\` | \`#FF7A33\` | Large orange text (Doto accent) |
+| \`--wf-terra-tint\` | \`#FCE4D6\` | \`#3A1A08\` | Highlighted cells |
+| \`--wf-forest\` (emphasis band) | \`#121212\` | \`#0D0D0D\` | Dark bands |
+
+Rules:
+1. **One accent colour only.** Drop the multi-colour brand balance: no green, gold or blue as brand colour. Green and red appear only to mean success and error.
+2. **Orange fills only small things:** small squares and markers, the active-nav notch, and the primary button's hover shadow. Never a large orange fill, never an orange button.
+3. Orange text uses \`--wf-terra-text\` (small) or \`--wf-terra-display\` (24px and larger only).
+
+### Type
+- Headings: **Space Grotesk 500**, letter-spacing −0.03em.
+- Body: **Geist 400/500**, 15–16px.
+- Labels: **Geist Mono** 10–11px, uppercase, tracking 0.12em, in \`--wf-muted\`.
+- Accent: **Doto** (dot-matrix) for one word or one stat number at most, in orange.
+- Fewer weights and less contrast between sizes than Full. No 800 weights.
+
+### Shape and layout
+- One content **sheet**: 1.5px near-black edge, 6px radius, 6px hard offset shadow, sitting on a grainy orange ground.
+- Dialogs: 8px radius, same edge and 6px shadow. Floating nav: 4px radius, 4px shadow, an orange notch on the active item.
+- Content sits in **ruled rows** with **numbered gutters** (76px desktop, 34px phone): 1px hairlines between rows, dashed dividers inside lists.
+- Buttons are **flat ink blocks** (2px radius). On hover they lift 2px with a 4px **orange** offset shadow.
+- Hard shadows appear on the sheet, dialogs, the nav and the primary button only. Everything else (cards, tags, inputs, toasts, secondary buttons) is flat with hairlines.
+
+### Texture and gradients
+- Behind the sheet: an orange ground with SVG fractal-noise grain at about 0.3 opacity, multiply blend.
+- One slow radial **flare** (orange, peach and red blobs) only at the very bottom of a page or footer, masked to fade in.
+- **No gradients on components.**
+
+### Motion
+- Springs: stiffness 420 / damping 36 for UI, 260 / 30 for page transitions (CSS approximation: \`--wf-spring-ui\`, \`--wf-spring-page\`).
+- Page enter: slide up 28px with a 4px blur-in; children staggered by 0.03s.
+- Dialogs scale from 0.97 to 1.
+- Small hover motions only. Respect \`prefers-reduced-motion\` everywhere. Sound is off by default.
+
+### Accessibility
+- All text passes WCAG AA in light and dark: body and labels 4.5:1 or more, large dot-matrix accents 3:1 or more.
+- \`#D94600\` is below 4.5:1 on the paper, so it is only for large display text. Small orange text uses \`#B83B00\` (light) or \`#FF7A33\` (dark).
+
+### Subtle guardrails
+1. Never call it "extracted" or "lite". It is **Subtle**: the same system at a lower volume.
+2. One orange accent; no multi-colour UI.
+3. One hard edge per surface level: sheet, dialog, nav, primary button. Nothing else gets a shadow.
+4. No gradients on components; the grain and the bottom flare are the only textures.
+5. Doto appears at most once per view.
+6. Dropdowns keep the custom chevron, inset from the right edge.
+`;
     function generateSkillMd() {
       const font = typographyStacks[currentTheme.fontPairing] || typographyStacks.humanist;
       const themeModeStr = isDarkMode ? "dark" : "light";
+      if (getIntensity() === 'subtle') {
+        return `---
+name: dmaven-warm-fusion
+description: >-
+  Warm Fusion Design System (by Design Maven Studio) at Subtle intensity.
+  Use when asked for "Warm Fusion Subtle": the same system at a lower volume, with one orange accent,
+  neutral paper surfaces, hairline rows and hard edges only on the sheet, dialogs, nav and primary button.
+---
+
+# Warm Fusion Subtle (\`dmaven-warm-fusion\`, intensity: subtle)
+
+Created by **Design Maven Studio** · Architected by **Aleem Akinyoola**.
+
+- **Active intensity**: \`subtle\` (set \`<html data-wf-intensity="subtle">\`)
+- **Active theme mode**: \`${themeModeStr}\`
+- Tokens: https://www.mavenbuilderacademy.com.ng/warm-fusion/tokens.css (Subtle layer at the end)
+- Tailwind: \`presets: [require("./tailwind.preset.js").subtle]\`
+
+` + WF_SUBTLE_MD;
+      }
       return `---
 name: dmaven-warm-fusion
 description: >-
@@ -2208,10 +2770,32 @@ toast({
 4. **Dark Mode Soft Ambiance**: In dark mode, replace stark white borders with soft luminous Radix alpha borders (\`rgba(255, 255, 255, 0.16)\`) to preserve eye comfort during long sessions.
 5. **Mobile Bottom-Sheet Rule**: On mobile screens (<=680px), modals MUST dock to \`bottom: 0\` with a drag handle and zero lateral drift.
 6. **Physical Press Animations**: Interactive buttons animate with \`transform: translate(2px, 2px)\` on active press.
-`;
+
+---
+
+## Intensity
+This file describes **Full** (the default). Warm Fusion also has **Subtle**, the same system at a lower volume. If the user asks for "Warm Fusion Subtle", follow the Subtle rules below instead of the Full look.
+
+` + WF_SUBTLE_MD;
     }
 
     function generateTailwindConfig() {
+      if (getIntensity() === 'subtle') {
+        return `/** Warm Fusion Subtle: same system, lower volume. */
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  darkMode: 'class',
+  // Download the preset from https://www.mavenbuilderacademy.com.ng/warm-fusion/tailwind.preset.js
+  presets: [require("./tailwind.preset.js").subtle],
+  content: ["./src/**/*.{html,js,jsx,ts,tsx}"],
+};
+
+/* Fonts (add to your <head>):
+   https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Doto:wght@500;700&display=swap
+   Classes: font-display (Space Grotesk 500, tracking-display), font-body (Geist),
+   font-mono text-label tracking-label uppercase text-ink-muted (labels), font-accent text-terra (one word only),
+   border-hairline / border-edge, shadow-wf-sheet (sheet only), hover:shadow-wf-btn-hover (primary button). */`;
+      }
       const font = typographyStacks[currentTheme.fontPairing] || typographyStacks.humanist;
       return `/** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -2261,6 +2845,13 @@ module.exports = {
     }
 
     function generateCssTokens() {
+      if (getIntensity() === 'subtle') {
+        return `/* Warm Fusion Subtle tokens.
+   Load the full token file first (https://www.mavenbuilderacademy.com.ng/warm-fusion/tokens.css),
+   then set <html data-wf-intensity="subtle">. This is the layer it applies: */
+
+` + WF_SUBTLE_CSS;
+      }
       return `/* Warm Fusion Parameterized CSS Tokens */
 :root {
   --wf-ground: ${currentTheme.ground};
@@ -2326,7 +2917,7 @@ module.exports = {
 
     function downloadCurrentCode() {
       const code = document.getElementById('code-display').innerText;
-      const filename = activeExportTab === 'skill' ? 'SKILL.md' : activeExportTab === 'tailwind' ? 'tailwind.config.js' : 'tokens.css';
+      const filename = activeExportTab === 'skill' ? 'SKILL.md' : activeExportTab === 'tailwind' ? 'tailwind.config.js' : (getIntensity() === 'subtle' ? 'tokens.subtle.css' : 'tokens.css');
       const blob = new Blob([code], { type: 'text/plain' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -2443,19 +3034,287 @@ module.exports = {
       document.getElementById('modal-studio-controls').innerHTML = generateControlsTemplate('modal');
       applyPreset(DEFAULT_PRESET);
     });
+
+    // ===== Intensity: Full (default) or Subtle =====
+    const WF_SUBTLE_CSS = `/* ============================================================
+   WARM FUSION SUBTLE: the same system at a lower volume.
+   A token layer only. Turn it on with <html data-wf-intensity="subtle">.
+   Same orange, same warmth, same hard edges, used quietly.
+   ============================================================ */
+[data-wf-intensity="subtle"] {
+  --wf-ground: #F4F3EF;
+  --wf-ground-2: #ECEAE4;
+  --wf-surface: #FFFFFF;
+  --wf-hairline: #DDDAD2;
+  --wf-edge: #141414;
+  --wf-border: var(--wf-hairline);
+  --wf-ink: #141414;
+  --wf-ink-2: #57544E;
+  --wf-muted: #6A665E;
+  --wf-forest: #121212;
+  --wf-pine: #121212;
+  --wf-ink-inv: #F2F0EA;
+  --wf-ink-inv-2: #A7A39B;
+  --wf-code-bg: #121212;
+  --wf-terra: #FB5707;
+  --wf-terra-deep: #D94600;
+  --wf-terra-display: #D94600;
+  --wf-terra-text: #B83B00;
+  --wf-terra-tint: #FCE4D6;
+  --wf-on-terra: #141414;
+  --wf-green: #1E7445;
+  --wf-green-dark: #1E7445;
+  --wf-green-tint: #ECEAE4;
+  --wf-gold: #ECEAE4;
+  --wf-gold-dark: #57544E;
+  --wf-gold-tint: #ECEAE4;
+  --amber-11: #57544E;
+  --wf-blue: #57544E;
+  --wf-blue-text: #57544E;
+  --wf-blue-tint: #ECEAE4;
+  --blue-9: #57544E;
+  --wf-danger: #B42318;
+  --wf-danger-tint: #FBE5E2;
+  --wf-lime: #ECEAE4;
+  --wf-sky: #ECEAE4;
+  --wf-pink: #ECEAE4;
+  --wf-peach: #FCE4D6;
+  --wf-bw: 1px;
+  --wf-bw-thin: 1px;
+  --wf-bw-strong: 1.5px;
+  --wf-shadow: none;
+  --wf-shadow-sm: none;
+  --wf-shadow-lg: none;
+  --wf-shadow-xs: none;
+  --wf-r-xl: 8px;
+  --wf-r-lg: 6px;
+  --wf-r-md: 4px;
+  --wf-r-sm: 3px;
+  --wf-f-disp: "Space Grotesk", -apple-system, sans-serif;
+  --wf-f-body: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --wf-f-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --wf-f-accent: "Doto", "Geist Mono", monospace;
+  --wf-accent-ink: var(--wf-terra-display);
+  --wf-w-disp: 500;
+  --wf-w-ui: 500;
+  --wf-track-disp: -0.03em;
+  --wf-btn-bg: var(--wf-ink);
+  --wf-btn-ink: var(--wf-ground);
+  --wf-btn-edge: var(--wf-ink);
+  --wf-btn-radius: 2px;
+  --wf-btn-font: var(--wf-f-body);
+  --wf-btn-weight: 500;
+  --wf-btn-shadow: none;
+  --wf-btn-shadow-sm: none;
+  --wf-btn-shadow-hover: 4px 4px 0 var(--wf-terra);
+  --wf-btn-lift: translateY(-2px);
+  --wf-btn-press: translateY(0);
+  --wf-btn-shadow-press: none;
+  --wf-btn2-bg: var(--wf-surface);
+  --wf-btn2-ink: var(--wf-ink);
+  --wf-btn2-edge: var(--wf-hairline);
+  --wf-btn2-bw: 1px;
+  --wf-btn2-shadow: none;
+  --wf-btn2-shadow-sm: none;
+  --wf-btn2-shadow-hover: none;
+  --wf-btn2-lift: none;
+  --wf-tag-radius: 2px;
+  --wf-tag-bw: 1px;
+  --wf-tag-size: 10.5px;
+  --wf-tag-weight: 500;
+  --wf-tag-track: 0.12em;
+  --wf-tag-ink: var(--wf-muted);
+  --wf-dialog-radius: 8px;
+  --wf-dialog-edge: var(--wf-edge);
+  --wf-dialog-bw: 1.5px;
+  --wf-dialog-shadow: 6px 6px 0 var(--wf-edge);
+  --wf-dialog-from: scale(0.97);
+  --wf-nav-radius: 4px;
+  --wf-nav-shadow: 4px 4px 0 var(--wf-edge);
+  --wf-sheet-bg: var(--wf-ground);
+  --wf-sheet-border: 1.5px solid var(--wf-edge);
+  --wf-sheet-radius: 6px;
+  --wf-sheet-shadow: 6px 6px 0 var(--wf-edge);
+  --wf-sheet-gap: 28px;
+  --wf-page-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 10% 0%, #EBA67F 0%, transparent 55%), #E2611B;
+  --wf-flare: radial-gradient(40% 60% at 25% 100%, rgba(251,87,7,.55), transparent 70%), radial-gradient(35% 55% at 60% 100%, rgba(255,190,150,.6), transparent 70%), radial-gradient(30% 50% at 85% 100%, rgba(214,40,20,.45), transparent 70%);
+  --wf-gutter: 76px;
+  --wf-gutter-num: block;
+  --wf-row-pad: 40px;
+  --wf-row-gap: 0px;
+  --wf-list-divider: 1px dashed var(--wf-hairline);
+  --wf-notch: block;
+  --wf-dur: 220ms;
+  --wf-dur-fast: 140ms;
+  --wf-ease: cubic-bezier(.22,1,.36,1);
+  --wf-spring-ui: 260ms cubic-bezier(.22,1,.36,1);
+  --wf-spring-page: 420ms cubic-bezier(.16,1,.3,1);
+  --wf-enter: wf-enter var(--wf-spring-page) both;
+  --wf-sheet-max: 1400px;
+  --slate-12: #141414;
+  --wf-scrim: rgba(20, 20, 20, 0.45);
+  --wf-chip-active-bg: var(--wf-ink);
+  --wf-chip-active-ink: var(--wf-ground);
+  --wf-quote-rule: 2px solid var(--wf-edge);
+  --wf-traffic-1: #FB5707;
+  --wf-traffic-2: var(--wf-hairline);
+  --wf-traffic-3: var(--wf-hairline);
+  --wf-input-radius: 3px;
+  --wf-tag-green: var(--wf-ink-2);
+  --wf-on-gold: var(--wf-ink);
+  --wf-toast-success-bg: var(--wf-surface);
+  --wf-toast-success-ink: var(--wf-green);
+  --wf-toast-caution-bg: var(--wf-surface);
+  --wf-toast-caution-ink: var(--wf-terra-text);
+  --wf-toast-error-bg: var(--wf-surface);
+  --wf-toast-error-ink: var(--wf-danger);
+  --wf-toast-info-bg: var(--wf-surface);
+  --wf-toast-info-ink: var(--wf-ink-2);
+  --wf-input-error-bg: var(--wf-surface);
+  --wf-input-success-bg: var(--wf-surface);
+  --wf-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+[data-wf-intensity="subtle"].dark,
+[data-wf-intensity="subtle"][data-theme="dark"],
+.dark [data-wf-intensity="subtle"],
+[data-theme="dark"] [data-wf-intensity="subtle"] {
+  --wf-ground: #151515;
+  --wf-ground-2: #1F1F1F;
+  --wf-surface: #1C1C1C;
+  --wf-hairline: #2A2A2A;
+  --wf-edge: #000000;
+  --wf-border: var(--wf-hairline);
+  --wf-ink: #F2F0EA;
+  --wf-ink-2: #A7A39B;
+  --wf-muted: #908C84;
+  --wf-forest: #0D0D0D;
+  --wf-code-bg: #0D0D0D;
+  --wf-terra-deep: #FF7A33;
+  --wf-terra-display: #FF7A33;
+  --wf-terra-text: #FF7A33;
+  --wf-terra-tint: #3A1A08;
+  --wf-on-terra: #151515;
+  --wf-green: #4CC38A;
+  --wf-green-dark: #4CC38A;
+  --wf-green-tint: #1F1F1F;
+  --wf-gold: #1F1F1F;
+  --wf-gold-dark: #A7A39B;
+  --wf-gold-tint: #1F1F1F;
+  --amber-11: #A7A39B;
+  --wf-blue: #A7A39B;
+  --wf-blue-text: #A7A39B;
+  --wf-blue-tint: #1F1F1F;
+  --blue-9: #A7A39B;
+  --wf-danger: #FF6B5B;
+  --wf-danger-tint: #3A1512;
+  --wf-lime: #1F1F1F;
+  --wf-sky: #1F1F1F;
+  --wf-pink: #1F1F1F;
+  --wf-peach: #3A1A08;
+  --wf-shadow: none;
+  --wf-shadow-sm: none;
+  --wf-shadow-lg: none;
+  --wf-btn-bg: var(--wf-ink);
+  --wf-btn-ink: #151515;
+  --wf-btn-edge: var(--wf-ink);
+  --slate-12: #F2F0EA;
+  --wf-on-green: #151515;
+  --wf-on-danger: #151515;
+  --wf-scrim: rgba(0, 0, 0, 0.6);
+  --wf-chip-active-ink: #151515;
+  --wf-page-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 10% 0%, #6B2A0C 0%, transparent 60%), #2A1206;
+  --wf-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F2F0EA' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+@keyframes wf-enter {
+  from { opacity: 0; transform: translateY(28px); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-wf-intensity="subtle"] { --wf-enter: none; --wf-dialog-from: none; --wf-btn-lift: none; }
+}
+`;
+    let wfStash = null;      // Theme Studio's inline Full tokens, parked while Subtle is on
+    let wfReady = false;
+    function getIntensity() {
+      return document.documentElement.getAttribute('data-wf-intensity') === 'subtle' ? 'subtle' : 'full';
+    }
+    function setIntensity(mode, opts) {
+      mode = mode === 'subtle' ? 'subtle' : 'full';
+      const quiet = opts && opts.quiet;
+      const root = document.documentElement;
+      if (mode === 'subtle') {
+        // Studio values live inline on <html> and would beat the Subtle layer: park them.
+        if (!wfStash) {
+          wfStash = {};
+          for (let i = root.style.length - 1; i >= 0; i--) {
+            const n = root.style[i];
+            if (n.startsWith('--')) wfStash[n] = root.style.getPropertyValue(n);
+          }
+          Object.keys(wfStash).forEach(n => root.style.removeProperty(n));
+        }
+      } else if (wfStash) {
+        Object.keys(wfStash).forEach(n => root.style.setProperty(n, wfStash[n]));
+        wfStash = null;
+      }
+      const changed = getIntensity() !== mode;
+      root.setAttribute('data-wf-intensity', mode);
+      try { localStorage.setItem('wf-intensity', mode); } catch (e) {}
+      document.querySelectorAll('.wf-seg button[data-intensity]').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.intensity === mode));
+      });
+      syncToastCodes();
+      if (typeof renderCode === 'function') renderCode();
+      if (changed && !quiet && wfReady) fireToast('info', mode === 'subtle' ? 'Intensity: Subtle. Same system, lower volume.' : 'Intensity: Full');
+    }
+    function syncToastCodes() {
+      const dark = typeof isDarkMode !== 'undefined' && isDarkMode;
+      const subtle = getIntensity() === 'subtle';
+      const codes = subtle
+        ? (dark ? ['#4CC38A', '#FF7A33', '#FF6B5B', '#A7A39B'] : ['#1E7445', '#B83B00', '#B42318', '#57544E'])
+        : [currentTheme.green, currentTheme.gold, currentTheme.danger, currentTheme.blue];
+      ['success', 'caution', 'error', 'info'].forEach((k, i) => {
+        const el = document.getElementById('toast-' + k + '-code');
+        if (el && codes[i]) el.textContent = String(codes[i]).toUpperCase();
+      });
+    }
+    function syncPreviews() {
+      const theme = (typeof isDarkMode !== 'undefined' && isDarkMode) ? 'dark' : 'light';
+      document.querySelectorAll('iframe[data-wf-preview]').forEach(f => {
+        const want = '/warm-fusion/preview.html?intensity=' + f.dataset.wfPreview + '&theme=' + theme;
+        if (f.getAttribute('src') !== want) f.setAttribute('src', want);
+      });
+    }
+    // Theme Studio tunes Full. Touching a control while Subtle is on switches back to Full first.
+    ['updateToken', 'updateInk', 'updatePhysics', 'setTypographyPairing', 'applyPreset'].forEach(fn => {
+      const orig = window[fn];
+      if (typeof orig !== 'function') return;
+      window[fn] = function () {
+        if (wfReady && getIntensity() === 'subtle') setIntensity('full');
+        return orig.apply(this, arguments);
+      };
+    });
+    window.addEventListener('DOMContentLoaded', () => {
+      // runs after the page's own init (which applies the default preset inline)
+      setIntensity(getIntensity(), { quiet: true });
+      syncPreviews();
+      wfReady = true;
+    });
+
   </script>
 
 <style>
-  .mab-files{margin-top:18px;padding:16px 18px;background:var(--wf-surface);border:2.5px solid var(--wf-border);border-radius:var(--wf-r-md,16px);box-shadow:4px 4px 0 var(--wf-border)}
-  .mab-files__t{font-family:var(--wf-f-disp);font-weight:800;font-size:16px;color:var(--wf-ink);margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .mab-files{margin-top:18px;padding:16px 18px;background:var(--wf-surface);border:var(--wf-bw) solid var(--wf-border);border-radius:var(--wf-r-md,16px);box-shadow:var(--wf-shadow-sm)}
+  .mab-files__t{font-family:var(--wf-f-disp);font-weight:var(--wf-w-disp);font-size:16px;color:var(--wf-ink);margin:0 0 4px;display:flex;align-items:center;gap:8px}
   .mab-files__p{font-size:14px;line-height:1.5;color:var(--wf-ink-2);margin:0 0 10px;max-width:62ch}
   .mab-files__list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   .mab-files__list li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
-  .mab-files__list a{font-family:var(--wf-f-mono);font-size:13px;font-weight:700;color:var(--wf-ink);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+  .mab-files__list a{font-family:var(--wf-f-mono);font-size:13px;font-weight:var(--wf-w-ui);color:var(--wf-ink);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
   .mab-files__list span{font-size:13px;color:var(--wf-muted)}
   .mab-course{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:22px;padding:18px 20px;background:var(--wf-surface,#fff);border:var(--wf-bw,2.5px) solid var(--wf-border,#14261D);border-radius:var(--wf-r-lg,14px);box-shadow:var(--wf-shadow,5px 5px 0 #14261D);text-align:left}
   .mab-course > div{flex:1 1 320px;min-width:0}
-  .mab-course__t{font-family:var(--wf-f-disp);font-weight:800;font-size:19px;line-height:1.2;color:var(--wf-ink);margin:10px 0 4px}
+  .mab-course__t{font-family:var(--wf-f-disp);font-weight:var(--wf-w-disp);letter-spacing:var(--wf-track-disp);font-size:19px;line-height:1.2;color:var(--wf-ink);margin:10px 0 4px}
   .mab-course__p{font-size:14.5px;line-height:1.5;color:var(--wf-ink-2);margin:0;max-width:60ch}
   .mab-course__btn{flex:none}
   .mab-course--foot{margin:0 auto 28px;max-width:760px}
