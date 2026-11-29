@@ -17,12 +17,10 @@ window.MAVEN_COHORT = {
   name: "Cohort 2",
   starts: "2027-01-09",
   foundingUntil: "2027-01-04",          // founding price ends at the start of 4 January
-  foundingPrice: 50000, foundingSplit: 25000,
-  price: 70000, split: 35000,
+  foundingPrice: 50000,
+  price: 70000,
   payUrl: "https://paystack.shop/pay/maven-cohort-2",              // DUMMY: ₦50,000 founding page
-  paySplitUrl: "https://paystack.shop/pay/maven-cohort-2-part",    // DUMMY: ₦25,000 (first of two parts)
-  payUrlFull: "",       // optional: ₦70,000 page from 4 January (falls back to payUrl)
-  paySplitUrlFull: ""   // optional: ₦35,000 part page from 4 January
+  payUrlFull: ""        // optional: ₦70,000 page from 4 January (falls back to payUrl)
 };
 
 // Firebase web app settings for the student app (/app). These are public by design; access is controlled on the server.
