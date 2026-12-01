@@ -154,6 +154,23 @@ h2{font-size:clamp(34px,4.6vw,56px);margin-top:12px}
 .inst .links a{text-decoration:none;color:var(--ink);box-shadow:3px 3px 0 #04100B}
 @media (max-width:800px){.inst{grid-template-columns:1fr}.inst .photo{max-width:320px}}
 
+
+/* tutor passport: hidden by default, shown on request, then locked again */
+.passport{position:relative;background:var(--forest-2)!important}
+.passport img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pp-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:26px;color:#F6EFE3;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 12px,transparent 12px 24px),linear-gradient(160deg,#143A2B,#0B2219)}
+.pp-lbl{position:absolute;top:16px;left:18px;font-size:11px;color:#FFB27A}
+.pp-lock{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);border:2.5px solid var(--ink);box-shadow:4px 4px 0 #04100B}
+.pp-cover p{font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.2;max-width:240px;color:#fff!important;margin:0!important}
+.pp-btn{padding:11px 20px;font-size:16px;box-shadow:4px 4px 0 #04100B!important}
+.pp-note{font-size:13px;color:#A9BCB2}
+.pp-timer{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(0,0,0,.35);display:none}
+.pp-timer i{display:block;height:100%;background:var(--terra);width:100%}
+.passport.open .pp-cover{display:none}.passport.open .pp-timer{display:block}
+.passport.open .pp-timer i{animation:ppT var(--pp-s,8s) linear forwards}
+@keyframes ppT{to{width:0}}
+
 /* pricing */
 .price-wrap>*{min-width:0}
 .price-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:44px;align-items:stretch}
@@ -204,12 +221,64 @@ footer a{color:#F6EFE3}
   .stage{padding:22px}
   .chg{grid-template-columns:1fr}.chg .arrow{transform:rotate(90deg);justify-self:start}
 }
+
+/* ================= ANIMATION PRESETS (preview: pick one) ================= */
+.rv{transition-property:opacity,transform,clip-path,box-shadow,filter;transition-duration:.7s;transition-timing-function:cubic-bezier(.2,.7,.3,1);transition-delay:calc(var(--i,0)*70ms)}
+/* 1 Rise */
+[data-anim="1"] .rv:not(.in){opacity:0;transform:translateY(28px)}
+/* 2 Sticker drop */
+[data-anim="2"] .rv{transition-timing-function:cubic-bezier(.34,1.56,.64,1);transition-duration:.75s}
+[data-anim="2"] .rv.k-card:not(.in){opacity:0;transform:translateY(-34px) rotate(-4deg) scale(.94)}
+[data-anim="2"] .rv.k-head:not(.in){opacity:0;transform:scale(.9)}
+[data-anim="2"] .chip.rv.in:hover{animation:wig .4s}
+@keyframes wig{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+/* 3 Line mask */
+[data-anim="3"] .rv.k-head{transition-duration:.9s}
+[data-anim="3"] .rv.k-head:not(.in){clip-path:inset(0 0 100% 0);transform:translateY(40%)}
+[data-anim="3"] .rv.k-head.in{clip-path:inset(0 0 -20% 0)}
+[data-anim="3"] .rv.k-card:not(.in){opacity:0;transform:translateX(-30px)}
+/* 4 Float & parallax */
+[data-anim="4"] .rv:not(.in){opacity:0;transform:translateY(18px) scale(.98)}
+[data-anim="4"] .hero-card img{animation:bob 4s ease-in-out infinite}
+[data-anim="4"] .st{animation:bob 3.2s ease-in-out infinite}
+[data-anim="4"] .st2{animation-delay:-1.1s}[data-anim="4"] .st3{animation-delay:-2s}
+@keyframes bob{50%{translate:0 -12px}}
+/* 5 Build the shadow (Warm Fusion) */
+[data-anim="5"] .rv.k-card{transition-duration:.55s}
+[data-anim="5"] .rv.k-card:not(.in){opacity:0;transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)!important}
+[data-anim="5"] .rv.k-head:not(.in){opacity:0;filter:blur(8px);transform:translateY(10px)}
+/* 6 Marquee & progress */
+[data-anim="6"] .rv:not(.in){opacity:0;transform:translateY(22px)}
+.sprog{position:fixed;top:0;left:0;height:5px;width:0;background:var(--terra);z-index:70;border-right:2px solid var(--ink);display:none}
+[data-anim="6"] .sprog{display:block}
+[data-anim="6"] .tools .wrap{flex-wrap:nowrap;justify-content:flex-start;overflow:hidden;max-width:none;padding:0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+[data-anim="6"] .tools .track{display:flex;gap:18px;flex:none;animation:mq 26s linear infinite;padding-right:18px}
+@keyframes mq{to{transform:translateX(-100%)}}
+[data-anim="6"] .curr{position:relative}
+[data-anim="6"] .curr::before{content:"";position:absolute;left:-18px;top:0;bottom:0;width:4px;background:rgba(28,32,36,.12);border-radius:4px}
+[data-anim="6"] .curr::after{content:"";position:absolute;left:-18px;top:0;width:4px;height:var(--cp,0%);background:var(--terra);border-radius:4px}
+@media (prefers-reduced-motion:reduce){.rv{transition:none!important;opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}}
+.tools .track{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.tools .track[aria-hidden]{display:none}
+[data-anim="6"] .tools .track{flex-wrap:nowrap}
+[data-anim="6"] .tools .track[aria-hidden]{display:flex}
+[data-anim="6"] .tools .lbl{display:none}
+/* preview switcher */
+.anim-sw{position:fixed;left:14px;bottom:14px;z-index:80;background:#fff;border:2.5px solid var(--ink);border-radius:16px;box-shadow:var(--sh);padding:10px 12px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;max-width:calc(100vw - 28px)}
+.anim-sw b{display:block;margin-bottom:8px}
+.anim-sw .row{display:flex;gap:6px;flex-wrap:wrap}
+.anim-sw button{font:inherit;cursor:pointer;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:6px 10px}
+.anim-sw button[aria-pressed="true"]{background:var(--terra);color:#fff}
+.anim-sw .rp{background:var(--gold)}
+@media (max-width:700px){.anim-sw{bottom:92px}}
+
 /* mobile sticky pay */
 .mpay{display:none}
 @media (max-width:700px){.mpay{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}.mpay .btn{width:100%}body{padding-bottom:84px}}
 </style>
 </head>
-<body>
+<body data-anim="1">
+<div class="sprog" aria-hidden="true"></div>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
@@ -322,12 +391,12 @@ footer a{color:#F6EFE3}
     <h2>Real products from real beginners</h2>
     <p class="lead">Most of these builders had never built a website before the cohort. Tap any card to open the live product.</p>
     <div class="grid3">
-      <a class="proj box" href="https://writeous-writing-studio.vercel.app/" target="_blank" rel="noopener"><div><div class="bar"><i style="background:var(--terra)"></i><i style="background:var(--gold)"></i><i style="background:var(--green)"></i></div><h3>Writeous Writing Studio</h3><p class="by">Zainab Ajileye · presented at Demo Day</p></div><span class="go">Open live site ↗</span></a>
-      <a class="proj box" href="https://building-with-ai-alpha.vercel.app/" target="_blank" rel="noopener" style="background:var(--lime)"><div><div class="bar"><i style="background:var(--terra)"></i><i style="background:var(--gold)"></i><i style="background:var(--green)"></i></div><h3>NUSMADE School Management</h3><p class="by">Oyedele Nusirat Seyi</p></div><span class="go">Open live site ↗</span></a>
-      <a class="proj box" href="https://idanalytics.co/" target="_blank" rel="noopener" style="background:var(--sky)"><div><div class="bar"><i style="background:var(--terra)"></i><i style="background:var(--gold)"></i><i style="background:var(--green)"></i></div><h3>ID Analytics website & LMS</h3><p class="by">Muhsin Hameed</p></div><span class="go">Open live site ↗</span></a>
-      <a class="proj box" href="https://site-9e982fb0354f4945a17bb8ae3c6d6216.freebuff.page/" target="_blank" rel="noopener" style="background:var(--peach)"><div><div class="bar"><i style="background:var(--terra)"></i><i style="background:var(--gold)"></i><i style="background:var(--green)"></i></div><h3>PrepFresh</h3><p class="by">Adijat T. Atanda</p></div><span class="go">Open live site ↗</span></a>
-      <div class="proj box" style="background:var(--gold)"><div><div class="bar"><i style="background:var(--terra)"></i><i style="background:#fff"></i><i style="background:var(--green)"></i></div><h3>Everyday Elegance</h3><p class="by">Oyedele Abdullateef · a showcase platform for small businesses</p></div><span class="go">Built in Cohort 1</span></div>
-      <div class="proj box"><div><div class="bar"><i style="background:var(--terra)"></i><i style="background:var(--gold)"></i><i style="background:var(--green)"></i></div><h3>Your product here</h3><p class="by">Cohort 2 · Demo Day, March 2027</p></div><a class="go" href="#price" style="text-decoration:none">Reserve your seat →</a></div>
+      <a class="proj box" href="https://idanalytics.co/" target="_blank" rel="noopener"><div><div class="bar"><i style="background:var(--terra)"></i><i style="background:#fff"></i><i style="background:var(--green)"></i></div><h3>ID Analytics website &amp; LMS</h3><p class="by">Muhsin Hameed</p></div><span class="go">Open live site ↗</span></a>
+      <a class="proj box" href="https://writeous-writing-studio.vercel.app/" target="_blank" rel="noopener" style="background:var(--lime)"><div><div class="bar"><i style="background:var(--terra)"></i><i style="background:#fff"></i><i style="background:var(--green)"></i></div><h3>Writeous Writing Studio</h3><p class="by">Zainab Ajileye · presented at Demo Day</p></div><span class="go">Open live site ↗</span></a>
+      <a class="proj box" href="https://site-9e982fb0354f4945a17bb8ae3c6d6216.freebuff.page/" target="_blank" rel="noopener" style="background:var(--sky)"><div><div class="bar"><i style="background:var(--terra)"></i><i style="background:#fff"></i><i style="background:var(--green)"></i></div><h3>PrepFresh</h3><p class="by">Adijat T. Atanda</p></div><span class="go">Open live site ↗</span></a>
+      <a class="proj box" href="https://building-with-ai-alpha.vercel.app/" target="_blank" rel="noopener" style="background:var(--peach)"><div><div class="bar"><i style="background:var(--terra)"></i><i style="background:#fff"></i><i style="background:var(--green)"></i></div><h3>NUSMADE School Management</h3><p class="by">Oyedele Nusirat Seyi</p></div><span class="go">Open live site ↗</span></a>
+      <a class="proj box" href="https://minatzee-online-store.vercel.app/" target="_blank" rel="noopener" style="background:var(--gold)"><div><div class="bar"><i style="background:var(--terra)"></i><i style="background:#fff"></i><i style="background:var(--green)"></i></div><h3>Minat Zee online store</h3><p class="by">Gbadamosi Zainab Muminat · innerwear brand</p></div><span class="go">Open live site ↗</span></a>
+      <a class="proj box" href="https://www.aishascache.co.uk/" target="_blank" rel="noopener"><div><div class="bar"><i style="background:var(--terra)"></i><i style="background:#fff"></i><i style="background:var(--green)"></i></div><h3>Aisha's Cache online store</h3><p class="by">Jabir · e-commerce store</p></div><span class="go">Open live site ↗</span></a>
     </div>
   </div>
 </section>
@@ -362,7 +431,17 @@ footer a{color:#F6EFE3}
 
 <section class="sec band" id="instructor">
   <div class="wrap inst">
-    <div class="photo box" style="box-shadow:8px 8px 0 #04100B"><img src="/assets/aleem-facilitator.jpg" alt="Aleem Akinyoola, instructor at Maven Builder Academy"></div>
+    <div class="photo box passport" style="box-shadow:8px 8px 0 #04100B" data-passport>
+      <img data-src="/assets/aleem-facilitator.jpg" alt="Aleem Akinyoola, instructor at Maven Builder Academy" hidden>
+      <div class="pp-cover">
+        <span class="mono pp-lbl">Tutor's passport · locked</span>
+        <span class="pp-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+        <p>Would you like to see your tutor's passport?</p>
+        <button type="button" class="btn pp-btn">Show passport</button>
+        <span class="pp-note">It locks again after a few seconds.</span>
+      </div>
+      <div class="pp-timer" aria-hidden="true"><i></i></div>
+    </div>
     <div>
       <span class="eyebrow">Your instructor</span>
       <h2>Aleem Akinyoola</h2>
@@ -427,6 +506,14 @@ footer a{color:#F6EFE3}
 
 <footer><div class="wrap"><span>© 2026 Maven Builder Academy · a Design Maven Studio product</span><span><a href="/app">Student login</a> · <a href="/warm-fusion">Warm Fusion</a></span></div></footer>
 
+<div class="anim-sw" role="group" aria-label="Animation preview">
+  <b>Preview · animation style</b>
+  <div class="row">
+    <button type="button" data-a="1">1 Rise</button><button type="button" data-a="2">2 Sticker drop</button><button type="button" data-a="3">3 Line mask</button>
+    <button type="button" data-a="4">4 Float</button><button type="button" data-a="5">5 Build shadow</button><button type="button" data-a="6">6 Marquee</button>
+    <button type="button" class="rp" data-replay>↺ Replay</button>
+  </div>
+</div>
 <div class="mpay"><a class="btn" href="https://paystack.shop/pay/mab-cohort-2" data-pay target="_blank" rel="noopener">Reserve my seat · <span data-price-now>₦50,000</span></a></div>
 
 <script>
@@ -447,6 +534,44 @@ footer a{color:#F6EFE3}
     document.querySelectorAll("[data-founding-label]").forEach(function(el){el.textContent="Cohort 2 · one payment";});
     document.querySelectorAll("[data-faq-price]").forEach(function(el){el.textContent=naira(now)+", one payment, no instalments.";});
   }
+})();
+
+// Tutor's passport: the photo isn't loaded until asked for, and locks again after 8 seconds or when scrolled away.
+(function(){
+  var box=document.querySelector('[data-passport]'); if(!box) return;
+  var img=box.querySelector('img'), btn=box.querySelector('.pp-btn'), t=null, SECS=8;
+  function lock(){ clearTimeout(t); box.classList.remove('open'); img.hidden=true; img.removeAttribute('src'); }
+  btn.addEventListener('click',function(){
+    img.src=img.getAttribute('data-src'); img.hidden=false; box.style.setProperty('--pp-s',SECS+'s');
+    box.classList.add('open'); t=setTimeout(lock,SECS*1000);
+  });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting && box.classList.contains('open')) lock(); }); }).observe(box); }
+})();
+
+// Animation presets (preview). Pick with the switcher or ?anim=1..6
+(function(){
+  var B=document.body, heads='.hero h1,.hero .sub,.hero .ctas,.hero .note,.sec h2,.sec .eyebrow,.sec .lead,.final p,.curr-foot';
+  var cards='.hero .chip,.facts>div,.hero-vis,.tools .chip,.card,.stage,.proj,.q,.chg,.inst .photo,.price,.qrbox,.faq details,.final .btn';
+  // marquee track (duplicated chips) for style 6
+  var tw=document.querySelector('.tools .wrap'); if(tw){var lbl=tw.querySelector('.lbl'),chips=[].slice.call(tw.querySelectorAll('.chip'));var tr=document.createElement('div');tr.className='track';chips.forEach(function(c){tr.appendChild(c)});var tr2=tr.cloneNode(true);tr2.setAttribute('aria-hidden','true');tw.appendChild(tr);tw.appendChild(tr2);tw._lbl=lbl;}
+  function tag(sel,k){ document.querySelectorAll(sel).forEach(function(el){ el.classList.add('rv',k); var sib=[].slice.call(el.parentNode.children).filter(function(x){return x.matches(sel)}); el.style.setProperty('--i',Math.min(sib.indexOf(el),6)); }); }
+  tag(heads,'k-head'); tag(cards,'k-card');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);} })},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  // headings are watched through their parent, so a clipped heading still triggers
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ [].forEach.call(e.target.children,function(c){ if(c.classList.contains('k-head')) c.classList.add('in'); }); io2.unobserve(e.target);} })},{threshold:0,rootMargin:'0px 0px -8% 0px'});
+  function observe(){ document.querySelectorAll('.rv').forEach(function(el){ el.classList.remove('in'); if(el.classList.contains('k-head')) io2.observe(el.parentNode); else io.observe(el); }); }
+  function set(n){ B.setAttribute('data-anim',n); document.querySelectorAll('[data-a]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-a')==n)}); try{history.replaceState(null,'','?anim='+n+location.hash)}catch(e){} }
+  var q=(location.search.match(/anim=(\d)/)||[])[1]; set(q&&q>=1&&q<=6?q:'1'); observe();
+  document.querySelectorAll('[data-a]').forEach(function(b){ b.addEventListener('click',function(){ set(b.getAttribute('data-a')); window.scrollTo({top:0,behavior:'auto'}); requestAnimationFrame(observe); }); });
+  document.querySelector('[data-replay]').addEventListener('click',function(){ window.scrollTo({top:0,behavior:'auto'}); requestAnimationFrame(observe); });
+  // scroll-linked bits: parallax (4), progress + curriculum line (6)
+  var vis=document.querySelector('.hero-vis'), bar=document.querySelector('.sprog'), curr=document.querySelector('.curr'), tick=false;
+  function onScroll(){ tick=false; var a=B.getAttribute('data-anim'), y=window.scrollY;
+    if(vis) vis.style.transform = a=='4' ? 'translateY('+Math.min(y*0.12,80)+'px)' : '';
+    if(a=='6'){ var h=document.documentElement.scrollHeight-innerHeight; bar.style.width=(h>0?y/h*100:0)+'%';
+      if(curr){ var r=curr.getBoundingClientRect(), p=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height)); curr.style.setProperty('--cp',(p*100)+'%'); } }
+  }
+  addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(onScroll);} },{passive:true}); onScroll();
 })();
 </script>
 </body>
