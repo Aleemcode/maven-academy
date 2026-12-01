@@ -19,7 +19,7 @@ window.MAVEN_COHORT = {
   foundingUntil: "2027-01-04",          // founding price ends at the start of 4 January
   foundingPrice: 50000,
   price: 70000,
-  payUrl: "https://paystack.shop/pay/maven-cohort-2",              // DUMMY: ₦50,000 founding page
+  payUrl: "https://paystack.shop/pay/mab-cohort-2",                // ₦50,000 founding page (Cohort 2)
   payUrlFull: ""        // optional: ₦70,000 page from 4 January (falls back to payUrl)
 };
 
