@@ -49,7 +49,7 @@ h2{font-size:clamp(34px,4.6vw,56px);margin-top:12px}
 .nav{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.92);backdrop-filter:blur(10px);border-bottom:var(--bw) solid var(--ink)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
-.brand img{height:32px}
+.brand img{height:40px;width:auto}
 .nav ul{display:flex;gap:26px;list-style:none;font-weight:600;font-size:15px}
 .nav ul a{text-decoration:none}.nav ul a:hover{color:var(--terra-d)}
 .nav .btn{padding:10px 18px;font-size:15px;box-shadow:var(--sh-sm)}
@@ -239,13 +239,13 @@ h2{font-size:clamp(34px,4.6vw,56px);margin-top:12px}
 .final p{font-size:19px;margin-top:16px}
 .final .btn{background:#fff;color:var(--ink);margin-top:30px;font-size:20px}
 footer{background:var(--forest);color:#A9BCB2;padding:30px 0;font-size:14px;border-top:var(--bw) solid var(--ink)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer a{color:#F6EFE3}
 
 @media (max-width:600px){
   html,body{overflow-x:hidden}
   .nav .btn{white-space:nowrap;padding:9px 14px;font-size:14px}
-  .brand{font-size:16px}.brand img{height:26px}
+  .brand img{height:34px}
   .st1{left:-6px}.st2{right:-6px}.st3{left:-4px}
   .sec{padding:72px 0}
   .price-wrap>*{min-width:0}.price{padding:24px}.price .amt{font-size:58px}.price .btn{font-size:17px;padding:16px}
@@ -279,7 +279,11 @@ footer a{color:#F6EFE3}
 @media (max-width:700px){.spill{font-size:9.5px}}
 /* ending: wordmark that fills like water, Maven lands on it */
 .ending{background:var(--forest);border-top:var(--bw) solid var(--ink);padding:calc(min(220px,30vw) + 120px) 0 70px;overflow:hidden;position:relative}
-.ending .wm{position:relative;max-width:1400px;margin:0 auto;padding:0 24px}
+.mk-field{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.ending .wm{position:relative;z-index:1;pointer-events:none}
+.ending .wm .ask{pointer-events:auto}
+.ending .cap{position:relative;z-index:1}
+.ending .wm{max-width:1400px;margin:0 auto;padding:0 24px}
 .wm-t{font-family:var(--disp);font-weight:800;font-size:9vw;line-height:1.12;padding-bottom:.08em;letter-spacing:-.05em;white-space:nowrap;text-align:center}
 .wm-out{color:transparent;-webkit-text-stroke:2px rgba(246,239,227,.55)}
 .wm-fill{position:absolute;top:0;left:24px;right:24px;color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:repeat-x,no-repeat}
@@ -321,7 +325,7 @@ footer a{color:#F6EFE3}
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="/assets/brand/maven-mark-dark.svg" alt="">Maven Builder Academy</a>
+    <a class="brand" href="#top" aria-label="Maven Builder Academy, back to top"><img src="/assets/brand/maven-lockup-dark.svg" alt="Maven Builder Academy" width="719" height="193"></a>
     <ul>
       <li><a href="#curriculum">Curriculum</a></li>
       <li><a href="#projects">Student projects</a></li>
@@ -545,6 +549,7 @@ footer a{color:#F6EFE3}
 </section>
 
 <section class="ending" aria-label="Maven Builder Academy">
+  <canvas class="mk-field" aria-hidden="true"></canvas>
   <div class="wm">
     <div class="wm-t wm-out" aria-hidden="true">Maven Builder Academy</div>
     <div class="wm-t wm-fill" aria-hidden="true">Maven Builder Academy</div>
@@ -553,7 +558,7 @@ footer a{color:#F6EFE3}
   </div>
   <p class="cap">You made it to the end · Questions? Ask Maven</p>
 </section>
-<footer><div class="wrap"><span>© 2026 Maven Builder Academy · a Design Maven Studio product</span><span><a href="/app">Student login</a> · <a href="/warm-fusion">Warm Fusion</a></span></div></footer>
+<footer><div class="wrap"><img src="/assets/brand/maven-lockup-light.svg" alt="Maven Builder Academy" width="719" height="193" style="height:34px;width:auto"><span>© 2026 Maven Builder Academy · a Design Maven Studio product</span><span><a href="/app">Student login</a> · <a href="/warm-fusion">Warm Fusion</a></span></div></footer>
 
 <div class="vm" id="vm" role="dialog" aria-modal="true" aria-label="The builder's mindset video" aria-hidden="true">
   <div class="vm-wrap"><div class="vm-box">
@@ -717,6 +722,40 @@ footer a{color:#F6EFE3}
   m.querySelector('.vm-x').addEventListener('click',close);
   m.addEventListener('click',function(e){ if(e.target===m) close(); });
   addEventListener('keydown',function(e){ if(e.key==='Escape'&&m.classList.contains('open')) close(); });
+})();
+
+// Logo field: the Maven mark as a cloud of dots behind the ending. Move or touch to scatter it; it pulls itself back together.
+(function(){
+  var cv=document.querySelector('.mk-field'); if(!cv||!cv.getContext) return;
+  var cx=cv.getContext('2d'), sec=cv.parentNode, rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pts=[], W=0, H=0, dpr=Math.min(2,devicePixelRatio||1), mx=-9999, my=-9999, running=false, visible=false;
+  var img=new Image(); img.src='/assets/brand/maven-mark-light.svg';
+  function build(){
+    var r=sec.getBoundingClientRect(); W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    var mh=Math.min(H*0.86, W*0.62), mw=mh*180/193, ox=(W-mw)/2, oy=(H-mh)/2-H*0.02;
+    var gap=Math.max(6,Math.round(mh/62)), oc=document.createElement('canvas'); oc.width=Math.ceil(mw); oc.height=Math.ceil(mh);
+    var o=oc.getContext('2d'); o.drawImage(img,0,0,mw,mh); var d=o.getImageData(0,0,oc.width,oc.height).data; pts=[];
+    for(var y=0;y<oc.height;y+=gap) for(var x=0;x<oc.width;x+=gap){ var i=(y*oc.width+x)*4; if(d[i+3]>140){
+      var warm=d[i]>150&&d[i+1]<120; pts.push({hx:ox+x,hy:oy+y,x:ox+x,y:oy+y,vx:0,vy:0,c:warm?'247,107,21':'246,239,227',a:warm?.36:.15,s:gap*0.34}); } }
+    draw();
+  }
+  function draw(){ cx.clearRect(0,0,W,H); for(var k=0;k<pts.length;k++){ var p=pts[k]; cx.fillStyle='rgba('+p.c+','+p.a+')'; cx.beginPath(); cx.arc(p.x,p.y,p.s,0,6.283); cx.fill(); } }
+  function step(){
+    var moving=false, R=110, R2=R*R;
+    for(var k=0;k<pts.length;k++){ var p=pts[k], dx=p.x-mx, dy=p.y-my, d2=dx*dx+dy*dy;
+      if(d2<R2){ var d=Math.sqrt(d2)||1, f=(1-d/R)*7; p.vx+=dx/d*f; p.vy+=dy/d*f; }
+      p.vx+=(p.hx-p.x)*0.045; p.vy+=(p.hy-p.y)*0.045; p.vx*=0.86; p.vy*=0.86; p.x+=p.vx; p.y+=p.vy;
+      if(Math.abs(p.vx)+Math.abs(p.vy)>0.03||Math.abs(p.x-p.hx)+Math.abs(p.y-p.hy)>0.3) moving=true; }
+    draw();
+    if(moving||mx>-9999) requestAnimationFrame(step); else running=false;
+  }
+  function kick(){ if(!running&&visible&&!rm){ running=true; requestAnimationFrame(step); } }
+  function at(e){ var r=cv.getBoundingClientRect(), t=e.touches?e.touches[0]:e; mx=t.clientX-r.left; my=t.clientY-r.top; kick(); }
+  function out(){ mx=-9999; my=-9999; kick(); }
+  sec.addEventListener('pointermove',at); sec.addEventListener('pointerdown',at); sec.addEventListener('pointerleave',out);
+  sec.addEventListener('touchmove',at,{passive:true}); sec.addEventListener('touchend',out);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(!visible) out(); }).observe(sec); else visible=true;
+  img.onload=build; addEventListener('resize',function(){ if(img.complete) build(); });
 })();
 </script>
 </body>
