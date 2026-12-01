@@ -80,7 +80,7 @@ h2{font-size:clamp(34px,4.6vw,56px);margin-top:12px}
 .st{position:absolute;z-index:2;box-shadow:3px 3px 0 #04100B}
 .st1{top:16%;left:-18px;background:var(--lime);transform:rotate(-6deg)}
 .st2{top:44%;right:-14px;background:var(--sky);transform:rotate(5deg)}
-.st3{bottom:14%;left:-10px;background:var(--gold);transform:rotate(-3deg)}
+.st3{bottom:30%;left:-10px;background:var(--gold);transform:rotate(-3deg)}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-vis{max-width:420px;margin:0 auto;width:100%}.facts{grid-template-columns:repeat(2,1fr)}}
 
 /* tools strip */
@@ -170,6 +170,27 @@ h2{font-size:clamp(34px,4.6vw,56px);margin-top:12px}
 .passport.open .pp-cover{display:none}.passport.open .pp-timer{display:block}
 .passport.open .pp-timer i{animation:ppT var(--pp-s,8s) linear forwards}
 @keyframes ppT{to{width:0}}
+
+
+/* hero play button + video modal */
+.play{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border:2.5px solid var(--ink);border-radius:999px;background:#F6EFE3;color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink);white-space:nowrap;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.play:hover{transform:translateX(-50%) translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.play .pb{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--terra);color:#fff;border:2.5px solid var(--ink);flex:none}
+.play .pb svg{margin-left:3px}
+.play .pb::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2.5px solid var(--terra);animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.play .pl{display:flex;flex-direction:column;text-align:left;line-height:1.15}
+.play .pl b{font-family:var(--disp);font-weight:800;font-size:16px}
+.play .pl small{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.vm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(8,20,15,.82);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+.vm.open{opacity:1;pointer-events:auto}
+.vm-box{position:relative;height:min(86vh,calc((100vw - 40px)*16/9));aspect-ratio:9/16;border:3px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--forest);box-shadow:10px 10px 0 #04100B;transform:scale(.9) rotate(-2deg);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.vm.open .vm-box{transform:none}
+.vm video{width:100%;height:100%;object-fit:cover;display:block;background:var(--forest)}
+.vm-x{position:absolute;top:-2px;right:-58px;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:#F6EFE3;font-size:24px;line-height:1;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+@media (max-width:700px){.vm-x{right:10px;top:10px;z-index:2}}
+.vm-miss{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:#F6EFE3;font-family:var(--disp);font-weight:700;font-size:20px}
+.vm.missing .vm-miss{display:grid}
 
 /* pricing */
 .price-wrap>*{min-width:0}
@@ -332,6 +353,7 @@ footer a{color:#F6EFE3}
     <div class="hero-vis">
       <div class="hero-card">
         <span class="mono">Builder · Cohort 2</span>
+        <button type="button" class="play" data-video aria-label="Play the builder's mindset video"><span class="pb"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg></span><span class="pl"><b>The builder's mindset</b><small>Watch · 45 sec</small></span></button>
         <img src="/assets/maven.png" alt="Maven, the academy's mascot: a figure in an orange hoodie and visor holding a radio" width="531" height="1059">
       </div>
       <span class="chip st st1">Build</span><span class="chip st st2">Ship</span><span class="chip st st3">Demo Day</span>
@@ -532,6 +554,13 @@ footer a{color:#F6EFE3}
 </section>
 <footer><div class="wrap"><span>© 2026 Maven Builder Academy · a Design Maven Studio product</span><span><a href="/app">Student login</a> · <a href="/warm-fusion">Warm Fusion</a></span></div></footer>
 
+<div class="vm" id="vm" role="dialog" aria-modal="true" aria-label="The builder's mindset video" aria-hidden="true">
+  <div class="vm-box">
+    <video id="vm-v" playsinline controls preload="none" poster="/assets/video/builders-mindset-poster.jpg"><source src="/assets/video/builders-mindset.mp4" type="video/mp4"></video>
+    <div class="vm-miss">The video is on its way.</div>
+    <button type="button" class="vm-x" aria-label="Close video">×</button>
+  </div>
+</div>
 <div class="mc" id="mc" role="dialog" aria-label="Ask Maven" aria-hidden="true">
   <div class="mc-h"><span class="av"><img src="/assets/maven.png" alt=""></span><span><b>Maven</b><small>Your guide to the academy</small></span><button type="button" class="mc-x" aria-label="Close chat">×</button></div>
   <div class="mc-b" id="mc-b"></div>
@@ -676,6 +705,18 @@ footer a{color:#F6EFE3}
     d.querySelector('summary').addEventListener('click',function(e){ e.preventDefault(); if(d._a){ d._a.cancel(); d._a=null; }
       if(d.classList.contains('is-open')) shut(d); else { list.forEach(function(o){ if(o!==d && o.classList.contains('is-open')) shut(o); }); show(d); } });
   });
+})();
+
+// Builder's mindset video: opens from the hero, plays with sound, stops and resets on close
+(function(){
+  var m=document.getElementById('vm'), v=document.getElementById('vm-v'); if(!m) return; var last=null;
+  v.addEventListener('error',function(){ m.classList.add('missing'); },true);
+  function open(){ last=document.activeElement; m.classList.add('open'); m.setAttribute('aria-hidden','false'); try{ v.currentTime=0; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){} m.querySelector('.vm-x').focus(); }
+  function close(){ m.classList.remove('open'); m.setAttribute('aria-hidden','true'); try{ v.pause(); }catch(e){} if(last&&last.focus) last.focus(); }
+  document.querySelectorAll('[data-video]').forEach(function(b){ b.addEventListener('click',open); });
+  m.querySelector('.vm-x').addEventListener('click',close);
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape'&&m.classList.contains('open')) close(); });
 })();
 </script>
 </body>
