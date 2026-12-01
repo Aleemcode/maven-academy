@@ -198,9 +198,18 @@ h2{font-size:clamp(34px,4.6vw,56px);margin-top:12px}
 .faq details{background:#fff;border:var(--bw) solid var(--ink);border-radius:16px;box-shadow:var(--sh-sm)}
 .faq summary{cursor:pointer;list-style:none;padding:18px 22px;font-family:var(--disp);font-weight:700;font-size:19px;display:flex;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--terra)}
-.faq details[open] summary::after{content:"–"}
-.faq details p{padding:0 22px 20px;color:var(--ink-2)}
+.faq summary::after{display:none}
+.faq .ic{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:var(--ground);transition:background .35s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.faq .ic::before,.faq .ic::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2.5px;margin:-1.25px 0 0 -6px;background:var(--ink);border-radius:2px;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.faq .ic::after{transform:rotate(90deg)}
+.faq details.is-open .ic{background:var(--terra);transform:rotate(180deg)}
+.faq details.is-open .ic::before,.faq details.is-open .ic::after{background:#fff}
+.faq details.is-open .ic::after{transform:rotate(0)}
+.faq details{transition:opacity .75s cubic-bezier(.34,1.56,.64,1),transform .75s cubic-bezier(.34,1.56,.64,1),background .3s,box-shadow .3s}
+.faq details.is-open{background:var(--peach);box-shadow:var(--sh)}
+.faq .fb{overflow:hidden}
+.faq .fb p{padding:0 22px 20px;color:var(--ink-2);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.3,1)}
+.faq details:not(.is-open) .fb p{opacity:0;transform:translateY(-8px)}
 
 /* final */
 .final{background:var(--terra);border-top:var(--bw) solid var(--ink);color:#fff;text-align:center}
@@ -493,13 +502,13 @@ footer a{color:#F6EFE3}
   <div class="wrap">
     <div class="center"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2></div>
     <div class="faq">
-      <details open><summary>Do I need to know how to code or design?</summary><p>No. That's the point. You'll learn to direct AI to build, and pick up a designer's eye by doing, not studying. You won't need Figma or any design tool.</p></details>
-      <details><summary>I'm a complete beginner. Will I keep up?</summary><p>Yes. Most of Cohort 1 had never built a website. Cohort 2 is slower and more step by step: recorded lessons you can replay, and a weekly live class focused on building together.</p></details>
-      <details><summary>Is it live, or self-paced?</summary><p>Both. Short recorded lessons you take at your own pace, plus one live class every weekend. You pick a Saturday or a Sunday group, and every live class is recorded.</p></details>
-      <details><summary>Can I afford the tools on top of the course?</summary><p>Yes. Every tool we use is free to start, and the whole cohort runs on free tiers. A paid tier only becomes worth it later; your choice, and I'll tell you when.</p></details>
-      <details><summary>What happens after I pay?</summary><p>You'll land on a short welcome page. Tap the WhatsApp button there to send your name and Paystack receipt, and we'll add you to the private cohort group where every session link and update is shared.</p></details>
-      <details><summary>Do I get a certificate?</summary><p>Yes. Everyone who completes the cohort gets a certificate of completion that anyone can verify online. Standout products get featured on our platforms.</p></details>
-      <details><summary>How much is it?</summary><p data-faq-price>₦50,000 founding price until 3 January. From 4 January it's ₦70,000. One payment, no instalments.</p></details>
+      <details open><summary>Do I need to know how to code or design?<span class="ic" aria-hidden="true"></span></summary><div class="fb"><p>No. That's the point. You'll learn to direct AI to build, and pick up a designer's eye by doing, not studying. You won't need Figma or any design tool.</p></div></details>
+      <details><summary>I'm a complete beginner. Will I keep up?<span class="ic" aria-hidden="true"></span></summary><div class="fb"><p>Yes. Most of Cohort 1 had never built a website. Cohort 2 is slower and more step by step: recorded lessons you can replay, and a weekly live class focused on building together.</p></div></details>
+      <details><summary>Is it live, or self-paced?<span class="ic" aria-hidden="true"></span></summary><div class="fb"><p>Both. Short recorded lessons you take at your own pace, plus one live class every weekend. You pick a Saturday or a Sunday group, and every live class is recorded.</p></div></details>
+      <details><summary>Can I afford the tools on top of the course?<span class="ic" aria-hidden="true"></span></summary><div class="fb"><p>Yes. Every tool we use is free to start, and the whole cohort runs on free tiers. A paid tier only becomes worth it later; your choice, and I'll tell you when.</p></div></details>
+      <details><summary>What happens after I pay?<span class="ic" aria-hidden="true"></span></summary><div class="fb"><p>You'll land on a short welcome page. Tap the WhatsApp button there to send your name and Paystack receipt, and we'll add you to the private cohort group where every session link and update is shared.</p></div></details>
+      <details><summary>Do I get a certificate?<span class="ic" aria-hidden="true"></span></summary><div class="fb"><p>Yes. Everyone who completes the cohort gets a certificate of completion that anyone can verify online. Standout products get featured on our platforms.</p></div></details>
+      <details><summary>How much is it?<span class="ic" aria-hidden="true"></span></summary><div class="fb"><p data-faq-price>₦50,000 founding price until 3 January. From 4 January it's ₦70,000. One payment, no instalments.</p></div></details>
     </div>
   </div>
 </section>
@@ -652,6 +661,21 @@ footer a{color:#F6EFE3}
   document.querySelectorAll('[data-chat]').forEach(function(b){ b.addEventListener('click',open); });
   box.querySelector('.mc-x').addEventListener('click',close);
   addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+
+// FAQ accordion: smooth height animation on open and close (one open at a time)
+(function(){
+  var list=[].slice.call(document.querySelectorAll('.faq details')), rm=matchMedia('(prefers-reduced-motion: reduce)').matches, E='cubic-bezier(.2,.7,.3,1)';
+  function shut(d){ if(!d.open) return; var b=d.querySelector('.fb'); d.classList.remove('is-open');
+    if(rm){ d.open=false; return; }
+    var a=b.animate([{height:b.offsetHeight+'px'},{height:'0px'}],{duration:320,easing:E}); d._a=a; a.onfinish=function(){ d.open=false; d._a=null; }; }
+  function show(d){ var b=d.querySelector('.fb'); d.open=true; d.classList.add('is-open');
+    if(rm) return; var h=b.offsetHeight; var a=b.animate([{height:'0px'},{height:h+'px'}],{duration:420,easing:E}); d._a=a; a.onfinish=function(){ d._a=null; }; }
+  list.forEach(function(d){
+    if(d.open) d.classList.add('is-open');
+    d.querySelector('summary').addEventListener('click',function(e){ e.preventDefault(); if(d._a){ d._a.cancel(); d._a=null; }
+      if(d.classList.contains('is-open')) shut(d); else { list.forEach(function(o){ if(o!==d && o.classList.contains('is-open')) shut(o); }); show(d); } });
+  });
 })();
 </script>
 </body>
