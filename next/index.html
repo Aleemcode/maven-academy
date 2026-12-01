@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -222,63 +222,71 @@ footer a{color:#F6EFE3}
   .chg{grid-template-columns:1fr}.chg .arrow{transform:rotate(90deg);justify-self:start}
 }
 
-/* ================= ANIMATION PRESETS (preview: pick one) ================= */
-.rv{transition-property:opacity,transform,clip-path,box-shadow,filter;transition-duration:.7s;transition-timing-function:cubic-bezier(.2,.7,.3,1);transition-delay:calc(var(--i,0)*70ms)}
-/* 1 Rise */
-[data-anim="1"] .rv:not(.in){opacity:0;transform:translateY(28px)}
-/* 2 Sticker drop */
-[data-anim="2"] .rv{transition-timing-function:cubic-bezier(.34,1.56,.64,1);transition-duration:.75s}
-[data-anim="2"] .rv.k-card:not(.in){opacity:0;transform:translateY(-34px) rotate(-4deg) scale(.94)}
-[data-anim="2"] .rv.k-head:not(.in){opacity:0;transform:scale(.9)}
-[data-anim="2"] .chip.rv.in:hover{animation:wig .4s}
+/* ================= MOTION: sticker drop + marquee ================= */
+.rv{transition:opacity .75s cubic-bezier(.34,1.56,.64,1),transform .75s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i,0)*70ms)}
+.js .rv.k-card:not(.in){opacity:0;transform:translateY(-34px) rotate(-4deg) scale(.94)}
+.js .rv.k-head:not(.in){opacity:0;transform:scale(.92)}
+.chip.rv.in:hover{animation:wig .4s}
 @keyframes wig{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
-/* 3 Line mask */
-[data-anim="3"] .rv.k-head{transition-duration:.9s}
-[data-anim="3"] .rv.k-head:not(.in){clip-path:inset(0 0 100% 0);transform:translateY(40%)}
-[data-anim="3"] .rv.k-head.in{clip-path:inset(0 0 -20% 0)}
-[data-anim="3"] .rv.k-card:not(.in){opacity:0;transform:translateX(-30px)}
-/* 4 Float & parallax */
-[data-anim="4"] .rv:not(.in){opacity:0;transform:translateY(18px) scale(.98)}
-[data-anim="4"] .hero-card img{animation:bob 4s ease-in-out infinite}
-[data-anim="4"] .st{animation:bob 3.2s ease-in-out infinite}
-[data-anim="4"] .st2{animation-delay:-1.1s}[data-anim="4"] .st3{animation-delay:-2s}
-@keyframes bob{50%{translate:0 -12px}}
-/* 5 Build the shadow (Warm Fusion) */
-[data-anim="5"] .rv.k-card{transition-duration:.55s}
-[data-anim="5"] .rv.k-card:not(.in){opacity:0;transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)!important}
-[data-anim="5"] .rv.k-head:not(.in){opacity:0;filter:blur(8px);transform:translateY(10px)}
-/* 6 Marquee & progress */
-[data-anim="6"] .rv:not(.in){opacity:0;transform:translateY(22px)}
-.sprog{position:fixed;top:0;left:0;height:5px;width:0;background:var(--terra);z-index:70;border-right:2px solid var(--ink);display:none}
-[data-anim="6"] .sprog{display:block}
-[data-anim="6"] .tools .wrap{flex-wrap:nowrap;justify-content:flex-start;overflow:hidden;max-width:none;padding:0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-[data-anim="6"] .tools .track{display:flex;gap:18px;flex:none;animation:mq 26s linear infinite;padding-right:18px}
+/* tools marquee */
+.tools .wrap{gap:0;flex-wrap:nowrap;justify-content:flex-start;overflow:hidden;max-width:none;padding:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tools .track{display:flex;gap:14px;flex:none;padding-right:14px;animation:mq 30s linear infinite}
+.tools:hover .track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-100%)}}
-[data-anim="6"] .curr{position:relative}
-[data-anim="6"] .curr::before{content:"";position:absolute;left:-18px;top:0;bottom:0;width:4px;background:rgba(28,32,36,.12);border-radius:4px}
-[data-anim="6"] .curr::after{content:"";position:absolute;left:-18px;top:0;width:4px;height:var(--cp,0%);background:var(--terra);border-radius:4px}
-@media (prefers-reduced-motion:reduce){.rv{transition:none!important;opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}}
-.tools .track{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.tools .track[aria-hidden]{display:none}
-[data-anim="6"] .tools .track{flex-wrap:nowrap}
-[data-anim="6"] .tools .track[aria-hidden]{display:flex}
-[data-anim="6"] .tools .lbl{display:none}
-/* preview switcher */
-.anim-sw{position:fixed;left:14px;bottom:14px;z-index:80;background:#fff;border:2.5px solid var(--ink);border-radius:16px;box-shadow:var(--sh);padding:10px 12px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;max-width:calc(100vw - 28px)}
-.anim-sw b{display:block;margin-bottom:8px}
-.anim-sw .row{display:flex;gap:6px;flex-wrap:wrap}
-.anim-sw button{font:inherit;cursor:pointer;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:6px 10px}
-.anim-sw button[aria-pressed="true"]{background:var(--terra);color:#fff}
-.anim-sw .rp{background:var(--gold)}
-@media (max-width:700px){.anim-sw{bottom:92px}}
+/* curriculum line */
+.curr{position:relative}
+.curr::before,.curr::after{content:"";position:absolute;left:-18px;top:0;width:4px;border-radius:4px}
+.curr::before{bottom:0;background:rgba(28,32,36,.12)}
+.curr::after{height:var(--cp,0%);background:var(--terra)}
+@media (max-width:1240px){.curr::before,.curr::after{display:none}}
+/* scroll progress line + section pill */
+.sprog{position:fixed;top:68px;left:0;height:3px;width:0;background:var(--terra);z-index:70;pointer-events:none}
+.spill{position:fixed;top:68px;left:0;z-index:71;display:flex;align-items:center;gap:7px;padding:4px 10px 4px 8px;border:1.5px solid var(--ink);border-top:0;border-radius:0 0 10px 10px;background:var(--ground);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);box-shadow:2px 2px 0 var(--ink);opacity:0;transform:translateY(-100%);transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+.spill.on{opacity:1;transform:none}
+.spill i{width:7px;height:7px;border-radius:50%;background:var(--terra)}
+.spill b{font-weight:700}.spill span{color:var(--muted)}
+@media (max-width:700px){.spill{font-size:9.5px}}
+/* ending: wordmark that fills like water, Maven lands on it */
+.ending{background:var(--forest);border-top:var(--bw) solid var(--ink);padding:calc(min(220px,30vw) + 120px) 0 70px;overflow:hidden;position:relative}
+.ending .wm{position:relative;max-width:1400px;margin:0 auto;padding:0 24px}
+.wm-t{font-family:var(--disp);font-weight:800;font-size:9vw;line-height:1.12;padding-bottom:.08em;letter-spacing:-.05em;white-space:nowrap;text-align:center}
+.wm-out{color:transparent;-webkit-text-stroke:2px rgba(246,239,227,.55)}
+.wm-fill{position:absolute;top:0;left:24px;right:24px;color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:repeat-x,no-repeat}
+.wm-maven{position:absolute;height:min(220px,30vw);width:auto;opacity:0;transform:translateY(-120px);transition:transform .7s cubic-bezier(.34,1.56,.64,1),opacity .3s;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));pointer-events:none}
+.ending.full .wm-maven{opacity:1;transform:none}
+.ask{position:absolute;white-space:nowrap;bottom:calc(100% + min(150px,17vw));display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:2.5px solid var(--ink);border-radius:18px 18px 18px 4px;background:#F6EFE3;color:var(--ink);font-family:var(--disp);font-weight:800;font-size:16px;cursor:pointer;box-shadow:4px 4px 0 #04100B;opacity:0;transform:scale(.6);transform-origin:0 100%;transition:transform .45s cubic-bezier(.34,1.56,.64,1) .45s,opacity .2s .45s}
+.ending.full .ask{opacity:1;transform:none}
+.ask:hover{background:var(--gold)}
+.ask .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(70,167,88,.25)}
+.ending .cap{text-align:center;color:#A9BCB2;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:28px}
+/* chat */
+.mc{position:fixed;right:18px;bottom:18px;z-index:90;width:min(370px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 40px));display:flex;flex-direction:column;background:var(--ground);border:2.5px solid var(--ink);border-radius:22px;box-shadow:var(--sh-lg);opacity:0;transform:translateY(20px) scale(.96);pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.mc.open{opacity:1;transform:none;pointer-events:auto}
+.mc-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:2.5px solid var(--ink);background:var(--forest);color:#F6EFE3;border-radius:19px 19px 0 0}
+.mc-h .av{width:38px;height:38px;border-radius:50%;background:var(--neon);border:2px solid var(--ink);overflow:hidden;flex:none}
+.mc-h .av img{width:100%;height:170%;object-fit:cover;object-position:top}
+.mc-h b{font-family:var(--disp);font-size:17px;display:block}.mc-h small{font-size:12px;color:#A9BCB2}
+.mc-x{margin-left:auto;background:none;border:0;color:#F6EFE3;font-size:24px;cursor:pointer;line-height:1;padding:4px 8px}
+.mc-b{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mc-m{max-width:85%;padding:10px 13px;border-radius:14px;border:2px solid var(--ink);font-size:15px;line-height:1.45}
+.mc-m.bot{background:#fff;border-bottom-left-radius:4px}
+.mc-m.me{align-self:flex-end;background:var(--terra);color:#fff;border-bottom-right-radius:4px}
+.mc-cta{align-self:flex-start;text-decoration:none;font-weight:700;background:var(--gold);border:2px solid var(--ink);border-radius:999px;padding:8px 14px;box-shadow:2px 2px 0 var(--ink)}
+.mc-ty{display:flex;gap:4px;padding:12px;border:2px solid var(--ink);border-radius:14px;background:#fff;width:max-content}
+.mc-ty i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:ty 1s infinite}.mc-ty i:nth-child(2){animation-delay:.15s}.mc-ty i:nth-child(3){animation-delay:.3s}
+@keyframes ty{50%{transform:translateY(-4px)}}
+.mc-qs{display:flex;flex-wrap:wrap;gap:7px;padding:12px 14px;border-top:2px dashed rgba(28,32,36,.25)}
+.mc-qs button{font:600 13px var(--body);cursor:pointer;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:6px 11px}
+.mc-qs button:hover{background:var(--peach)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}.tools .track{animation:none}.wm-maven,.ask{transition:none}}
 
 /* mobile sticky pay */
 .mpay{display:none}
 @media (max-width:700px){.mpay{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}.mpay .btn{width:100%}body{padding-bottom:84px}}
 </style>
 </head>
-<body data-anim="1">
-<div class="sprog" aria-hidden="true"></div>
+<body>
+<div class="sprog" aria-hidden="true"></div><div class="spill" aria-hidden="true"><i></i><b data-sn>01 / 11</b><span data-sl>Intro</span></div>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
@@ -294,7 +302,7 @@ footer a{color:#F6EFE3}
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero" id="top" data-sec="Intro">
   <div class="wrap">
     <div>
       <span class="chip"><i></i>Cohort 2 · starts 9 January 2027</span>
@@ -322,14 +330,14 @@ footer a{color:#F6EFE3}
   </div>
 </header>
 
-<div class="tools" aria-label="Tools you'll use">
+<div class="tools" aria-label="Tools you'll use, all free to start">
   <div class="wrap">
-    <span class="lbl">Tools you'll use · all free to start</span>
+    
     <span class="chip">Claude</span><span class="chip">Google AI Studio</span><span class="chip">Stitch</span><span class="chip">Antigravity</span><span class="chip">GitHub</span><span class="chip">Vercel</span><span class="chip">Supabase</span>
   </div>
 </div>
 
-<section class="sec" id="outcomes">
+<section class="sec" id="outcomes" data-sec="What you get">
   <div class="wrap">
     <span class="eyebrow">What you leave with</span>
     <h2>Eight weeks. One real product.<br>Yours, live, with your name on it.</h2>
@@ -344,7 +352,7 @@ footer a{color:#F6EFE3}
   </div>
 </section>
 
-<section class="sec band" id="how">
+<section class="sec band" id="how" data-sec="How it works">
   <div class="wrap">
     <span class="eyebrow">How it works</span>
     <h2>Learn on your schedule.<br>Build together every weekend.</h2>
@@ -358,7 +366,7 @@ footer a{color:#F6EFE3}
   </div>
 </section>
 
-<section class="sec" id="curriculum">
+<section class="sec" id="curriculum" data-sec="Curriculum">
   <div class="wrap">
     <span class="eyebrow">Curriculum · 8 weeks · 4 stages</span>
     <h2>From a blank screen to a shipped product</h2>
@@ -385,7 +393,7 @@ footer a{color:#F6EFE3}
   </div>
 </section>
 
-<section class="sec" id="projects" style="padding-top:0">
+<section class="sec" id="projects" data-sec="Projects" style="padding-top:0">
   <div class="wrap">
     <span class="eyebrow">Built by Cohort 1</span>
     <h2>Real products from real beginners</h2>
@@ -401,7 +409,7 @@ footer a{color:#F6EFE3}
   </div>
 </section>
 
-<section class="sec" id="reviews" style="background:var(--ground-2);border-top:var(--bw) solid var(--ink);border-bottom:var(--bw) solid var(--ink)">
+<section class="sec" id="reviews" data-sec="Reviews" style="background:var(--ground-2);border-top:var(--bw) solid var(--ink);border-bottom:var(--bw) solid var(--ink)">
   <div class="wrap">
     <div class="center"><span class="eyebrow">In their words</span><h2>What Cohort 1 says</h2></div>
     <div class="quotes">
@@ -415,7 +423,7 @@ footer a{color:#F6EFE3}
   </div>
 </section>
 
-<section class="sec" id="changed">
+<section class="sec" id="changed" data-sec="What's new">
   <div class="wrap">
     <span class="eyebrow">You told us. We changed it.</span>
     <h2>What's new in Cohort 2</h2>
@@ -429,7 +437,7 @@ footer a{color:#F6EFE3}
   </div>
 </section>
 
-<section class="sec band" id="instructor">
+<section class="sec band" id="instructor" data-sec="Instructor">
   <div class="wrap inst">
     <div class="photo box passport" style="box-shadow:8px 8px 0 #04100B" data-passport>
       <img data-src="/assets/aleem-facilitator.jpg" alt="Aleem Akinyoola, instructor at Maven Builder Academy" hidden>
@@ -452,7 +460,7 @@ footer a{color:#F6EFE3}
   </div>
 </section>
 
-<section class="sec" id="price">
+<section class="sec" id="price" data-sec="Pricing">
   <div class="wrap">
     <div class="center"><span class="eyebrow">Pricing</span><h2>One payment. Everything included.</h2></div>
     <div class="price-wrap">
@@ -481,7 +489,7 @@ footer a{color:#F6EFE3}
   </div>
 </section>
 
-<section class="sec" id="faq" style="padding-top:0">
+<section class="sec" id="faq" data-sec="FAQ" style="padding-top:0">
   <div class="wrap">
     <div class="center"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2></div>
     <div class="faq">
@@ -496,7 +504,7 @@ footer a{color:#F6EFE3}
   </div>
 </section>
 
-<section class="sec final">
+<section class="sec final" data-sec="Join">
   <div class="wrap">
     <h2>Your idea deserves<br>to exist.</h2>
     <p>Cohort 2 starts 9 January 2027. Build it with us.</p>
@@ -504,15 +512,21 @@ footer a{color:#F6EFE3}
   </div>
 </section>
 
+<section class="ending" aria-label="Maven Builder Academy">
+  <div class="wm">
+    <div class="wm-t wm-out" aria-hidden="true">Maven Builder Academy</div>
+    <div class="wm-t wm-fill" aria-hidden="true">Maven Builder Academy</div>
+    <img class="wm-maven" src="/assets/maven.png" alt="" width="531" height="1059">
+    <button type="button" class="ask" data-chat><span class="dot"></span>Ask Maven</button>
+  </div>
+  <p class="cap">You made it to the end · Questions? Ask Maven</p>
+</section>
 <footer><div class="wrap"><span>© 2026 Maven Builder Academy · a Design Maven Studio product</span><span><a href="/app">Student login</a> · <a href="/warm-fusion">Warm Fusion</a></span></div></footer>
 
-<div class="anim-sw" role="group" aria-label="Animation preview">
-  <b>Preview · animation style</b>
-  <div class="row">
-    <button type="button" data-a="1">1 Rise</button><button type="button" data-a="2">2 Sticker drop</button><button type="button" data-a="3">3 Line mask</button>
-    <button type="button" data-a="4">4 Float</button><button type="button" data-a="5">5 Build shadow</button><button type="button" data-a="6">6 Marquee</button>
-    <button type="button" class="rp" data-replay>↺ Replay</button>
-  </div>
+<div class="mc" id="mc" role="dialog" aria-label="Ask Maven" aria-hidden="true">
+  <div class="mc-h"><span class="av"><img src="/assets/maven.png" alt=""></span><span><b>Maven</b><small>Your guide to the academy</small></span><button type="button" class="mc-x" aria-label="Close chat">×</button></div>
+  <div class="mc-b" id="mc-b"></div>
+  <div class="mc-qs" id="mc-qs"></div>
 </div>
 <div class="mpay"><a class="btn" href="https://paystack.shop/pay/mab-cohort-2" data-pay target="_blank" rel="noopener">Reserve my seat · <span data-price-now>₦50,000</span></a></div>
 
@@ -548,30 +562,96 @@ footer a{color:#F6EFE3}
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting && box.classList.contains('open')) lock(); }); }).observe(box); }
 })();
 
-// Animation presets (preview). Pick with the switcher or ?anim=1..6
+// Motion: sticker drop on scroll, tools marquee, progress line with section pill, water-fill ending
 (function(){
-  var B=document.body, heads='.hero h1,.hero .sub,.hero .ctas,.hero .note,.sec h2,.sec .eyebrow,.sec .lead,.final p,.curr-foot';
-  var cards='.hero .chip,.facts>div,.hero-vis,.tools .chip,.card,.stage,.proj,.q,.chg,.inst .photo,.price,.qrbox,.faq details,.final .btn';
-  // marquee track (duplicated chips) for style 6
-  var tw=document.querySelector('.tools .wrap'); if(tw){var lbl=tw.querySelector('.lbl'),chips=[].slice.call(tw.querySelectorAll('.chip'));var tr=document.createElement('div');tr.className='track';chips.forEach(function(c){tr.appendChild(c)});var tr2=tr.cloneNode(true);tr2.setAttribute('aria-hidden','true');tw.appendChild(tr);tw.appendChild(tr2);tw._lbl=lbl;}
+  var B=document.body, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // tools marquee: two copies of the chips
+  var tw=document.querySelector('.tools .wrap'); if(tw){var chips=[].slice.call(tw.querySelectorAll('.chip'));var tr=document.createElement('div');tr.className='track';chips.forEach(function(c){tr.appendChild(c)});var tr2=tr.cloneNode(true);tr2.setAttribute('aria-hidden','true');tw.appendChild(tr);tw.appendChild(tr2);}
+  var heads='.hero h1,.hero .sub,.hero .ctas,.hero .note,.sec h2,.sec .eyebrow,.sec .lead,.final p,.curr-foot';
+  var cards='.hero>.wrap>div>.chip,.facts>div,.hero-vis,.card,.stage,.proj,.q,.chg,.inst .photo,.price,.qrbox,.faq details,.final .btn';
   function tag(sel,k){ document.querySelectorAll(sel).forEach(function(el){ el.classList.add('rv',k); var sib=[].slice.call(el.parentNode.children).filter(function(x){return x.matches(sel)}); el.style.setProperty('--i',Math.min(sib.indexOf(el),6)); }); }
   tag(heads,'k-head'); tag(cards,'k-card');
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);} })},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-  // headings are watched through their parent, so a clipped heading still triggers
-  var io2=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ [].forEach.call(e.target.children,function(c){ if(c.classList.contains('k-head')) c.classList.add('in'); }); io2.unobserve(e.target);} })},{threshold:0,rootMargin:'0px 0px -8% 0px'});
-  function observe(){ document.querySelectorAll('.rv').forEach(function(el){ el.classList.remove('in'); if(el.classList.contains('k-head')) io2.observe(el.parentNode); else io.observe(el); }); }
-  function set(n){ B.setAttribute('data-anim',n); document.querySelectorAll('[data-a]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-a')==n)}); try{history.replaceState(null,'','?anim='+n+location.hash)}catch(e){} }
-  var q=(location.search.match(/anim=(\d)/)||[])[1]; set(q&&q>=1&&q<=6?q:'1'); observe();
-  document.querySelectorAll('[data-a]').forEach(function(b){ b.addEventListener('click',function(){ set(b.getAttribute('data-a')); window.scrollTo({top:0,behavior:'auto'}); requestAnimationFrame(observe); }); });
-  document.querySelector('[data-replay]').addEventListener('click',function(){ window.scrollTo({top:0,behavior:'auto'}); requestAnimationFrame(observe); });
-  // scroll-linked bits: parallax (4), progress + curriculum line (6)
-  var vis=document.querySelector('.hero-vis'), bar=document.querySelector('.sprog'), curr=document.querySelector('.curr'), tick=false;
-  function onScroll(){ tick=false; var a=B.getAttribute('data-anim'), y=window.scrollY;
-    if(vis) vis.style.transform = a=='4' ? 'translateY('+Math.min(y*0.12,80)+'px)' : '';
-    if(a=='6'){ var h=document.documentElement.scrollHeight-innerHeight; bar.style.width=(h>0?y/h*100:0)+'%';
-      if(curr){ var r=curr.getBoundingClientRect(), p=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height)); curr.style.setProperty('--cp',(p*100)+'%'); } }
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);} })},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ [].forEach.call(e.target.children,function(c){ if(c.classList.contains('k-head')) c.classList.add('in'); }); io2.unobserve(e.target);} })},{threshold:0,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){ if(el.classList.contains('k-head')) io2.observe(el.parentNode); else io.observe(el); });
+  } else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+
+  // progress line + "section x of n" pill riding its tip
+  var bar=document.querySelector('.sprog'), pill=document.querySelector('.spill'), sn=pill.querySelector('[data-sn]'), sl=pill.querySelector('[data-sl]');
+  var secs=[].slice.call(document.querySelectorAll('[data-sec]')), N=secs.length, pad=function(n){return (n<10?'0':'')+n};
+  var curr=document.querySelector('.curr'), end=document.querySelector('.ending'), fill=end.querySelector('.wm-fill'), maven=end.querySelector('.wm-maven'), ask=end.querySelector('.ask');
+  var tick=false, last=-1, wx=0, P=0;
+  function fit(){ // size the wordmark so it spans the width exactly
+    var t=end.querySelector('.wm-out'), wm=end.querySelector('.wm'), cw=wm.clientWidth-48;
+    t.style.fontSize='100px'; var rg=document.createRange(); rg.selectNodeContents(t.firstChild); var w=rg.getBoundingClientRect().width;
+    var narrow=innerWidth<700, fs=narrow?Math.min(120,cw/4.6)+'px':Math.min(170,100*cw*0.98/w)+'px';
+    [t,fill].forEach(function(el){ el.style.fontSize=fs; el.style.whiteSpace=narrow?'normal':'nowrap'; el.style.lineHeight=narrow?'1.02':''; el.style.paddingBottom=narrow?'.2em':''; });
   }
-  addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(onScroll);} },{passive:true}); onScroll();
+  function place(){ fit(); // where Maven stands: on top of the last letters, measured from the text
+    var t=end.querySelector('.wm-out'), r=t.getBoundingClientRect(), w=end.querySelector('.wm').getBoundingClientRect();
+    var range=document.createRange(); range.selectNodeContents(t.firstChild); var rr=range.getBoundingClientRect();
+    var mw=maven.getBoundingClientRect().width, x=Math.min(rr.right-w.left-mw*0.95, w.width-mw-8); maven.style.left=Math.max(0,x)+'px';
+    ask.style.left=Math.max(0,x-ask.offsetWidth*0.55)+'px';
+    var capTop=rr.top-w.top+rr.height*0.17; maven.style.bottom='auto'; maven.style.top=(capTop-maven.offsetHeight+4)+'px'; ask.style.bottom='auto'; ask.style.top=(capTop-maven.offsetHeight-ask.offsetHeight+18)+'px';
+  }
+  function frame(){ tick=false;
+    var y=scrollY, h=document.documentElement.scrollHeight-innerHeight, p=h>0?Math.min(1,y/h):0, W=innerWidth;
+    bar.style.width=(p*100)+'%';
+    var i=0; secs.forEach(function(s,k){ if(s.getBoundingClientRect().top<=innerHeight*.4) i=k; });
+    if(p>.995) i=N-1;
+    if(i!==last){ last=i; sn.textContent=pad(i+1)+' / '+pad(N); sl.textContent=secs[i].getAttribute('data-sec'); }
+    pill.classList.toggle('on',y>40);
+    var pw=pill.offsetWidth; pill.style.left=Math.max(6,Math.min(W-pw-6,p*W-pw/2))+'px';
+    if(curr){ var r=curr.getBoundingClientRect(), q=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height)); curr.style.setProperty('--cp',(q*100)+'%'); }
+    // water fill
+    var er=end.getBoundingClientRect(); P=Math.max(0,Math.min(1,(innerHeight-er.top-80)/(er.height-60)));
+    if(p>.995) P=1;
+    end.classList.toggle('full',P>=.98);
+    paintFill();
+  }
+  function paintFill(){
+    var H=fill.offsetHeight, lvl=H*P, top=H-lvl;
+    fill.style.backgroundImage="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='22' viewBox='0 0 160 22'%3E%3Cpath d='M0 11 Q20 0 40 11 T80 11 T120 11 T160 11 V22 H0Z' fill='%23F76B15'/%3E%3C/svg%3E\"),linear-gradient(#F76B15,#F76B15)";
+    fill.style.backgroundSize='160px 22px,100% '+Math.max(0,lvl-10)+'px';
+    fill.style.backgroundPosition=wx+'px '+(top-11)+'px,0 '+(top+10)+'px';
+    fill.style.visibility=P<=0.001?'hidden':'visible';
+  }
+  function wave(){ wx=(wx-0.6)%160; if(P>0&&P<1) paintFill(); requestAnimationFrame(wave); }
+  addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(frame);} },{passive:true});
+  addEventListener('resize',function(){ place(); frame(); });
+  document.fonts && document.fonts.ready.then(function(){ place(); frame(); });
+  place(); frame(); if(!reduce) requestAnimationFrame(wave);
+})();
+
+// Ask Maven: scripted answers to common questions
+(function(){
+  var box=document.getElementById('mc'), body=document.getElementById('mc-b'), qs=document.getElementById('mc-qs'); if(!box) return;
+  var c=window.MAVEN_COHORT||{}, founding=c.foundingUntil&&new Date()<new Date(c.foundingUntil+'T00:00:00+01:00');
+  var PAY=(founding?c.payUrl:(c.payUrlFull||c.payUrl))||'https://paystack.shop/pay/mab-cohort-2';
+  var FAQ=[
+    {q:"Who are you?",a:"I'm Maven, your guide through the academy. Over 8 weeks I walk you from a blank screen to something real, shipped and yours."},
+    {q:"Do I need to code?",a:"No. You need curiosity. You'll learn to direct AI with taste: to lead the machine, not obey it. No design tools either."},
+    {q:"What will I build?",a:"One idea of your own, taken from nothing to a live link you can share, designed and shipped by you."},
+    {q:"Which tools?",a:"Claude, Google AI Studio, Stitch, Antigravity, GitHub, Vercel and Supabase. All free to start."},
+    {q:"When does it run?",a:"Cohort 2 starts on 9 January 2027 and runs for 8 weeks: short lessons at your own pace, plus one live class every weekend in a Saturday or Sunday group. Every live class is recorded."},
+    {q:"How much is it?",a:founding?"₦50,000 founding price until 3 January, then ₦70,000 from 4 January. One payment.":"₦70,000, one payment.",cta:true},
+    {q:"Who's teaching?",a:"Aleem Akinyoola, a product designer with over a decade of craft. He designs first, then builds with AI, and refuses to ship slop.",go:'instructor'}
+  ];
+  var intro=false, rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function down(){ body.scrollTop=body.scrollHeight; }
+  function msg(t,w){ var d=document.createElement('div'); d.className='mc-m '+w; d.textContent=t; body.appendChild(d); down(); }
+  function answer(it){ msg(it.q,'me'); var ty=document.createElement('div'); ty.className='mc-ty'; ty.innerHTML='<i></i><i></i><i></i>'; body.appendChild(ty); down();
+    setTimeout(function(){ ty.remove(); msg(it.a,'bot');
+      if(it.cta){ var a=document.createElement('a'); a.className='mc-cta'; a.href=PAY; a.target='_blank'; a.rel='noopener'; a.textContent='Reserve my seat →'; body.appendChild(a); down(); }
+      if(it.go){ var g=document.createElement('a'); g.className='mc-cta'; g.href='#'+it.go; g.textContent='Meet your tutor ↓'; g.addEventListener('click',close); body.appendChild(g); down(); }
+    }, rm?120:750); }
+  FAQ.forEach(function(it){ var b=document.createElement('button'); b.type='button'; b.textContent=it.q; b.addEventListener('click',function(){answer(it)}); qs.appendChild(b); });
+  function open(){ if(!intro){ intro=true; msg("Hi, I'm Maven. Tap a question and I'll tell you straight.",'bot'); } box.classList.add('open'); box.setAttribute('aria-hidden','false'); box.querySelector('.mc-x').focus(); }
+  function close(){ box.classList.remove('open'); box.setAttribute('aria-hidden','true'); }
+  document.querySelectorAll('[data-chat]').forEach(function(b){ b.addEventListener('click',open); });
+  box.querySelector('.mc-x').addEventListener('click',close);
+  addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 </script>
 </body>
