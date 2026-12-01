@@ -14,5 +14,12 @@
       "source": "/verify/:code",
       "destination": "/app/certificate"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/next",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
