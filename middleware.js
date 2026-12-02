@@ -4,8 +4,12 @@
 // student's saved lab work before the lab starts.
 
 export const config = {
-  matcher: ["/app/taste-lab", "/app/taste-lab/:path*", "/app/prompt-lab", "/app/prompt-lab/:path*"]
+  matcher: ["/", "/app/taste-lab", "/app/taste-lab/:path*", "/app/prompt-lab", "/app/prompt-lab/:path*"]
 };
+
+// Cohort 2 launch: until 8:30 pm Lagos time on 2 Dec 2026 the homepage shows the Cohort 1 page.
+// After that the new academy page is served automatically. Add ?preview to see the new page early.
+const LAUNCH_AT = Date.parse("2026-12-02T20:30:00+01:00");
 
 function hasCookie(req, name) {
   return (req.headers.get("cookie") || "").split(/;\s*/).some(c => c.startsWith(name + "=") && c.length > name.length + 1);
@@ -13,6 +17,12 @@ function hasCookie(req, name) {
 
 export default function middleware(req) {
   const url = new URL(req.url);
+  if (url.pathname === "/") {
+    if (Date.now() < LAUNCH_AT && !url.searchParams.has("preview")) {
+      return new Response(null, { headers: { "x-middleware-rewrite": new URL("/cohort1/", url).toString(), "cache-control": "no-store" } });
+    }
+    return;
+  }
   const m = url.pathname.match(/^\/app\/(taste-lab|prompt-lab)(\/.*)?$/);
   if (!m) return;
   const app = m[1], rest = m[2];
