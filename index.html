@@ -224,6 +224,10 @@ h2{font-size:clamp(34px,4.6vw,56px);margin-top:12px}
 .hp-iso .hero::after{background-image:url(/assets/bg/iso.svg);background-size:48px auto;opacity:.11;-webkit-mask-image:radial-gradient(75% 85% at 70% 40%,#000,transparent);mask-image:radial-gradient(75% 85% at 70% 40%,#000,transparent)}
 .hp-topo .hero::after{background:url(/assets/bg/topo.svg) center/cover no-repeat;opacity:.14}
 .hp-dots .hero::after{background-image:radial-gradient(circle,rgba(255,255,255,.55) 1.1px,transparent 1.6px);background-size:16px 16px;opacity:.6;-webkit-mask-image:linear-gradient(115deg,transparent 30%,#000 95%);mask-image:linear-gradient(115deg,transparent 30%,#000 95%)}
+
+.hfield{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:0;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.55) 40%,#000 75%);mask-image:linear-gradient(100deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.55) 40%,#000 75%)}
+.hp-bricks .hfield{display:block}
+.hp-bricks .hero::after{background:none}
 .hpsw{position:fixed;left:14px;bottom:14px;z-index:95;display:none;gap:6px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 28px);background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:6px;box-shadow:var(--sh-sm);font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .hpsw.on{display:flex}.hpsw span{padding:0 6px}
 .hpsw button{font:inherit;cursor:pointer;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:6px 11px}
@@ -375,6 +379,7 @@ footer a{color:#F6EFE3}
 </nav>
 
 <header class="hero" id="top" data-sec="Intro">
+  <canvas class="hfield" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
       <span class="chip"><i></i>Cohort 2 · starts 9 January 2027</span>
@@ -630,7 +635,7 @@ footer a{color:#F6EFE3}
   <div class="mc-b" id="mc-b"></div>
   <div class="mc-qs" id="mc-qs"></div>
 </div>
-<div class="hpsw" role="group" aria-label="Hero pattern"><span>Hero pattern</span><button type="button" data-hp="grid">Grid</button><button type="button" data-hp="iso">Cubes</button><button type="button" data-hp="topo">Contours</button><button type="button" data-hp="dots">Halftone</button></div>
+<div class="hpsw" role="group" aria-label="Hero pattern"><span>Hero pattern</span><button type="button" data-hp="grid">Grid</button><button type="button" data-hp="iso">Cubes</button><button type="button" data-hp="topo">Contours</button><button type="button" data-hp="bricks">Bricks</button></div>
 <div class="mpay"><a class="btn" href="https://paystack.shop/pay/mab-cohort-2" data-pay target="_blank" rel="noopener">Reserve my seat · <span data-price-now>₦50,000</span></a></div>
 
 <script>
@@ -825,9 +830,36 @@ footer a{color:#F6EFE3}
   var sw=document.querySelector('.hpsw'); if(!sw) return; var H=document.documentElement, k='mab-hp', v='grid';
   if(!/[?&]hp/.test(location.search)) return;
   try{ v=localStorage.getItem(k)||'iso'; }catch(e){}
-  function set(x){ ['iso','topo','dots'].forEach(function(c){ H.classList.toggle('hp-'+c,c===x); }); sw.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-hp')===x); }); try{localStorage.setItem(k,x);}catch(e){} }
+  function set(x){ ['iso','topo','bricks'].forEach(function(c){ H.classList.toggle('hp-'+c,c===x); }); sw.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-hp')===x); }); try{localStorage.setItem(k,x);}catch(e){} }
   sw.classList.add('on'); set(v);
   sw.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ set(b.getAttribute('data-hp')); }); });
+})();
+
+// Hero brick field (from the Cohort 1 hero), dark and quiet: bricks shift away from the cursor or finger and settle back
+(function(){
+  var cv=document.querySelector('.hfield'), hero=document.querySelector('.hero'); if(!cv||!cv.getContext) return;
+  var ctx=cv.getContext('2d'), H=document.documentElement, rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DPR=Math.min(devicePixelRatio||1,2), W=0, Ht=0, bricks=[], mouse={x:-9999,y:-9999,on:false}, running=false, settled=0, built=false;
+  var ROWH=24, GAP=8, BW=42;
+  function on(){ return H.classList.contains('hp-bricks'); }
+  function rr(x,y,w,h,r){ r=Math.min(r,h/2,w/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  function build(){ var r=hero.getBoundingClientRect(); W=r.width; Ht=r.height; cv.width=W*DPR; cv.height=Ht*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); bricks=[];
+    var y=10,row=0; while(y<Ht){ var x=(row%2?-BW*.5:0)-10; while(x<W){ var w=BW+Math.random()*24, q=Math.random();
+      bricks.push({hx:x,hy:y,x:x,y:y,vx:0,vy:0,w:w,h:ROWH,a:q<.05?'lime':q<.09?'terra':''}); x+=w+GAP; } y+=ROWH+GAP; row++; } built=true; }
+  function paint(){ ctx.clearRect(0,0,W,Ht); for(var i=0;i<bricks.length;i++){ var b=bricks[i]; rr(b.x,b.y,b.w,b.h,5);
+      ctx.fillStyle=b.a==='lime'?'rgba(184,255,74,.10)':b.a==='terra'?'rgba(247,107,21,.12)':'rgba(255,255,255,.022)'; ctx.fill();
+      ctx.lineWidth=1; ctx.strokeStyle=b.a==='lime'?'rgba(184,255,74,.28)':b.a==='terra'?'rgba(247,107,21,.3)':'rgba(255,255,255,.075)'; ctx.stroke(); } }
+  function step(){ var e=0; for(var i=0;i<bricks.length;i++){ var b=bricks[i], ax=(b.hx-b.x)*.06, ay=(b.hy-b.y)*.06;
+      if(mouse.on){ var dx=b.x+b.w/2-mouse.x, dy=b.y+b.h/2-mouse.y, d2=dx*dx+dy*dy, R=120; if(d2<R*R){ var d=Math.sqrt(d2)||1, f=(1-d/R)*5; ax+=dx/d*f; ay+=dy/d*f; } }
+      b.vx=(b.vx+ax)*.86; b.vy=(b.vy+ay)*.86; b.x+=b.vx; b.y+=b.vy; e+=Math.abs(b.vx)+Math.abs(b.vy)+Math.abs(b.hx-b.x)+Math.abs(b.hy-b.y); }
+    paint(); settled=(!mouse.on&&e<bricks.length*.02)?settled+1:0; if(settled>30||!on()){ running=false; return; } requestAnimationFrame(step); }
+  function wake(){ if(!on()) return; if(!built) build(); if(rm){ paint(); return; } if(!running){ running=true; settled=0; requestAnimationFrame(step); } }
+  function at(e){ var r=hero.getBoundingClientRect(), t=e.touches?e.touches[0]:e; if(!t) return; mouse.x=t.clientX-r.left; mouse.y=t.clientY-r.top; mouse.on=true; wake(); }
+  hero.addEventListener('pointermove',at); hero.addEventListener('touchmove',at,{passive:true});
+  hero.addEventListener('pointerleave',function(){ mouse.on=false; }); hero.addEventListener('touchend',function(){ mouse.on=false; });
+  new MutationObserver(function(){ if(on()){ build(); wake(); } }).observe(H,{attributes:true,attributeFilter:['class']});
+  var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ if(on()){ build(); wake(); } },200); });
+  if(on()){ build(); wake(); }
 })();
 </script>
 </body>
