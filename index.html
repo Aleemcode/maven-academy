@@ -251,7 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 footer a{color:#F6EFE3}
 
 @media (max-width:600px){
-  html,body{overflow-x:hidden}
+  html,body{overflow-x:clip}
   .nav .btn{white-space:nowrap;padding:9px 14px;font-size:14px}
   .brand img{height:34px}
   .st1{left:-6px}.st2{right:-6px}.st3{left:-4px}
@@ -357,7 +357,7 @@ footer a{color:#F6EFE3}
       </div>
       <p class="note" data-founding-note>Founding price until 3 January · ₦70,000 from 4 January · one payment</p>
       <div class="facts">
-        <div><b>8 weeks</b><span>6 training + 2 mentorship</span></div>
+        <div><b>8 weeks</b><span>6 weeks training + 2 weeks mentorship</span></div>
         <div><b>Your pace</b><span>recorded lessons</span></div>
         <div><b>Live weekly</b><span>Sat or Sun group</span></div>
         <div><b>Certificate</b><span>anyone can verify</span></div>
@@ -650,6 +650,7 @@ footer a{color:#F6EFE3}
   }
   function frame(){ tick=false;
     var y=scrollY, h=document.documentElement.scrollHeight-innerHeight, p=h>0?Math.min(1,y/h):0, W=innerWidth;
+    var nb=document.querySelector('.nav'); var nt=nb?Math.max(0,Math.round(nb.getBoundingClientRect().bottom)):0; bar.style.top=nt+'px'; pill.style.top=nt+'px';
     bar.style.width=(p*100)+'%';
     var i=0; secs.forEach(function(s,k){ if(s.getBoundingClientRect().top<=innerHeight*.4) i=k; });
     if(p>.995) i=N-1;
