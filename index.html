@@ -107,6 +107,24 @@ h2{font-size:clamp(34px,4.6vw,56px);margin-top:12px}
 .card p{color:var(--ink-2);margin-top:8px;font-size:16px}
 .num{font-family:var(--disp);font-weight:800;font-size:15px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:var(--bw) solid var(--ink);background:var(--gold)}
 
+
+/* who you become */
+.become .lead{max-width:700px}
+.bc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+@media (max-width:1000px){.bc{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.bc{grid-template-columns:1fr}}
+.bc .card{display:flex;flex-direction:column;gap:12px}
+.bc .ico{width:52px;height:52px;border-radius:14px;border:var(--bw) solid var(--ink);display:grid;place-items:center;background:var(--ink);color:var(--neon)}
+.bc .card h3{margin-top:4px}
+.bc .eg{margin-top:auto;padding-top:12px;border-top:1.5px dashed rgba(28,32,36,.25);font-family:var(--mono);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.mind{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);border:var(--bw) solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--sh);background:var(--forest);color:#F6EFE3}
+.mind div{padding:22px 22px 24px;border-right:1.5px solid rgba(255,255,255,.12)}
+.mind div:last-child{border:0}
+.mind b{display:block;font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:-.03em}
+.mind b em{font-style:normal;color:var(--terra)}
+.mind span{display:block;font-size:15px;color:#B9CBC1;margin-top:6px}
+@media (max-width:900px){.mind{grid-template-columns:1fr 1fr}.mind div:nth-child(2){border-right:0}.mind div:nth-child(-n+2){border-bottom:1.5px solid rgba(255,255,255,.12)}}
+
 /* how it works (dark band) */
 .band{background:var(--forest);color:#F6EFE3;border-top:var(--bw) solid var(--ink);border-bottom:var(--bw) solid var(--ink)}
 .band .eyebrow{color:#FFB27A}.band .lead{color:#CFDCD4}
@@ -350,7 +368,7 @@ footer a{color:#F6EFE3}
     <div>
       <span class="chip"><i></i>Cohort 2 · starts 9 January 2027</span>
       <h1>Build real products<br><span>with AI.</span></h1>
-      <p class="sub">An 8-week academy (6 weeks of training, then 2 weeks of mentorship) for people who want to stop watching AI demos and start shipping. You learn to direct AI to build your idea, with a designer's eye so it actually looks good. No coding. No design tools.</p>
+      <p class="sub">Stop watching AI demos. In 8 weeks (6 weeks of training, 2 weeks of mentorship) you learn to build with AI, with a designer's eye, and become the person people come to: for online stores, brand designs that aren't AI slop, and running a business from idea to market. No coding. No design tools.</p>
       <div class="ctas">
         <a class="btn" href="https://paystack.shop/pay/mab-cohort-2" data-pay target="_blank" rel="noopener">Reserve my seat · <span data-price-now>₦50,000</span></a>
         <a class="btn ghost" href="#curriculum">See the curriculum</a>
@@ -392,6 +410,26 @@ footer a{color:#F6EFE3}
       <div class="card box" style="background:var(--peach)"><span class="num">04</span><h3>Your own design &amp; marketing agent</h3><p>An AI agent set up in your brand style that creates your flyers, posts and marketing content for you, so your business keeps showing up.</p></div>
       <div class="card box"><span class="num">05</span><h3>The Maven Vault</h3><p>My bookmarks, 10+ Design.md files, the Warm Fusion design system and the skill extractor. Yours to keep.</p></div>
       <div class="card box" style="background:var(--gold)"><span class="num">06</span><h3>Demo Day + certificate</h3><p>Present what you shipped, get real feedback, and leave with a certificate anyone can verify online.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec become" id="become" data-sec="Who you become" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">After the 8 weeks</span>
+    <h2>You don't just build something.<br>You become someone people come to.</h2>
+    <p class="lead">Building is the start. What you walk away with is a skill people need and pay for, and the habits to keep using it every day.</p>
+    <div class="bc">
+      <div class="card box"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></span><h3>Build for others</h3><p>Set up online stores, websites and simple apps for the businesses around you.</p><span class="eg">e.g. a store for a fashion brand</span></div>
+      <div class="card box" style="background:var(--lime)"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></span><h3>Design that isn't AI slop</h3><p>Custom brand flyers and visuals with real taste, for your own business or for clients.</p><span class="eg">e.g. a brand's launch campaign</span></div>
+      <div class="card box" style="background:var(--sky)"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><h3>Run your business with AI</h3><p>Take an idea to market: plan it, launch it, manage customers and keep it moving.</p><span class="eg">from idea → to market</span></div>
+      <div class="card box" style="background:var(--peach)"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8 14l2.5 2.5L16 12"/></svg></span><h3>Show up every day</h3><p>Your own design and marketing agent and tools that keep you consistent, so you post and sell daily.</p><span class="eg">consistency, built in</span></div>
+    </div>
+    <div class="mind">
+      <div><b>Be curious<em>.</em></b><span>Ask why. Open the hood.</span></div>
+      <div><b>Be audacious<em>.</em></b><span>Build what you were told needs a team.</span></div>
+      <div><b>Be disruptive<em>.</em></b><span>Question how it's always been done.</span></div>
+      <div><b>Be intentional<em>.</em></b><span>Every pixel on purpose. No slop.</span></div>
     </div>
   </div>
 </section>
@@ -686,6 +724,7 @@ footer a{color:#F6EFE3}
   var FAQ=[
     {q:"Who are you?",a:"I'm Maven, your guide through the academy. Over 8 weeks I walk you from a blank screen to something real, shipped and yours."},
     {q:"Do I need to code?",a:"No. You need curiosity. You'll learn to direct AI with taste: to lead the machine, not obey it. No design tools either."},
+    {q:"What will I become?",a:"Someone people come to: you'll be able to build online stores and websites for others, design brand visuals that aren't AI slop, run your own business with AI from idea to market, and show up daily with your own design and marketing agent."},
     {q:"What will I build?",a:"One idea of your own, taken from nothing to a live link you can share, designed and shipped by you. Plus your own design and marketing agent that creates content for it in your brand style."},
     {q:"Which tools?",a:"Claude, Google AI Studio, Stitch, Antigravity, GitHub, Vercel and Supabase. Most are free to start; we recommend a Claude Pro or Gemini Pro account, either is fine."},
     {q:"When does it run?",a:"Cohort 2 starts on 9 January 2027 and runs for 8 weeks: 6 weeks of training (short lessons at your own pace plus a live class every weekend, Saturday or Sunday group, all recorded), then 2 weeks of mentorship before Demo Day."},
