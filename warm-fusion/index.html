@@ -21,6 +21,11 @@
       document.documentElement.setAttribute("data-wf-intensity", m);
     })();
   </script>
+  <script src="/warm-fusion/brand.js"></script>
+  <script>
+    /* Saved brand colour, applied before paint so Subtle never flashes the default orange. */
+    (function () { var b = window.WFBrand && WFBrand.saved(); if (b) WFBrand.apply(document.documentElement, b); })();
+  </script>
 
   <!-- Google & Web Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1224,7 +1229,6 @@
     .wf-seg button[aria-pressed="true"] { background: var(--wf-chip-active-bg); color: var(--wf-chip-active-ink); }
     .wf-seg button:focus-visible { outline: 2px solid var(--wf-terra); outline-offset: 2px; }
     @media (max-width: 680px) {
-      .wf-topbar .wf-seg { display: none; }
       [data-wf-intensity="subtle"] { --wf-gutter: 34px; --wf-row-pad: 20px; --wf-sheet-gap: 10px; --wf-tag-track: 0.06em; }
       .doc-section::before { padding-left: 7px; font-size: 9.5px; letter-spacing: 0.06em; }
     }
@@ -1257,13 +1261,117 @@
 
     @media (max-width: 680px) {
       .wf-topbar { padding: 10px 16px; }
-      .wf-topbar__actions { gap: 8px; }
-      /* Theme Studio is reachable via the floating action button on small screens */
-      .wf-topbar__actions .wf-btn:not(.wf-btn--secondary) { display: none; }
-      /* GitHub link → icon only (keeps the dark-mode toggle button intact) */
-      a.wf-btn--secondary { font-size: 0; padding-left: 11px; padding-right: 11px; }
-      a.wf-btn--secondary i { font-size: 16px; }
+      .wf-topbar__actions { gap: 6px; }
     }
+
+    /* ============================================================
+       TOP BAR v2: logo, search, one Theme menu, GitHub, one CTA.
+       Only the CTA carries weight; everything else is quiet.
+       ============================================================ */
+    .wf-topbar__inner { justify-content: flex-start; gap: 28px; }
+    .wf-topbar .wf-search-box { flex: 0 1 380px; box-shadow: none; border-color: color-mix(in srgb, var(--wf-border) 35%, transparent); background: var(--wf-surface); }
+    .wf-topbar .wf-search-box:focus-within { border-color: var(--wf-border); }
+    .wf-topbar .wf-search-kbd { border-color: transparent; }
+    .wf-topbar__actions { margin-left: auto; gap: 8px; }
+    .wf-nav-btn, .wf-nav-icon {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 36px; padding: 0 12px 0 10px;
+      font: var(--wf-w-ui) 13px/1 var(--wf-f-body); color: var(--wf-ink);
+      background: transparent; border: var(--wf-bw-thin) solid transparent;
+      border-radius: var(--wf-btn-radius); cursor: pointer; text-decoration: none;
+      transition: background var(--wf-dur-fast, 140ms), border-color var(--wf-dur-fast, 140ms);
+    }
+    .wf-nav-icon { width: 36px; padding: 0; }
+    .wf-nav-btn:hover, .wf-nav-icon:hover, .wf-nav-btn[aria-expanded="true"] {
+      background: var(--wf-surface); border-color: color-mix(in srgb, var(--wf-border) 35%, transparent);
+    }
+    .wf-nav-btn:focus-visible, .wf-nav-icon:focus-visible { outline: 2px solid var(--wf-terra); outline-offset: 2px; }
+    .wf-nav-dot {
+      width: 16px; height: 16px; border-radius: 50%; flex: none;
+      background: var(--wf-terra); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--wf-ink) 22%, transparent);
+    }
+    .wf-nav-caret { color: var(--wf-muted); transition: transform var(--wf-dur-fast, 140ms); }
+    .wf-nav-btn[aria-expanded="true"] .wf-nav-caret { transform: rotate(180deg); }
+    .wf-topbar .mab-cta { height: 36px; padding: 0 18px; }
+
+    /* Theme popover */
+    .wf-theme-menu { position: relative; }
+    .wf-pop {
+      position: absolute; top: calc(100% + 10px); right: 0; width: 320px; z-index: 300;
+      background: var(--wf-surface); color: var(--wf-ink);
+      border: var(--wf-dialog-bw, 1.5px) solid var(--wf-dialog-edge, var(--wf-border));
+      border-radius: var(--wf-r-lg); box-shadow: var(--wf-dialog-shadow);
+      padding: 6px; transform-origin: top right;
+      animation: wf-pop-in 180ms cubic-bezier(.22,1,.36,1);
+    }
+    .wf-pop[hidden] { display: none; }
+    @media (max-width: 680px) {
+      .wf-topbar__inner { gap: 12px; }
+      .wf-nav-btn__label { display: none; }
+      .wf-pop { position: fixed; top: 64px; left: 12px; right: 12px; width: auto; }
+      .wf-swatch { max-width: 34px; }
+    }
+    @keyframes wf-pop-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+    .wf-pop__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px; }
+    .wf-pop__row + .wf-pop__row, .wf-pop__block, .wf-pop__link { border-top: 1px solid color-mix(in srgb, var(--wf-border) 18%, transparent); }
+    .wf-pop__label { font: var(--wf-tag-weight, 700) 10.5px/1 var(--wf-f-mono); letter-spacing: var(--wf-tag-track, .08em); text-transform: uppercase; color: var(--wf-muted); }
+    .wf-pop .wf-seg { box-shadow: none; }
+    .wf-pop .wf-seg button { min-height: 28px; padding: 0 12px; }
+    .wf-pop__block { padding: 12px 10px; }
+    .wf-pop__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .wf-pop__hint { font-size: 11.5px; color: var(--wf-muted); }
+    .wf-swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+    .wf-swatch {
+      position: relative; aspect-ratio: 1; width: 100%; max-width: 30px; border-radius: 50%;
+      border: 0; padding: 0; cursor: pointer; background: var(--sw);
+      box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #000 18%, transparent);
+      transition: transform 140ms cubic-bezier(.22,1,.36,1);
+    }
+    .wf-swatch:hover { transform: scale(1.08); }
+    .wf-swatch[aria-checked="true"] { box-shadow: 0 0 0 2px var(--wf-surface), 0 0 0 3.5px var(--wf-ink); }
+    .wf-swatch:focus-visible { outline: 2px solid var(--wf-ink); outline-offset: 3px; }
+    .wf-swatch--default { background: conic-gradient(from 180deg, #E8722C 0 50%, #FB5707 50% 100%); }
+    .wf-swatch--custom { background: conic-gradient(#F43F5E, #F59E0B, #84CC16, #06B6D4, #6366F1, #D946EF, #F43F5E); overflow: hidden; }
+    .wf-swatch--custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+    .wf-pop__hex { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+    .wf-hex-field {
+      flex: 1; display: flex; align-items: center; gap: 2px; height: 34px; padding: 0 12px;
+      border: 1px solid color-mix(in srgb, var(--wf-border) 30%, transparent); border-radius: var(--wf-input-radius);
+      background: var(--wf-ground); font: 500 13px/1 var(--wf-f-mono); color: var(--wf-muted);
+    }
+    .wf-hex-field:focus-within { border-color: var(--wf-ink); }
+    .wf-hex-field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; color: var(--wf-ink); text-transform: uppercase; }
+    .wf-pop__reset { height: 34px; padding: 0 12px; border: 0; background: transparent; font: var(--wf-w-ui) 12.5px/1 var(--wf-f-body); color: var(--wf-ink-2); cursor: pointer; border-radius: var(--wf-btn-radius); }
+    .wf-pop__reset:hover { color: var(--wf-ink); background: var(--wf-ground); }
+    .wf-pop__link {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 10px; margin-top: 0; background: transparent; border-left: 0; border-right: 0; border-bottom: 0;
+      color: var(--wf-ink); text-align: left; cursor: pointer; border-radius: 0 0 calc(var(--wf-r-lg) - 6px) calc(var(--wf-r-lg) - 6px);
+    }
+    .wf-pop__link strong { display: block; font: var(--wf-w-ui) 13.5px/1.2 var(--wf-f-body); }
+    .wf-pop__link small { display: block; margin-top: 3px; font-size: 12px; color: var(--wf-muted); }
+    .wf-pop__link:hover { background: var(--wf-ground); }
+    .wf-pop__link svg { flex: none; transition: transform 140ms; }
+    .wf-pop__link:hover svg { transform: translateX(3px); }
+
+    /* Intensity switch: a short, branded handover (about 0.8s) */
+    .wf-switch {
+      position: fixed; inset: 0; z-index: 5000; display: grid; place-items: center;
+      background: var(--wf-switch-bg, var(--wf-terra)); color: var(--wf-switch-ink, #fff);
+      clip-path: circle(0px at var(--wf-sx, 50%) var(--wf-sy, 0px));
+      pointer-events: none; visibility: hidden;
+    }
+    .wf-switch.is-in { visibility: visible; pointer-events: auto; clip-path: circle(var(--wf-sr, 150vmax) at var(--wf-sx, 50%) var(--wf-sy, 0px)); transition: clip-path 380ms cubic-bezier(.65,0,.35,1); }
+    .wf-switch.is-out { visibility: visible; clip-path: circle(var(--wf-sr, 150vmax) at var(--wf-sx, 50%) var(--wf-sy, 0px)); opacity: 0; transition: opacity 280ms ease 0ms; }
+    .wf-switch__card { display: grid; justify-items: center; gap: 14px; transform: translateY(6px); opacity: 0; transition: opacity 200ms ease 160ms, transform 320ms cubic-bezier(.22,1,.36,1) 160ms; }
+    .wf-switch.is-in .wf-switch__card { opacity: 1; transform: none; }
+    .wf-switch.is-out .wf-switch__card { opacity: 0; transform: translateY(-6px); transition-delay: 0ms; }
+    .wf-switch__eyebrow { font: 500 11px/1 "Space Mono", "Geist Mono", ui-monospace, monospace; letter-spacing: .18em; text-transform: uppercase; opacity: .72; }
+    .wf-switch__to { font: 800 clamp(40px, 7vw, 76px)/.95 "Bricolage Grotesque", "Space Grotesk", sans-serif; letter-spacing: -0.035em; }
+    .wf-switch__bar { width: 96px; height: 3px; border-radius: 3px; background: color-mix(in srgb, currentColor 22%, transparent); overflow: hidden; position: relative; }
+    .wf-switch__bar::after { content: ""; position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
+    .wf-switch.is-in .wf-switch__bar::after { transition: transform 620ms cubic-bezier(.65,0,.35,1) 120ms; transform: scaleX(1); }
+    .wf-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -1289,21 +1397,40 @@
       </div>
 
       <div class="wf-topbar__actions">
-        <div class="wf-seg" role="group" aria-label="Warm Fusion intensity" data-wf-seg="topbar"><span class="wf-seg__label">Intensity</span><button type="button" data-intensity="full" aria-pressed="true" onclick="setIntensity('full')">Full</button><button type="button" data-intensity="subtle" aria-pressed="false" onclick="setIntensity('subtle')">Subtle</button></div>
-        <a href="/#price" data-register class="wf-btn wf-btn--sm wf-btn--secondary mab-cta">
-          <i class="ph-bold ph-graduation-cap"></i>
-          <span class="mab-cta__long">Learn to build with it</span><span class="mab-cta__short">Join</span>
+        <div class="wf-theme-menu">
+          <button type="button" class="wf-nav-btn" id="wf-theme-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="wf-theme-pop" onclick="toggleThemeMenu()">
+            <span class="wf-nav-dot" aria-hidden="true"></span>
+            <span class="wf-nav-btn__label">Theme</span>
+            <svg class="wf-nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="wf-pop" id="wf-theme-pop" role="dialog" aria-label="Theme settings" hidden>
+            <div class="wf-pop__row">
+              <span class="wf-pop__label">Intensity</span>
+              <div class="wf-seg" role="group" aria-label="Warm Fusion intensity" data-wf-seg="topbar"><button type="button" data-intensity="full" aria-pressed="true" onclick="switchIntensity('full', event)">Full</button><button type="button" data-intensity="subtle" aria-pressed="false" onclick="switchIntensity('subtle', event)">Subtle</button></div>
+            </div>
+            <div class="wf-pop__row">
+              <span class="wf-pop__label">Mode</span>
+              <div class="wf-seg" role="group" aria-label="Light or dark"><button type="button" data-mode="light" aria-pressed="true" onclick="setMode('light')">Light</button><button type="button" data-mode="dark" aria-pressed="false" onclick="setMode('dark')">Dark</button></div>
+            </div>
+            <div class="wf-pop__block">
+              <div class="wf-pop__head"><span class="wf-pop__label">Brand colour</span><span class="wf-pop__hint">Follows you into Subtle</span></div>
+              <div class="wf-swatches" role="radiogroup" aria-label="Brand colour" id="wf-swatches"></div>
+              <div class="wf-pop__hex">
+                <label class="wf-hex-field"><span aria-hidden="true">#</span><input id="wf-brand-hex" type="text" inputmode="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Brand colour hex" placeholder="E8722C" /></label>
+                <button type="button" class="wf-pop__reset" onclick="setBrand(null)">Reset</button>
+              </div>
+            </div>
+            <button type="button" class="wf-pop__link" onclick="closeThemeMenu(); openThemeStudioModal()">
+              <span><strong>Open Theme Studio</strong><small>Presets, fonts, borders and shadows</small></span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+        <a href="https://github.com/Aleemcode/warm-fusion" target="_blank" rel="noopener" class="wf-nav-icon" aria-label="Warm Fusion on GitHub" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
         </a>
-        <button onclick="openThemeStudioModal()" class="wf-btn wf-btn--sm">
-          <i class="ph-bold ph-sliders-horizontal"></i>
-          Theme Studio
-        </button>
-        <button onclick="toggleDarkMode()" class="wf-btn wf-btn--sm wf-btn--secondary" id="dark-toggle-btn" title="Toggle Warm Light / Dark Ambiance">
-          <i class="ph-bold ph-moon"></i>
-        </button>
-        <a href="https://github.com/Aleemcode/warm-fusion" target="_blank" rel="noopener" class="wf-btn wf-btn--sm wf-btn--secondary">
-          <i class="ph-bold ph-github-logo"></i>
-          GitHub
+        <a href="/#price" data-register class="wf-btn wf-btn--sm mab-cta">
+          <span class="mab-cta__long">Learn to build with it</span><span class="mab-cta__short">Join</span>
         </a>
       </div>
     </div>
@@ -1656,7 +1783,7 @@
           Warm Fusion comes at two volumes. <strong>Full</strong> is the system as you know it: rich colour, bold type, thick borders and hard shadows everywhere. <strong>Subtle</strong> is the same system turned down: the same orange, the same warmth and the same tactile hard edges, used quietly, for work that should look calm and professional rather than loud.
         </p>
         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px;">
-          <div class="wf-seg" role="group" aria-label="Warm Fusion intensity" data-wf-seg="docs"><span class="wf-seg__label">Intensity</span><button type="button" data-intensity="full" aria-pressed="true" onclick="setIntensity('full')">Full</button><button type="button" data-intensity="subtle" aria-pressed="false" onclick="setIntensity('subtle')">Subtle</button></div>
+          <div class="wf-seg" role="group" aria-label="Warm Fusion intensity" data-wf-seg="docs"><span class="wf-seg__label">Intensity</span><button type="button" data-intensity="full" aria-pressed="true" onclick="switchIntensity('full', event)">Full</button><button type="button" data-intensity="subtle" aria-pressed="false" onclick="switchIntensity('subtle', event)">Subtle</button></div>
           <span style="font-size:13px; color:var(--wf-muted);">Switches this whole page. Your choice is remembered on this device.</span>
         </div>
 
@@ -2141,6 +2268,8 @@ import { Lightning } from "@phosphor-icons/react";
   </button>
 
   <!-- Toast Notification Container -->
+  <div class="wf-switch" id="wf-switch" aria-hidden="true"><div class="wf-switch__card"><span class="wf-switch__eyebrow">Warm Fusion · Intensity</span><span class="wf-switch__to" id="wf-switch-to">Subtle</span><span class="wf-switch__bar"></span></div></div>
+  <span class="wf-sr-only" aria-live="polite" id="wf-switch-live"></span>
   <div class="toast-container" id="toast-container"></div>
 
   <!-- Interactive JavaScript Engine -->
@@ -2409,8 +2538,8 @@ import { Lightning } from "@phosphor-icons/react";
     function generateControlsTemplate(prefix) {
       return `
         <div style="margin-bottom:16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <div class="wf-seg" role="group" aria-label="Warm Fusion intensity" data-wf-seg="studio-${prefix}"><span class="wf-seg__label">Intensity</span><button type="button" data-intensity="full" aria-pressed="true" onclick="setIntensity('full')">Full</button><button type="button" data-intensity="subtle" aria-pressed="false" onclick="setIntensity('subtle')">Subtle</button></div>
-          <span style="font-size:12px; color:var(--wf-muted);">The controls below tune Full. Using one switches back to Full.</span>
+          <div class="wf-seg" role="group" aria-label="Warm Fusion intensity" data-wf-seg="studio-${prefix}"><span class="wf-seg__label">Intensity</span><button type="button" data-intensity="full" aria-pressed="true" onclick="switchIntensity('full', event)">Full</button><button type="button" data-intensity="subtle" aria-pressed="false" onclick="switchIntensity('subtle', event)">Subtle</button></div>
+          <span style="font-size:12px; color:var(--wf-muted);">Your primary colour follows you into Subtle. The other controls tune Full; using one switches back to Full.</span>
         </div>
 
         <div style="margin-bottom:16px;">
@@ -2459,9 +2588,9 @@ import { Lightning } from "@phosphor-icons/react";
             </div>
 
             <div style="display:flex; align-items:center; gap:8px; background:var(--wf-ground); border:var(--wf-bw-thin) solid var(--wf-border); padding:6px 10px; border-radius:var(--wf-r-sm);">
-              <input type="color" id="${prefix}-picker-terra" value="${currentTheme.terra}" onchange="updateToken('--wf-terra', this.value)" style="width:24px; height:24px; border-radius:50%; border:none; cursor:pointer;" />
+              <input type="color" id="${prefix}-picker-terra" value="${currentTheme.terra}" onchange="setBrand(this.value)" style="width:24px; height:24px; border-radius:50%; border:none; cursor:pointer;" />
               <div>
-                <span style="font-size:11px; font-weight:var(--wf-w-ui,700); display:block;">Primary CTA</span>
+                <span style="font-size:11px; font-weight:var(--wf-w-ui,700); display:block;">Primary (brand)</span>
                 <span id="${prefix}-picker-terra-hex" style="font-size:10px; font-family:var(--wf-f-mono); color:var(--wf-muted);">${currentTheme.terra}</span>
               </div>
             </div>
@@ -2850,7 +2979,7 @@ module.exports = {
    Load the full token file first (https://www.mavenbuilderacademy.com.ng/warm-fusion/tokens.css),
    then set <html data-wf-intensity="subtle">. This is the layer it applies: */
 
-` + WF_SUBTLE_CSS;
+` + WF_SUBTLE_CSS + brandCssOverride();
       }
       return `/* Warm Fusion Parameterized CSS Tokens */
 :root {
@@ -2890,6 +3019,15 @@ module.exports = {
   --wf-ink-2: #A8B1BE;
   --wf-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
 }`;
+    }
+
+    // Your brand colour, written out for both intensities (light and dark) so the export matches the page.
+    function brandCssOverride() {
+      if (typeof wfBrand !== 'string' || !wfBrand) return '';
+      const block = (sel, t) => sel + ' {\n' + Object.keys(t).map(k => `  ${k}: ${t[k]};`).join('\n') + '\n}\n';
+      return `\n\n/* Your brand colour (${wfBrand}), carried into Subtle. Generated by WFBrand in /warm-fusion/brand.js */\n` +
+        block('[data-wf-intensity="subtle"]', WFBrand.tokens(wfBrand, { intensity: 'subtle', dark: false })) +
+        block('[data-wf-intensity="subtle"].dark,\n[data-wf-intensity="subtle"][data-theme="dark"]', WFBrand.tokens(wfBrand, { intensity: 'subtle', dark: true }));
     }
 
     function renderCode() {
@@ -3282,7 +3420,7 @@ module.exports = {
     function syncPreviews() {
       const theme = (typeof isDarkMode !== 'undefined' && isDarkMode) ? 'dark' : 'light';
       document.querySelectorAll('iframe[data-wf-preview]').forEach(f => {
-        const want = '/warm-fusion/preview.html?intensity=' + f.dataset.wfPreview + '&theme=' + theme;
+        const want = '/warm-fusion/preview.html?intensity=' + f.dataset.wfPreview + '&theme=' + theme + (typeof wfBrand === 'string' && wfBrand ? '&brand=' + wfBrand.slice(1) : '');
         if (f.getAttribute('src') !== want) f.setAttribute('src', want);
       });
     }
@@ -3295,11 +3433,154 @@ module.exports = {
         return orig.apply(this, arguments);
       };
     });
+    // ===== Brand colour: one choice, carried across Full and Subtle =====
+    const WF_SWATCHES = [
+      { name: 'Warm Fusion default', hex: null },
+      { name: 'Ember', hex: '#FB5707' },
+      { name: 'Rose', hex: '#E11D48' },
+      { name: 'Violet', hex: '#7C3AED' },
+      { name: 'Cobalt', hex: '#2563EB' },
+      { name: 'Teal', hex: '#0D9488' },
+      { name: 'Grass', hex: '#2F7A4F' }
+    ];
+    let wfBrand = null;            // user's brand colour, or null for the system default
+    let wfPreset = DEFAULT_PRESET; // preset whose accent shows when no brand is set
+    function applyBrand() {
+      const root = document.documentElement;
+      WFBrand.clear(root);
+      const full = getIntensity() === 'full';
+      if (wfBrand) {
+        const g = WFBrand.norm(getComputedStyle(root).getPropertyValue('--wf-ground'));
+        WFBrand.apply(root, wfBrand, { ground: g || undefined, ink: currentTheme.ink });
+        currentTheme.terra = wfBrand;
+      } else {
+        const p = presets[wfPreset] || presets[DEFAULT_PRESET];
+        currentTheme.terra = p.terra;
+        if (full) {
+          root.style.setProperty('--wf-terra', p.terra);
+          root.style.setProperty('--wf-terra-tint', hexToRgba(p.terra, 0.12));
+          root.style.setProperty('--wf-on-terra', p.onTerra || '#FFFFFF');
+          if (!isDarkMode) root.style.setProperty('--wf-terra-text', p.terraText || readableOn(p.terra, p.ground));
+        }
+      }
+      const el = document.getElementById('scale-terra-val');
+      if (el) el.innerText = `var(--orange-9) · ${currentTheme.terra}`;
+      syncBrandUI();
+      if (wfReady) { syncAllInputs(); renderCode(); syncPreviews(); }
+    }
+    function setBrand(hex, opts) {
+      const b = hex ? WFBrand.norm(hex) : null;
+      if (hex && !b) return;
+      wfBrand = b;
+      WFBrand.save(b);
+      applyBrand();
+      if (!(opts && opts.quiet) && wfReady) fireToast('info', b ? `Brand colour set to ${b}. Subtle uses it too.` : 'Brand colour reset to Warm Fusion');
+    }
+    function renderSwatches() {
+      const box = document.getElementById('wf-swatches');
+      if (!box) return;
+      box.innerHTML = WF_SWATCHES.map(sw => sw.hex
+        ? `<button type="button" role="radio" class="wf-swatch" style="--sw:${sw.hex}" data-hex="${sw.hex}" aria-label="${sw.name} ${sw.hex}" title="${sw.name}" onclick="setBrand('${sw.hex}')"></button>`
+        : `<button type="button" role="radio" class="wf-swatch wf-swatch--default" data-hex="" aria-label="${sw.name}" title="${sw.name}" onclick="setBrand(null)"></button>`
+      ).join('') + `<label class="wf-swatch wf-swatch--custom" title="Pick any colour" data-hex="custom"><input type="color" aria-label="Pick a custom brand colour" oninput="setBrand(this.value, { quiet: true })" onchange="setBrand(this.value)" /></label>`;
+      const hexIn = document.getElementById('wf-brand-hex');
+      if (hexIn && !hexIn.dataset.bound) {
+        hexIn.dataset.bound = '1';
+        hexIn.addEventListener('input', () => { const b = WFBrand.norm(hexIn.value); if (b && hexIn.value.replace('#','').length === 6) setBrand(b, { quiet: true }); });
+        hexIn.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = WFBrand.norm(hexIn.value); if (b) setBrand(b); } });
+      }
+    }
+    function syncBrandUI() {
+      const known = WF_SWATCHES.some(sw => sw.hex === wfBrand);
+      document.querySelectorAll('#wf-swatches .wf-swatch').forEach(el => {
+        const h = el.dataset.hex;
+        const on = h === 'custom' ? (!!wfBrand && !known) : ((h || null) === wfBrand);
+        el.setAttribute('aria-checked', String(on));
+        if (h === 'custom') { el.style.background = (wfBrand && !known) ? wfBrand : ''; const i = el.querySelector('input'); if (i && wfBrand) i.value = wfBrand.toLowerCase(); }
+      });
+      const hexIn = document.getElementById('wf-brand-hex');
+      if (hexIn && document.activeElement !== hexIn) hexIn.value = (wfBrand || currentTheme.terra || '').replace('#', '');
+    }
+
+    // ===== Theme menu (top bar) =====
+    function toggleThemeMenu(force) {
+      const pop = document.getElementById('wf-theme-pop'), btn = document.getElementById('wf-theme-trigger');
+      if (!pop || !btn) return;
+      const open = typeof force === 'boolean' ? force : pop.hidden;
+      pop.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) { syncBrandUI(); const first = pop.querySelector('button[aria-pressed="true"]'); if (first) first.focus({ preventScroll: true }); }
+    }
+    function closeThemeMenu(refocus) {
+      const pop = document.getElementById('wf-theme-pop');
+      if (!pop || pop.hidden) return;
+      toggleThemeMenu(false);
+      if (refocus) document.getElementById('wf-theme-trigger').focus();
+    }
+    document.addEventListener('pointerdown', e => { if (!e.target.closest('.wf-theme-menu')) closeThemeMenu(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeThemeMenu(true); });
+
+    function syncModeSeg() {
+      document.querySelectorAll('.wf-seg button[data-mode]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.mode === 'dark') === isDarkMode)));
+    }
+    function setMode(mode) { if ((mode === 'dark') !== isDarkMode) toggleDarkMode(); }
+
+    // ===== Intensity switch with a short handover =====
+    let wfSwitching = false;
+    function switchIntensity(mode, evt) {
+      mode = mode === 'subtle' ? 'subtle' : 'full';
+      if (wfSwitching || mode === getIntensity()) return;
+      const label = mode === 'subtle' ? 'Subtle' : 'Full';
+      const live = document.getElementById('wf-switch-live');
+      if (live) live.textContent = `Intensity: ${label}`;
+      const ov = document.getElementById('wf-switch');
+      if (!ov || matchMedia('(prefers-reduced-motion: reduce)').matches) { setIntensity(mode); return; }
+      wfSwitching = true;
+      const t = evt && evt.currentTarget && evt.currentTarget.getBoundingClientRect ? evt.currentTarget.getBoundingClientRect() : null;
+      const x = t ? t.left + t.width / 2 : innerWidth / 2, y = t ? t.top + t.height / 2 : 40;
+      const r = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+      const bg = WFBrand.norm(getComputedStyle(document.documentElement).getPropertyValue('--wf-terra')) || '#E8722C';
+      const ink = WFBrand.contrast('#FFFFFF', bg) >= WFBrand.contrast('#141414', bg) ? '#FFFFFF' : '#141414';
+      Object.entries({ '--wf-sx': x + 'px', '--wf-sy': y + 'px', '--wf-sr': r + 'px', '--wf-switch-bg': bg, '--wf-switch-ink': ink }).forEach(([k, v]) => ov.style.setProperty(k, v));
+      document.getElementById('wf-switch-to').textContent = label;
+      ov.classList.remove('is-out');
+      void ov.offsetWidth;            // start the wipe from the toggle
+      ov.classList.add('is-in');
+      setTimeout(() => {
+        closeThemeMenu();
+        setIntensity(mode, { quiet: true });   // swap tokens while covered
+        setTimeout(() => {
+          ov.classList.add('is-out');
+          ov.classList.remove('is-in');
+          setTimeout(() => { ov.classList.remove('is-out'); wfSwitching = false; }, 300);
+        }, 420);
+      }, 400);
+    }
+
+    // Hook brand + mode into the existing engine
+    (function () {
+      const _setIntensity = setIntensity;
+      window.setIntensity = function (mode, opts) { const r = _setIntensity(mode, opts); applyBrand(); return r; };
+      const _toggleDark = toggleDarkMode;
+      window.toggleDarkMode = function () { const r = _toggleDark.apply(this, arguments); applyBrand(); syncModeSeg(); return r; };
+      const _applyPreset = window.applyPreset;
+      window.applyPreset = function (name) {
+        const r = _applyPreset.apply(this, arguments);
+        if (presets[name]) wfPreset = name;
+        if (wfReady) setBrand(name === DEFAULT_PRESET ? null : presets[name] && presets[name].terra, { quiet: true });
+        else applyBrand();
+        return r;
+      };
+    })();
+
     window.addEventListener('DOMContentLoaded', () => {
       // runs after the page's own init (which applies the default preset inline)
+      wfBrand = WFBrand.saved();
+      renderSwatches();
       setIntensity(getIntensity(), { quiet: true });
-      syncPreviews();
+      syncModeSeg();
       wfReady = true;
+      syncAllInputs(); renderCode(); syncPreviews();
     });
 
   </script>
