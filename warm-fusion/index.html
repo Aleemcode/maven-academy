@@ -2504,8 +2504,11 @@ import { Lightning } from "@phosphor-icons/react";
 
       Object.assign(currentTheme, p);
 
-      updateToken('--wf-ground', p.ground);
-      updateToken('--wf-surface', p.surface);
+      // a preset's grounds are light-mode values: in dark mode keep them for later, never paint them
+      if (!isDarkMode) {
+        updateToken('--wf-ground', p.ground);
+        updateToken('--wf-surface', p.surface);
+      }
       updateInk(p.ink);
       updateToken('--wf-terra', p.terra);
       // optional per-preset text tones (the Maven palette needs forest-tinted greys and dark text on terracotta for AA contrast)
@@ -2515,8 +2518,10 @@ import { Lightning } from "@phosphor-icons/react";
         p.muted ? rs.setProperty('--wf-muted', p.muted) : rs.removeProperty('--wf-muted');
       }
       rs.setProperty('--wf-on-terra', p.onTerra || '#FFFFFF');
-      rs.setProperty('--slate-12', p.ink);
-      p.codeBg ? rs.setProperty('--wf-code-bg', p.codeBg) : rs.removeProperty('--wf-code-bg');
+      if (!isDarkMode) {
+        rs.setProperty('--slate-12', p.ink);
+        p.codeBg ? rs.setProperty('--wf-code-bg', p.codeBg) : rs.removeProperty('--wf-code-bg');
+      }
       rs.setProperty('--wf-terra-text', p.terraText || readableOn(p.terra, p.ground));
       updateToken('--wf-green', p.green);
       updateToken('--wf-gold', p.gold);
@@ -2533,7 +2538,7 @@ import { Lightning } from "@phosphor-icons/react";
       // Theme Studio sets some tokens inline on <html>; the theme-dependent ones would
       // otherwise override .dark/:root and break the toggle. Clear them so each mode
       // resolves to its canonical values (brand accents & physics still persist).
-      ['--wf-ground','--wf-ground-2','--wf-surface','--wf-ink','--wf-ink-2','--wf-muted','--wf-forest','--wf-border']
+      ['--wf-ground','--wf-ground-2','--wf-surface','--wf-ink','--wf-ink-2','--wf-muted','--wf-forest','--wf-border','--slate-12','--wf-code-bg']
         .forEach(p => { document.documentElement.style.removeProperty(p); if (wfStash) delete wfStash[p]; });
       if (isDarkMode) {
         document.documentElement.classList.add('dark');
@@ -3499,14 +3504,7 @@ module.exports = {
           root.style.setProperty('--wf-on-terra', p.onTerra || '#FFFFFF');
           if (!isDarkMode) root.style.setProperty('--wf-terra-text', p.terraText || readableOn(p.terra, p.ground));
           // coming back from tinted greys: put the preset's own neutrals back
-          if (!isDarkMode && cleared.includes('--wf-ground')) {
-            const rs = root.style;
-            Object.assign(currentTheme, { ground: p.ground, surface: p.surface, ink: p.ink });
-            rs.setProperty('--wf-ground', p.ground); rs.setProperty('--wf-ground-2', hexToRgba(p.ground, 0.85));
-            rs.setProperty('--wf-surface', p.surface);
-            ['--wf-ink', '--wf-forest', '--wf-border', '--slate-12'].forEach(k => rs.setProperty(k, p.ink));
-            p.ink2 && rs.setProperty('--wf-ink-2', p.ink2); p.muted && rs.setProperty('--wf-muted', p.muted); p.codeBg && rs.setProperty('--wf-code-bg', p.codeBg);
-          }
+          if (!isDarkMode && cleared.includes('--wf-ground')) restorePresetNeutrals();
         }
       }
       const el = document.getElementById('scale-terra-val');
@@ -3519,6 +3517,18 @@ module.exports = {
       if (fam) fam.textContent = wfBrand && wfTint ? `${WFBrand.family(wfBrand)[0].toUpperCase() + WFBrand.family(wfBrand).slice(1)} greys, Radix pairing` : 'Follows you into Subtle';
       syncBrandUI();
       if (wfReady) { syncAllInputs(); renderCode(); syncPreviews(); }
+    }
+    // the active preset's light-mode grounds and ink (dark mode uses the stylesheet's dark tokens)
+    function restorePresetNeutrals() {
+      if (isDarkMode || getIntensity() !== 'full') return;
+      const p = presets[wfPreset] || presets[DEFAULT_PRESET], rs = document.documentElement.style;
+      Object.assign(currentTheme, { ground: p.ground, surface: p.surface, ink: p.ink });
+      rs.setProperty('--wf-ground', p.ground); rs.setProperty('--wf-ground-2', hexToRgba(p.ground, 0.85));
+      rs.setProperty('--wf-surface', p.surface);
+      ['--wf-ink', '--wf-forest', '--wf-border', '--slate-12'].forEach(k => rs.setProperty(k, p.ink));
+      p.ink2 ? rs.setProperty('--wf-ink-2', p.ink2) : rs.removeProperty('--wf-ink-2');
+      p.muted ? rs.setProperty('--wf-muted', p.muted) : rs.removeProperty('--wf-muted');
+      p.codeBg ? rs.setProperty('--wf-code-bg', p.codeBg) : rs.removeProperty('--wf-code-bg');
     }
     function setBrand(hex, opts) {
       const b = hex ? WFBrand.norm(hex) : null;
@@ -3623,7 +3633,11 @@ module.exports = {
         return r;
       };
       const _toggleDark = toggleDarkMode;
-      window.toggleDarkMode = function () { const r = _toggleDark.apply(this, arguments); applyBrand(); syncModeSeg(); return r; };
+      window.toggleDarkMode = function () {
+        const r = _toggleDark.apply(this, arguments);
+        if (!isDarkMode && !(wfBrand && wfTint)) restorePresetNeutrals();
+        applyBrand(); syncModeSeg(); return r;
+      };
       const _applyPreset = window.applyPreset;
       window.applyPreset = function (name) {
         const r = _applyPreset.apply(this, arguments);
