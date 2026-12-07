@@ -2577,7 +2577,7 @@ import { Lightning } from "@phosphor-icons/react";
       return `
         <div style="margin-bottom:16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <div class="wf-seg" role="group" aria-label="Warm Fusion intensity" data-wf-seg="studio-${prefix}"><span class="wf-seg__label">Intensity</span><button type="button" data-intensity="full" aria-pressed="true" onclick="switchIntensity('full', event)">Full</button><button type="button" data-intensity="subtle" aria-pressed="false" onclick="switchIntensity('subtle', event)">Subtle</button></div>
-          <span style="font-size:12px; color:var(--wf-muted);">Your primary colour follows you into Subtle. The other controls tune Full; using one switches back to Full.</span>
+          <span style="font-size:12px; color:var(--wf-muted);">Every control works in Full and Subtle, light and dark. Your choices stay as you switch.</span>
         </div>
 
         <div style="margin-bottom:16px;">
@@ -3461,13 +3461,25 @@ module.exports = {
         if (f.getAttribute('src') !== want) f.setAttribute('src', want);
       });
     }
-    // Theme Studio tunes Full. Touching a control while Subtle is on switches back to Full first.
-    ['updateToken', 'updateInk', 'updatePhysics', 'setTypographyPairing', 'applyPreset'].forEach(fn => {
+    // Theme Studio works in both intensities and never switches you out of the one you're in.
+    // A control you touch becomes your override: it stays on in Full and in Subtle.
+    const wfOverrides = new Set();
+    let wfInPreset = false;
+    function wfInline() { const r = document.documentElement.style, o = {}; for (let i = 0; i < r.length; i++) if (r[i].startsWith('--')) o[r[i]] = r.getPropertyValue(r[i]); return o; }
+    ['updateToken', 'updateInk', 'updatePhysics', 'setTypographyPairing'].forEach(fn => {
       const orig = window[fn];
       if (typeof orig !== 'function') return;
       window[fn] = function () {
-        if (wfReady && getIntensity() === 'subtle') setIntensity('full');
-        return orig.apply(this, arguments);
+        if (!wfReady || wfInPreset) return orig.apply(this, arguments);
+        const before = wfInline();
+        const r = orig.apply(this, arguments);
+        const after = wfInline();
+        Object.keys(after).forEach(k => {
+          if (after[k] === before[k]) return;
+          wfOverrides.add(k);
+          if (wfStash) delete wfStash[k];   // so leaving Subtle doesn't undo it
+        });
+        return r;
       };
     });
     // ===== Brand colour: one choice, carried across Full and Subtle =====
@@ -3485,11 +3497,12 @@ module.exports = {
     let wfTint = true;             // tint backgrounds and greys toward the brand (Radix natural pairing)
     function applyBrand() {
       const root = document.documentElement;
-      const cleared = WFBrand.clear(root);
+      const skip = [...wfOverrides];
+      const cleared = WFBrand.clear(root, skip);
       const full = getIntensity() === 'full';
       if (wfBrand) {
         const g = WFBrand.norm(getComputedStyle(root).getPropertyValue('--wf-ground'));
-        WFBrand.apply(root, wfBrand, { ground: g || undefined, ink: currentTheme.ink, tint: wfTint });
+        WFBrand.apply(root, wfBrand, { ground: g || undefined, ink: currentTheme.ink, tint: wfTint, skip });
         currentTheme.terra = wfBrand;
         if (wfTint) {
           const cs = getComputedStyle(root);
@@ -3627,7 +3640,12 @@ module.exports = {
         // remember the section at the top of the view, so switching keeps your place
         let anchor = null;
         if (wfReady && mode !== getIntensity()) anchor = [...document.querySelectorAll('.doc-section')].find(sec => sec.style.display !== 'none' && sec.getBoundingClientRect().bottom > 120);
+        // brand tokens are recomputed for the new intensity; keep them out of the stash
+        WFBrand.clear(document.documentElement, [...wfOverrides]);
         const r = _setIntensity(mode, opts);
+        if (getIntensity() === 'subtle' && wfStash) {
+          wfOverrides.forEach(k => { if (k in wfStash) { document.documentElement.style.setProperty(k, wfStash[k]); delete wfStash[k]; } });
+        }
         applyBrand();
         if (anchor) { const h = document.documentElement, sb = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; anchor.style.scrollMarginTop = '80px'; anchor.scrollIntoView({ block: 'start', behavior: 'instant' }); h.style.scrollBehavior = sb; }
         return r;
@@ -3640,7 +3658,19 @@ module.exports = {
       };
       const _applyPreset = window.applyPreset;
       window.applyPreset = function (name) {
-        const r = _applyPreset.apply(this, arguments);
+        const subtle = wfReady && getIntensity() === 'subtle';
+        const before = subtle ? wfInline() : null;
+        wfInPreset = true;
+        let r;
+        try { r = _applyPreset.apply(this, arguments); } finally { wfInPreset = false; }
+        // a preset resets your Studio overrides to its own values
+        wfOverrides.clear();
+        if (subtle) {
+          // Subtle keeps its quiet greys, hairlines and type: the preset's Full values wait in the stash
+          const after = wfInline(), root = document.documentElement;
+          if (!wfStash) wfStash = {};
+          Object.keys(after).forEach(k => { if (after[k] !== before[k]) { wfStash[k] = after[k]; root.style.removeProperty(k); } });
+        }
         if (presets[name]) wfPreset = name;
         if (wfReady) setBrand(name === DEFAULT_PRESET ? null : presets[name] && presets[name].terra, { quiet: true, tint: false });
         else applyBrand();

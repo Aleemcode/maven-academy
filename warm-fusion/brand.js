@@ -116,7 +116,7 @@
   function tokens(brand, opts) {
     var b = norm(brand); if (!b) return {};
     var subtle = opts.intensity === "subtle", dark = !!opts.dark;
-    var n = opts.tint === false ? null : neutrals(b, { intensity: opts.intensity, dark: dark }).tokens;
+    var n = (opts.tint === false && !subtle) ? null : neutrals(b, { intensity: opts.intensity, dark: dark }).tokens;
     var ground = (n && n["--wf-ground"]) || opts.ground || (dark ? "#151515" : (subtle ? "#F4F3EF" : "#F4F0E5"));
     var t = {
       "--wf-terra": b,
@@ -152,18 +152,20 @@
     };
   }
   /* Removes only what the last apply() set, so Theme Studio's own inline values survive. */
-  function clear(root) {
+  function clear(root, skip) {
     var ks = root.__wfBrandKeys || KEYS.slice(0, 10);
-    ks.forEach(function (k) { root.style.removeProperty(k); });
+    ks.forEach(function (k) { if (!skip || skip.indexOf(k) < 0) root.style.removeProperty(k); });
     root.__wfBrandKeys = null;
     return ks;
   }
   function apply(root, brand, extra) {
-    clear(root);
+    var skip = (extra && extra.skip) || null;
+    clear(root, skip);
     var b = norm(brand); if (!b) return null;
     var s = state(root), o = extra || {};
     s.ground = o.ground; s.ink = o.ink; s.tint = o.tint;
     var t = tokens(b, s);
+    if (skip) skip.forEach(function (k) { delete t[k]; });
     Object.keys(t).forEach(function (k) { root.style.setProperty(k, t[k]); });
     root.__wfBrandKeys = Object.keys(t);
     return t;
