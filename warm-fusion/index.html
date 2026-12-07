@@ -24,7 +24,7 @@
   <script src="/warm-fusion/brand.js"></script>
   <script>
     /* Saved brand colour, applied before paint so Subtle never flashes the default orange. */
-    (function () { var b = window.WFBrand && WFBrand.saved(); if (b) WFBrand.apply(document.documentElement, b); })();
+    (function () { var b = window.WFBrand && WFBrand.saved(); if (b) WFBrand.apply(document.documentElement, b, { tint: WFBrand.savedTint() }); })();
   </script>
 
   <!-- Google & Web Fonts -->
@@ -679,7 +679,7 @@
     .mono-tag--green { background: var(--wf-green-tint); color: var(--wf-tag-green, var(--wf-green)); }
     .mono-tag--gold { background: var(--wf-gold-tint); color: var(--amber-11); }
     .mono-tag--blue { background: var(--wf-blue-tint); color: var(--wf-blue-text, var(--blue-9)); }
-    html.dark:not([data-wf-intensity="subtle"]) .mono-tag--terra, html.dark:not([data-wf-intensity="subtle"]) .sidebar-link.active { color: var(--wf-terra); }
+    html.dark:not([data-wf-intensity="subtle"]) .mono-tag--terra, html.dark:not([data-wf-intensity="subtle"]) .sidebar-link.active { color: var(--wf-terra-on-dark, var(--wf-terra)); }
     html.dark:not([data-wf-intensity="subtle"]) .mono-tag--blue { color: var(--blue-9); }
 
     /* Toast Cards */
@@ -971,7 +971,7 @@
     /* ============================================================
        WARM FUSION SUBTLE: the same system at a lower volume.
        A token layer only. Turn it on with <html data-wf-intensity="subtle">.
-       Same orange, same warmth, same hard edges, used quietly.
+       Same brand colour, same warmth, same hard edges, used quietly.
        ============================================================ */
     [data-wf-intensity="subtle"] {
       --wf-ground: #F4F3EF;
@@ -1294,6 +1294,32 @@
     .wf-nav-btn[aria-expanded="true"] .wf-nav-caret { transform: rotate(180deg); }
     .wf-topbar .mab-cta { height: 36px; padding: 0 18px; }
 
+    /* Subtle: the sheet is a framed window. The page ground never scrolls;
+       content scrolls inside the sheet, under its own sticky bar, so nothing
+       bleeds past the edge. The flare glows in the bottom frame. */
+    html[data-wf-intensity="subtle"], html[data-wf-intensity="subtle"] body { height: 100%; overflow: hidden; }
+    [data-wf-intensity="subtle"] .wf-sheet {
+      position: relative; z-index: 1;
+      height: calc(100dvh - 2 * var(--wf-sheet-gap));
+      overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth;
+      scrollbar-width: thin; scrollbar-color: var(--wf-hairline) transparent;
+    }
+    [data-wf-intensity="subtle"] .wf-sheet::-webkit-scrollbar { width: 10px; }
+    [data-wf-intensity="subtle"] .wf-sheet::-webkit-scrollbar-thumb { background: var(--wf-hairline); border-radius: 10px; border: 3px solid var(--wf-sheet-bg); }
+    [data-wf-intensity="subtle"] .portal-sidebar { height: calc(100dvh - 2 * var(--wf-sheet-gap) - 65px); }
+    [data-wf-intensity="subtle"] .wf-flare { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; z-index: 0; }
+
+    /* Subtle-only note under the hero */
+    .wf-subtle-note { display: none; }
+    [data-wf-intensity="subtle"] .wf-subtle-note {
+      display: flex; align-items: flex-start; gap: 12px; margin: 18px 0 4px; padding: 12px 14px;
+      background: var(--wf-terra-tint); border-left: 2px solid var(--wf-terra); border-radius: var(--wf-r-sm);
+      font-size: 14px; line-height: 1.55; color: var(--wf-ink-2); max-width: 760px;
+    }
+    .wf-subtle-note__tag { flex: none; margin-top: 2px; font: 500 10.5px/1.6 var(--wf-f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--wf-terra-text); }
+    .wf-subtle-note strong { color: var(--wf-ink); font-weight: 500; }
+    .wf-subtle-note a, .wf-subtle-note button { color: var(--wf-ink); text-decoration: underline; text-underline-offset: 3px; font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
     /* Theme popover */
     .wf-theme-menu { position: relative; }
     .wf-pop {
@@ -1413,7 +1439,7 @@
               <div class="wf-seg" role="group" aria-label="Light or dark"><button type="button" data-mode="light" aria-pressed="true" onclick="setMode('light')">Light</button><button type="button" data-mode="dark" aria-pressed="false" onclick="setMode('dark')">Dark</button></div>
             </div>
             <div class="wf-pop__block">
-              <div class="wf-pop__head"><span class="wf-pop__label">Brand colour</span><span class="wf-pop__hint">Follows you into Subtle</span></div>
+              <div class="wf-pop__head"><span class="wf-pop__label">Brand colour</span><span class="wf-pop__hint" id="wf-pop-family">Follows you into Subtle</span></div>
               <div class="wf-swatches" role="radiogroup" aria-label="Brand colour" id="wf-swatches"></div>
               <div class="wf-pop__hex">
                 <label class="wf-hex-field"><span aria-hidden="true">#</span><input id="wf-brand-hex" type="text" inputmode="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Brand colour hex" placeholder="E8722C" /></label>
@@ -1556,6 +1582,10 @@
         </h1>
         <p class="doc-lead">
           Design Maven's design system that tones down the harshness of neo-brutalism with warm colors, mild corner radii (against brutalist sharp edges), controllable tactile physics, parameterized entirely by <strong>12-step Radix semantic tokens</strong> for expressive, multi-faceted brand identities.
+        </p>
+        <p class="wf-subtle-note">
+          <span class="wf-subtle-note__tag">Subtle</span>
+          <span>You're viewing <strong>Warm Fusion Subtle</strong>, the quiet version of Full. Same tokens, same components, same brand colour, at a lower volume. <a href="#intensity">Compare the two</a> or <button type="button" onclick="switchIntensity('full', event)">switch to Full</button>.</span>
         </p>
 
         <aside class="mab-course" aria-label="Maven Builder Academy">
@@ -1780,7 +1810,7 @@
         <span class="mono-tag mono-tag--terra doc-tag">Intensity</span>
         <h2 class="doc-title">Full and Subtle</h2>
         <p class="doc-lead">
-          Warm Fusion comes at two volumes. <strong>Full</strong> is the system as you know it: rich colour, bold type, thick borders and hard shadows everywhere. <strong>Subtle</strong> is the same system turned down: the same orange, the same warmth and the same tactile hard edges, used quietly, for work that should look calm and professional rather than loud.
+          <strong>Subtle is not a second design system. It is Warm Fusion Full with the volume turned down.</strong> Full is the system at full voice: rich colour, bold type, thick borders and hard shadows. Subtle keeps every token, component and rule from Full and only lowers how loudly they're used: one accent instead of four, hairlines instead of thick borders, quieter type. Your brand colour, and the greys matched to it, carry across both.
         </p>
         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px;">
           <div class="wf-seg" role="group" aria-label="Warm Fusion intensity" data-wf-seg="docs"><span class="wf-seg__label">Intensity</span><button type="button" data-intensity="full" aria-pressed="true" onclick="switchIntensity('full', event)">Full</button><button type="button" data-intensity="subtle" aria-pressed="false" onclick="switchIntensity('subtle', event)">Subtle</button></div>
@@ -1801,16 +1831,19 @@
         <table class="wf-rules">
           <thead><tr><th></th><th>Full</th><th>Subtle</th></tr></thead>
           <tbody>
-            <tr><td>Colour</td><td>Warm cream grounds and the multi-colour brand set (terra, green, gold, blue).</td><td>Neutral paper surfaces with one orange accent. Orange fills only small squares, the active notch and the button hover shadow.</td></tr>
+            <tr><td>Colour</td><td>Warm grounds tinted toward your brand colour, plus the full set: brand, green, gold and blue.</td><td>Quiet paper greys tinted toward the same brand colour, with that colour as the only accent. It fills only small squares, the active notch and the button hover shadow.</td></tr>
             <tr><td>Edges</td><td>2.5px ink borders and hard shadows on most components.</td><td>One content sheet with a 1.5px edge and 6px hard shadow. Dialogs, the floating nav and the primary button keep the edge; everything else is flat with 1px hairlines.</td></tr>
-            <tr><td>Type</td><td>Bricolage Grotesque 800, Instrument Sans, Space Mono.</td><td>Space Grotesk 500, Geist 400/500, Geist Mono labels. Doto for one word or one stat, in orange.</td></tr>
-            <tr><td>Layout</td><td>Cards on a cream ground.</td><td>Ruled rows with numbered gutters on a grainy orange ground, with one flare at the very bottom.</td></tr>
+            <tr><td>Type</td><td>Bricolage Grotesque 800, Instrument Sans, Space Mono.</td><td>Space Grotesk 500, Geist 400/500, Geist Mono labels. Doto for one word or one stat, in your brand colour.</td></tr>
+            <tr><td>Layout</td><td>Cards on a cream ground.</td><td>Ruled rows with numbered gutters on a grainy ground in your brand colour, with one flare at the very bottom.</td></tr>
             <tr><td>Motion</td><td>Tactile press and lift.</td><td>Small springs, a 2px lift, a 28px blur-in on enter. All motion respects reduced-motion settings.</td></tr>
             <tr><td>Choose it for</td><td>Learning products, launches, playful brands.</td><td>Portfolios, consulting, finance and B2B work, documentation.</td></tr>
           </tbody>
         </table>
         <p class="doc-p" style="margin-top:14px;">
-          Subtle is a token layer, not a fork: add <code>data-wf-intensity="subtle"</code> to <code>&lt;html&gt;</code> and every component re-reads its tokens, in light and dark. Ask any AI tool for <strong>“Warm Fusion Subtle”</strong> and point it at the SKILL.md below.
+          <strong>Colour pairing.</strong> Backgrounds and greys follow your brand colour the way Radix Colors pairs each accent with its natural grey: reds, pinks and purples get mauve, blues and cyans get slate, teals and greens get sage, grass and lime get olive, and yellows, oranges and browns get sand. Warm Fusion builds those greys at its own lightness, so Full stays warm and Subtle stays quiet. Pick a colour from <em>Theme</em> in the top bar to see it.
+        </p>
+        <p class="doc-p" style="margin-top:10px;">
+          Subtle is a layer on top of Full, not a fork: add <code>data-wf-intensity="subtle"</code> to <code>&lt;html&gt;</code> and every component re-reads its tokens, in light and dark. Ask any AI tool for <strong>“Warm Fusion Subtle”</strong> and point it at the SKILL.md below.
         </p>
       </section>
 
@@ -2670,7 +2703,7 @@ import { Lightning } from "@phosphor-icons/react";
     // Dynamic AI Agent Skill Generator (Captures Live Values & Theme Mode)
     const WF_SUBTLE_MD = `## Warm Fusion Subtle
 
-Subtle is the same Warm Fusion system at a lower volume: the same orange, the same warmth and the same tactile hard edges, used quietly. It is not a separate theme and not a cut-down copy. It is a token layer on top of Full.
+Subtle is the same Warm Fusion system at a lower volume: the same brand colour (orange by default), the same warmth and the same tactile hard edges, used quietly. It is not a separate theme and not a cut-down copy. It is a token layer on top of Full.
 
 ### When to choose it
 - Choose **Subtle** for portfolios, consulting, finance, B2B products, documentation, and anything that should look calm and professional.
@@ -3026,8 +3059,8 @@ module.exports = {
       if (typeof wfBrand !== 'string' || !wfBrand) return '';
       const block = (sel, t) => sel + ' {\n' + Object.keys(t).map(k => `  ${k}: ${t[k]};`).join('\n') + '\n}\n';
       return `\n\n/* Your brand colour (${wfBrand}), carried into Subtle. Generated by WFBrand in /warm-fusion/brand.js */\n` +
-        block('[data-wf-intensity="subtle"]', WFBrand.tokens(wfBrand, { intensity: 'subtle', dark: false })) +
-        block('[data-wf-intensity="subtle"].dark,\n[data-wf-intensity="subtle"][data-theme="dark"]', WFBrand.tokens(wfBrand, { intensity: 'subtle', dark: true }));
+        block('[data-wf-intensity="subtle"]', WFBrand.tokens(wfBrand, { intensity: 'subtle', dark: false, tint: wfTint })) +
+        block('[data-wf-intensity="subtle"].dark,\n[data-wf-intensity="subtle"][data-theme="dark"]', WFBrand.tokens(wfBrand, { intensity: 'subtle', dark: true, tint: wfTint }));
     }
 
     function renderCode() {
@@ -3127,16 +3160,15 @@ module.exports = {
     }
 
     // Sequential & Smooth Scrollspy Engine
-    window.addEventListener('scroll', () => {
+    // listens in the capture phase so it also hears the Subtle sheet scrolling
+    document.addEventListener('scroll', () => {
       const sections = document.querySelectorAll('.doc-section');
-      const scrollPos = window.scrollY + 160;
       let currentActiveId = '';
 
       sections.forEach(sec => {
         if (sec.style.display !== 'none') {
-          const top = sec.offsetTop;
-          const height = sec.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
+          const r = sec.getBoundingClientRect();
+          if (r.top <= 160 && r.bottom > 160) {
             currentActiveId = sec.getAttribute('id');
           }
         }
@@ -3152,7 +3184,7 @@ module.exports = {
           }
         });
       }
-    }, { passive: true });
+    }, { passive: true, capture: true });
 
     // Keyboard shortcut ⌘K / Ctrl+K
     window.addEventListener('keydown', (e) => {
@@ -3177,7 +3209,7 @@ module.exports = {
     const WF_SUBTLE_CSS = `/* ============================================================
    WARM FUSION SUBTLE: the same system at a lower volume.
    A token layer only. Turn it on with <html data-wf-intensity="subtle">.
-   Same orange, same warmth, same hard edges, used quietly.
+   Same brand colour, same warmth, same hard edges, used quietly.
    ============================================================ */
 [data-wf-intensity="subtle"] {
   --wf-ground: #F4F3EF;
@@ -3420,7 +3452,7 @@ module.exports = {
     function syncPreviews() {
       const theme = (typeof isDarkMode !== 'undefined' && isDarkMode) ? 'dark' : 'light';
       document.querySelectorAll('iframe[data-wf-preview]').forEach(f => {
-        const want = '/warm-fusion/preview.html?intensity=' + f.dataset.wfPreview + '&theme=' + theme + (typeof wfBrand === 'string' && wfBrand ? '&brand=' + wfBrand.slice(1) : '');
+        const want = '/warm-fusion/preview.html?intensity=' + f.dataset.wfPreview + '&theme=' + theme + (typeof wfBrand === 'string' && wfBrand ? '&brand=' + wfBrand.slice(1) + (wfTint ? '' : '&tint=0') : '');
         if (f.getAttribute('src') !== want) f.setAttribute('src', want);
       });
     }
@@ -3445,14 +3477,19 @@ module.exports = {
     ];
     let wfBrand = null;            // user's brand colour, or null for the system default
     let wfPreset = DEFAULT_PRESET; // preset whose accent shows when no brand is set
+    let wfTint = true;             // tint backgrounds and greys toward the brand (Radix natural pairing)
     function applyBrand() {
       const root = document.documentElement;
-      WFBrand.clear(root);
+      const cleared = WFBrand.clear(root);
       const full = getIntensity() === 'full';
       if (wfBrand) {
         const g = WFBrand.norm(getComputedStyle(root).getPropertyValue('--wf-ground'));
-        WFBrand.apply(root, wfBrand, { ground: g || undefined, ink: currentTheme.ink });
+        WFBrand.apply(root, wfBrand, { ground: g || undefined, ink: currentTheme.ink, tint: wfTint });
         currentTheme.terra = wfBrand;
+        if (wfTint) {
+          const cs = getComputedStyle(root);
+          ['ground', 'surface', 'ink'].forEach(k => { const v = WFBrand.norm(cs.getPropertyValue('--wf-' + k)); if (v) currentTheme[k] = v; });
+        }
       } else {
         const p = presets[wfPreset] || presets[DEFAULT_PRESET];
         currentTheme.terra = p.terra;
@@ -3461,10 +3498,25 @@ module.exports = {
           root.style.setProperty('--wf-terra-tint', hexToRgba(p.terra, 0.12));
           root.style.setProperty('--wf-on-terra', p.onTerra || '#FFFFFF');
           if (!isDarkMode) root.style.setProperty('--wf-terra-text', p.terraText || readableOn(p.terra, p.ground));
+          // coming back from tinted greys: put the preset's own neutrals back
+          if (!isDarkMode && cleared.includes('--wf-ground')) {
+            const rs = root.style;
+            Object.assign(currentTheme, { ground: p.ground, surface: p.surface, ink: p.ink });
+            rs.setProperty('--wf-ground', p.ground); rs.setProperty('--wf-ground-2', hexToRgba(p.ground, 0.85));
+            rs.setProperty('--wf-surface', p.surface);
+            ['--wf-ink', '--wf-forest', '--wf-border', '--slate-12'].forEach(k => rs.setProperty(k, p.ink));
+            p.ink2 && rs.setProperty('--wf-ink-2', p.ink2); p.muted && rs.setProperty('--wf-muted', p.muted); p.codeBg && rs.setProperty('--wf-code-bg', p.codeBg);
+          }
         }
       }
       const el = document.getElementById('scale-terra-val');
       if (el) el.innerText = `var(--orange-9) · ${currentTheme.terra}`;
+      const gl = document.getElementById('scale-ground-val');
+      if (gl) gl.innerText = `var(--sand-2) · ${currentTheme.ground}`;
+      const il = document.getElementById('scale-ink-val');
+      if (il) il.innerText = `var(--slate-12) · ${currentTheme.ink}`;
+      const fam = document.getElementById('wf-pop-family');
+      if (fam) fam.textContent = wfBrand && wfTint ? `${WFBrand.family(wfBrand)[0].toUpperCase() + WFBrand.family(wfBrand).slice(1)} greys, Radix pairing` : 'Follows you into Subtle';
       syncBrandUI();
       if (wfReady) { syncAllInputs(); renderCode(); syncPreviews(); }
     }
@@ -3472,9 +3524,10 @@ module.exports = {
       const b = hex ? WFBrand.norm(hex) : null;
       if (hex && !b) return;
       wfBrand = b;
-      WFBrand.save(b);
+      wfTint = !(opts && opts.tint === false);
+      WFBrand.save(b, wfTint);
       applyBrand();
-      if (!(opts && opts.quiet) && wfReady) fireToast('info', b ? `Brand colour set to ${b}. Subtle uses it too.` : 'Brand colour reset to Warm Fusion');
+      if (!(opts && opts.quiet) && wfReady) fireToast('info', b ? `Brand colour set to ${b}. Backgrounds and greys follow it, in Full and Subtle.` : 'Brand colour reset to Warm Fusion');
     }
     function renderSwatches() {
       const box = document.getElementById('wf-swatches');
@@ -3560,14 +3613,22 @@ module.exports = {
     // Hook brand + mode into the existing engine
     (function () {
       const _setIntensity = setIntensity;
-      window.setIntensity = function (mode, opts) { const r = _setIntensity(mode, opts); applyBrand(); return r; };
+      window.setIntensity = function (mode, opts) {
+        // remember the section at the top of the view, so switching keeps your place
+        let anchor = null;
+        if (wfReady && mode !== getIntensity()) anchor = [...document.querySelectorAll('.doc-section')].find(sec => sec.style.display !== 'none' && sec.getBoundingClientRect().bottom > 120);
+        const r = _setIntensity(mode, opts);
+        applyBrand();
+        if (anchor) { const h = document.documentElement, sb = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; anchor.style.scrollMarginTop = '80px'; anchor.scrollIntoView({ block: 'start', behavior: 'instant' }); h.style.scrollBehavior = sb; }
+        return r;
+      };
       const _toggleDark = toggleDarkMode;
       window.toggleDarkMode = function () { const r = _toggleDark.apply(this, arguments); applyBrand(); syncModeSeg(); return r; };
       const _applyPreset = window.applyPreset;
       window.applyPreset = function (name) {
         const r = _applyPreset.apply(this, arguments);
         if (presets[name]) wfPreset = name;
-        if (wfReady) setBrand(name === DEFAULT_PRESET ? null : presets[name] && presets[name].terra, { quiet: true });
+        if (wfReady) setBrand(name === DEFAULT_PRESET ? null : presets[name] && presets[name].terra, { quiet: true, tint: false });
         else applyBrand();
         return r;
       };
@@ -3576,6 +3637,7 @@ module.exports = {
     window.addEventListener('DOMContentLoaded', () => {
       // runs after the page's own init (which applies the default preset inline)
       wfBrand = WFBrand.saved();
+      wfTint = WFBrand.savedTint();
       renderSwatches();
       setIntensity(getIntensity(), { quiet: true });
       syncModeSeg();

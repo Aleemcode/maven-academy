@@ -14,7 +14,7 @@
 </script>
 <script src="/warm-fusion/brand.js"></script>
 <script>
-  (function () { var b = new URLSearchParams(location.search).get("brand"); if (b && window.WFBrand) WFBrand.apply(document.documentElement, "#" + b); })();
+  (function () { var q = new URLSearchParams(location.search), b = q.get("brand"); if (b && window.WFBrand) WFBrand.apply(document.documentElement, "#" + b, { tint: q.get("tint") !== "0" }); })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

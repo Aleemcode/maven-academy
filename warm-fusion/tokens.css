@@ -527,7 +527,7 @@ body {
 /* ============================================================
    WARM FUSION SUBTLE: the same system at a lower volume.
    A token layer only. Turn it on with <html data-wf-intensity="subtle">.
-   Same orange, same warmth, same hard edges, used quietly.
+   Same brand colour, same warmth, same hard edges, used quietly.
    ============================================================ */
 [data-wf-intensity="subtle"] {
   --wf-ground: #F4F3EF;

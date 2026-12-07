@@ -200,7 +200,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent, Accordion, Switch } from "@de
 
 ## 6. Intensity: Warm Fusion Subtle
 
-Subtle is the same Warm Fusion system at a lower volume: the same orange, the same warmth and the same tactile hard edges, used quietly. It is not a separate theme and not a cut-down copy. It is a token layer on top of Full.
+Subtle is the same Warm Fusion system at a lower volume: the same brand colour (orange by default), the same warmth and the same tactile hard edges, used quietly. It is not a separate theme and not a cut-down copy. It is a token layer on top of Full.
 
 ### When to choose it
 - Choose **Subtle** for portfolios, consulting, finance, B2B products, documentation, and anything that should look calm and professional.
