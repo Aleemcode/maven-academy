@@ -15,6 +15,10 @@ window.MAVEN_REGISTER_URL = "/#price";
 // /assets/meta-pixel.js reads it and sends PageView, InitiateCheckout (Paystack button clicks) and Purchase (/welcome).
 window.MAVEN_META_PIXEL = "1145251538349272";
 
+// Google Analytics 4 (analytics.google.com → maven-academy property → web stream "maven-web"). While this is empty, no tag loads.
+// /assets/analytics.js reads it and sends page_view, begin_checkout (Paystack button clicks) and purchase (/welcome).
+window.MAVEN_GA_ID = "G-XHR6H5Z4J4";
+
 // Cohort 2 price and payment links. Change the Paystack links here and every button on the site follows.
 // Before foundingUntil the founding price shows; from that date the full price shows automatically (Lagos time).
 window.MAVEN_COHORT = {
