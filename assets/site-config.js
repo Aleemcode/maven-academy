@@ -37,8 +37,8 @@ window.MAVEN_FREE_CLASS = {
   time: "5 to 6 PM, Lagos time",
   where: "Google Meet",
   sessions: [
-    { id: "sat-19-dec", day: "Saturday", date: "19 December", starts: "2026-12-19T17:00:00+01:00", ends: "2026-12-19T18:00:00+01:00" },
-    { id: "sun-20-dec", day: "Sunday", date: "20 December", starts: "2026-12-20T17:00:00+01:00", ends: "2026-12-20T18:00:00+01:00" }
+    { id: "sat-19-dec", day: "Saturday", date: "19 December", starts: "2026-12-19T17:00:00+01:00", ends: "2026-12-19T18:00:00+01:00", meet: "https://meet.google.com/kxn-nooh-moo" },
+    { id: "sun-20-dec", day: "Sunday", date: "20 December", starts: "2026-12-20T17:00:00+01:00", ends: "2026-12-20T18:00:00+01:00", meet: "https://meet.google.com/ckx-uwyv-vja" }
   ]
 };
 
