@@ -35,6 +35,7 @@ window.MAVEN_COHORT = {
 // Sign-ups are saved by /api/free-class and listed in the Facilitator page (/app/admin → Free class).
 window.MAVEN_FREE_CLASS = {
   time: "5 to 6 PM, Lagos time",
+  group: "https://chat.whatsapp.com/HiRTFEPDQbM0fJox4k6nHL",   // "Join the class WhatsApp group" button on the sign-up confirmation
   where: "Google Meet",
   sessions: [
     { id: "sat-19-dec", day: "Saturday", date: "19 December", starts: "2026-12-19T17:00:00+01:00", ends: "2026-12-19T18:00:00+01:00", meet: "https://meet.google.com/kxn-nooh-moo" },
