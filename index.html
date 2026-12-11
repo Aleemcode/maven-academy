@@ -795,7 +795,7 @@ button.btn{cursor:pointer}
         document.getElementById('fc-done-p').textContent=x.day+' '+x.date+', '+cfg.time+', on '+cfg.where+'. '+(x.meet?'Save this link to join. We\'ll also send it to your WhatsApp before the class.':'We\'ll send the link to your WhatsApp before the class.');
         var lk=document.getElementById('fc-link'), la=document.getElementById('fc-link-a');
         if(x.meet){ la.href=x.meet; la.textContent=x.meet.replace(/^https:\/\//,''); document.getElementById('fc-link-l').textContent='Your '+x.day+' class link'; lk.hidden=false; } else lk.hidden=true;
-        var wn=String(window.MAVEN_WA||'').replace(/\D/g,''), mg=document.getElementById('fc-msg'); if(wn){ document.getElementById('fc-msg-a').href='https://wa.me/'+wn; mg.hidden=false; } else mg.hidden=true;
+        var wn=String(window.MAVEN_WA||'').replace(/\D/g,''), mg=document.getElementById('fc-msg'); if(wn){ document.getElementById('fc-msg-a').href='https://wa.me/'+wn+'?text='+encodeURIComponent("Hi Aleem, my name is ______. I'd like to join the Build It With AI free class on Saturday 19 / Sunday 20 December (delete one). Please add me to the group."); mg.hidden=false; } else mg.hidden=true;
         formStep.hidden=true; doneStep.hidden=false; document.getElementById('fc-done-t').focus(); f.reset(); if(live.length===1) days.querySelector('input').checked=true;
       })
       .catch(function(j){
