@@ -349,6 +349,56 @@ footer a{color:#F6EFE3}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}.tools .track{animation:none}.wm-maven,.ask{transition:none}}
 
 /* mobile sticky pay */
+/* free class sign-up */
+button.btn{cursor:pointer}
+.btn[hidden]{display:none}
+.free-alt{width:100%;margin-top:14px}
+.price .btn.free-alt{margin-top:14px;font-size:18px;padding:15px}
+.fc{width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 40px);margin:auto;padding:30px;border:var(--bw) solid var(--ink);border-radius:26px;background:#fff;color:var(--ink);box-shadow:10px 10px 0 #04100B;overflow:auto;overscroll-behavior:contain}
+.fc::backdrop{background:rgba(8,20,15,.82);backdrop-filter:blur(6px)}
+.fc[open]{animation:fc-in .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes fc-in{from{opacity:0;transform:scale(.94) rotate(-1.5deg)}}
+.fc-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:var(--bw) solid var(--ink);background:var(--ground);font-size:24px;line-height:1;cursor:pointer;box-shadow:var(--sh-sm);color:var(--ink)}
+.fc-x:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.fc-grip{display:none}
+.fc h3{font-size:32px;letter-spacing:-.035em;margin:10px 56px 0 0}
+.fc .fc-lead{color:var(--ink-2);margin-top:10px;font-size:16px}
+.fc form{display:grid;gap:18px;margin-top:22px}
+.fc label.fl,.fc legend{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.fc input[type=text],.fc input[type=tel]{width:100%;font:inherit;font-size:17px;color:var(--ink);padding:14px 16px;border:var(--bw) solid var(--ink);border-radius:14px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.fc input[type=text]:focus,.fc input[type=tel]:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 3px rgba(247,107,21,.22)}
+.fc input[aria-invalid=true]{border-color:#E11D48;background:#FFF5F5}
+.fc input[aria-invalid=true]:focus{border-color:#E11D48;box-shadow:0 0 0 3px rgba(225,29,72,.18)}
+.fc .err{color:#BE123C;font-size:14px;font-weight:600;margin-top:6px}
+.fc .hint{color:var(--muted);font-size:14px;margin-top:6px}
+.fc fieldset{border:0}
+.fc-days{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fc-day{position:relative;display:block;cursor:pointer}
+.fc-day input{position:absolute;opacity:0;width:1px;height:1px}
+.fc-day span{display:block;padding:14px 16px;border:var(--bw) solid var(--ink);border-radius:16px;background:#fff;transition:background .15s,box-shadow .15s,transform .15s}
+.fc-day b{display:block;font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:-.02em}
+.fc-day small{display:block;font-size:14px;color:var(--ink-2);margin-top:2px}
+.fc-day input:checked+span{background:var(--peach);box-shadow:var(--sh-sm);transform:translate(-1px,-1px)}
+.fc-day input:focus-visible+span{outline:3px solid var(--terra);outline-offset:3px}
+.fc-days.bad .fc-day span{border-color:#E11D48}
+.fc .btn[type=submit]{width:100%;font-size:19px;padding:17px;cursor:pointer}
+.fc .btn[disabled]{opacity:.6;cursor:progress}
+.fc .fine{font-size:14px;color:var(--muted);text-align:center;margin-top:-4px}
+.fc .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fc-done{text-align:center;padding:8px 0 4px}
+.fc-done .ok{width:64px;height:64px;margin:6px auto 0;border-radius:50%;background:var(--green);color:#fff;border:var(--bw) solid var(--ink);box-shadow:var(--sh-sm);display:grid;place-items:center;font-size:28px;font-weight:700}
+.fc-done h3{margin:18px 0 0}
+.fc-done p{color:var(--ink-2);margin-top:10px}
+.fc-done .btn{margin-top:24px;cursor:pointer}
+@media (max-width:680px){
+  .fc{width:100%;max-width:none;max-height:92vh;margin:auto 0 0;padding:14px 20px 24px;border-radius:24px 24px 0 0;border-bottom:0;box-shadow:0 -4px 0 #04100B}
+  .fc[open]{animation:fc-up .35s cubic-bezier(.2,.8,.3,1)}
+  @keyframes fc-up{from{transform:translateY(40px);opacity:0}}
+  .fc-grip{display:block;width:44px;height:5px;border-radius:99px;background:rgba(28,32,36,.25);margin:0 auto 14px}
+  .fc-x{top:22px;right:16px}
+  .fc h3{font-size:27px}
+  .fc-days{grid-template-columns:1fr}
+}
 .mpay{display:none}
 @media (max-width:700px){.mpay{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}.mpay .btn{width:100%}body{padding-bottom:84px}}
 </style>
@@ -379,7 +429,7 @@ footer a{color:#F6EFE3}
       <p class="sub">Stop watching AI demos. In 8 weeks (6 weeks of training, 2 weeks of mentorship) you learn to build with AI, with a designer's eye, and become the person people come to: for online stores, brand designs that aren't AI slop, and running a business from idea to market. No coding. No design tools.</p>
       <div class="ctas">
         <a class="btn" href="https://paystack.shop/pay/mab-cohort-2" data-pay target="_blank" rel="noopener">Reserve my seat · <span data-price-now>₦50,000</span></a>
-        <a class="btn ghost" href="#curriculum">See the curriculum</a>
+        <button type="button" class="btn ghost" data-free>Join the free class</button>
       </div>
       <p class="note" data-founding-note>Founding price until 3 January · ₦70,000 from 4 January · one payment</p>
       <div class="facts">
@@ -568,6 +618,7 @@ footer a{color:#F6EFE3}
           <li style="color:var(--muted)">Recommended: a Claude Pro or Gemini Pro account (paid separately)</li>
         </ul>
         <a class="btn" href="https://paystack.shop/pay/mab-cohort-2" data-pay target="_blank" rel="noopener">Reserve my seat · <span data-price-now>₦50,000</span></a>
+        <button type="button" class="btn ghost free-alt" data-free>Not sure yet? Join a free class</button>
         <p class="small">Secure payment by Paystack. Cohort 2 starts 9 January 2027.</p>
       </div>
       <div class="qrbox">
@@ -627,6 +678,43 @@ footer a{color:#F6EFE3}
   <div class="mc-b" id="mc-b"></div>
   <div class="mc-qs" id="mc-qs"></div>
 </div>
+<dialog class="fc" id="fc" aria-labelledby="fc-t">
+  <div class="fc-grip" aria-hidden="true"></div>
+  <button type="button" class="fc-x" data-fc-close aria-label="Close">×</button>
+  <div data-fc-step="form">
+    <span class="eyebrow">Free live class · 1 hour</span>
+    <h3 id="fc-t">Join a free class</h3>
+    <p class="fc-lead">Watch a real product get built live with AI, then see what the 8 weeks cover. <span data-fc-when>5 to 6 PM, Lagos time, on Google Meet.</span></p>
+    <form id="fc-form" novalidate>
+      <div>
+        <label class="fl" for="fc-name">Your name</label>
+        <input type="text" id="fc-name" name="name" autocomplete="name" maxlength="80" aria-describedby="fc-name-e">
+        <p class="err" id="fc-name-e" hidden></p>
+      </div>
+      <div>
+        <label class="fl" for="fc-wa">WhatsApp number</label>
+        <input type="tel" id="fc-wa" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="0803 123 4567" aria-describedby="fc-wa-h fc-wa-e">
+        <p class="hint" id="fc-wa-h">We send the class link here.</p>
+        <p class="err" id="fc-wa-e" hidden></p>
+      </div>
+      <fieldset aria-describedby="fc-day-e">
+        <legend>Which day?</legend>
+        <div class="fc-days" id="fc-days"></div>
+        <p class="err" id="fc-day-e" hidden></p>
+      </fieldset>
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="btn">Save my spot</button>
+      <p class="err" id="fc-form-e" role="alert" hidden></p>
+      <p class="fine">Free. No payment, no card.</p>
+    </form>
+  </div>
+  <div class="fc-done" data-fc-step="done" hidden>
+    <div class="ok" aria-hidden="true">✓</div>
+    <h3 id="fc-done-t" tabindex="-1">You're in</h3>
+    <p id="fc-done-p"></p>
+    <button type="button" class="btn ghost" data-fc-close>Done</button>
+  </div>
+</dialog>
 <div class="mpay"><a class="btn" href="https://paystack.shop/pay/mab-cohort-2" data-pay target="_blank" rel="noopener">Reserve my seat · <span data-price-now>₦50,000</span></a></div>
 
 <script>
@@ -659,6 +747,53 @@ footer a{color:#F6EFE3}
     box.classList.add('open'); t=setTimeout(lock,SECS*1000);
   });
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting && box.classList.contains('open')) lock(); }); }).observe(box); }
+})();
+
+// Free class: sign-up dialog, saved by /api/free-class
+(function(){
+  var cfg=window.MAVEN_FREE_CLASS, dlg=document.getElementById('fc'), opens=document.querySelectorAll('[data-free]');
+  var live=cfg&&cfg.sessions?cfg.sessions.filter(function(x){return Date.now()<Date.parse(x.ends)}):[];
+  if(!dlg||!live.length||typeof dlg.showModal!=='function'){ opens.forEach(function(b){b.hidden=true}); return; }
+  var f=document.getElementById('fc-form'), days=document.getElementById('fc-days'), name=f.elements.name, wa=f.elements.whatsapp;
+  var btn=f.querySelector('[type=submit]'), formStep=dlg.querySelector('[data-fc-step=form]'), doneStep=dlg.querySelector('[data-fc-step=done]'), opener=null;
+  dlg.querySelector('[data-fc-when]').textContent=cfg.time+', on '+cfg.where+'.';
+  days.innerHTML=live.map(function(x,i){return '<label class="fc-day"><input type="radio" name="session" value="'+x.id+'"'+(live.length===1?' checked':'')+'><span><b>'+x.day+'</b><small>'+x.date+' · '+cfg.time.replace(', Lagos time','')+'</small></span></label>'}).join('');
+  function digits(v){return String(v||'').replace(/\D/g,'')}
+  function okPhone(v){var d=digits(v),raw=String(v||'').trim();return /^0[789][01]\d{8}$/.test(d)||/^[789][01]\d{8}$/.test(d)||/^234[789][01]\d{8}$/.test(d)||(raw.charAt(0)==='+'&&d.length>=8&&d.length<=15)}
+  function err(id,msg,input){var e=document.getElementById(id); e.textContent=msg||''; e.hidden=!msg; if(input) input.setAttribute('aria-invalid',msg?'true':'false');}
+  function track(ev,sess){ try{ if(window.fbq) fbq('track','Lead',{content_name:'Free class',content_category:'free_class'}); }catch(e){} try{ if(window.gtag) gtag('event','generate_lead',{lead_source:'free_class',session:sess}); }catch(e){} }
+  function open(e){ opener=e.currentTarget; formStep.hidden=false; doneStep.hidden=true; err('fc-form-e'); dlg.showModal(); setTimeout(function(){name.focus()},30); }
+  opens.forEach(function(b){ b.addEventListener('click',open); });
+  dlg.addEventListener('click',function(e){ var r=dlg.getBoundingClientRect(), out=e.target===dlg&&e.clientX&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom); if(e.target.closest('[data-fc-close]')||out) dlg.close(); });
+  dlg.addEventListener('close',function(){ if(opener) opener.focus(); });
+  name.addEventListener('input',function(){ if(name.getAttribute('aria-invalid')==='true') err('fc-name-e','',name); });
+  wa.addEventListener('input',function(){ if(wa.getAttribute('aria-invalid')==='true') err('fc-wa-e','',wa); });
+  days.addEventListener('change',function(){ days.classList.remove('bad'); err('fc-day-e'); });
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err('fc-form-e');
+    var n=name.value.trim(), s=(f.querySelector('input[name=session]:checked')||{}).value, first=null;
+    if(n.length<2){ err('fc-name-e','Add your name so we know who is coming.',name); first=first||name; } else err('fc-name-e','',name);
+    if(!okPhone(wa.value)){ err('fc-wa-e','Enter a WhatsApp number like 0803 123 4567.',wa); first=first||wa; } else err('fc-wa-e','',wa);
+    if(!s){ days.classList.add('bad'); err('fc-day-e','Pick the day that suits you.'); first=first||days.querySelector('input'); }
+    if(first){ first.focus(); return; }
+    btn.disabled=true; btn.textContent='Saving…';
+    fetch('/api/free-class',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,whatsapp:wa.value,session:s,website:f.elements.website.value,source:(new URLSearchParams(location.search).get('utm_source')||'site')})})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){ if(!r.ok) throw j; return j; })})
+      .then(function(){
+        var x=live.filter(function(y){return y.id===s})[0];
+        track('lead',s);
+        document.getElementById('fc-done-t').textContent="You're in, "+n.split(' ')[0]+'.';
+        document.getElementById('fc-done-p').textContent=x.day+' '+x.date+', '+cfg.time+', on '+cfg.where+'. We\'ll send the link to your WhatsApp before the class.';
+        formStep.hidden=true; doneStep.hidden=false; document.getElementById('fc-done-t').focus(); f.reset(); if(live.length===1) days.querySelector('input').checked=true;
+      })
+      .catch(function(j){
+        var c=j&&j.error;
+        if(c==='whatsapp'){ err('fc-wa-e','Enter a WhatsApp number like 0803 123 4567.',wa); wa.focus(); }
+        else if(c==='session_over') err('fc-form-e','That class has already happened. Pick another day.');
+        else err('fc-form-e',"That didn't go through. Check your connection and try again.");
+      })
+      .then(function(){ btn.disabled=false; btn.textContent='Save my spot'; });
+  });
 })();
 
 // Motion: sticker drop on scroll, tools marquee, progress line with section pill, water-fill ending

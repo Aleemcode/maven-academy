@@ -31,6 +31,17 @@ window.MAVEN_COHORT = {
   payUrlFull: ""        // optional: ₦70,000 page from 4 January (falls back to payUrl)
 };
 
+// Free live taster class. The "Join the free class" buttons on the landing page show until the last session ends.
+// Sign-ups are saved by /api/free-class and listed in the Facilitator page (/app/admin → Free class).
+window.MAVEN_FREE_CLASS = {
+  time: "5 to 6 PM, Lagos time",
+  where: "Google Meet",
+  sessions: [
+    { id: "sat-19-dec", day: "Saturday", date: "19 December", starts: "2026-12-19T17:00:00+01:00", ends: "2026-12-19T18:00:00+01:00" },
+    { id: "sun-20-dec", day: "Sunday", date: "20 December", starts: "2026-12-20T17:00:00+01:00", ends: "2026-12-20T18:00:00+01:00" }
+  ]
+};
+
 // Firebase web app settings for the student app (/app). These are public by design; access is controlled on the server.
 // Firebase console → Project settings → General → Your apps → Web app → SDK setup and configuration → Config.
 window.MAVEN_FIREBASE = {

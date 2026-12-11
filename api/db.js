@@ -42,6 +42,9 @@ const T = {
     update: me => me.fac,
     cols: { featured: "b" }
   },
+  free_class_signups: {
+    read: me => me.fac
+  },
   taste_cards: {
     read: me => me.student,
     hide: () => ["edit_key"],

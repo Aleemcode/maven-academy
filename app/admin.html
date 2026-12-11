@@ -90,6 +90,7 @@ td .sub{display:block;color:var(--muted);font-size:13px;word-break:break-all}
     <button type="button" role="tab" data-tab="sessions" aria-selected="false">Sessions</button>
     <button type="button" role="tab" data-tab="feedback" aria-selected="false">Feedback</button>
     <button type="button" role="tab" data-tab="review" aria-selected="false">Cohort review</button>
+    <button type="button" role="tab" data-tab="freeclass" aria-selected="false">Free class</button>
     <button type="button" role="tab" data-tab="add" aria-selected="false">Add a student</button>
   </div>
 
@@ -101,6 +102,7 @@ td .sub{display:block;color:var(--muted);font-size:13px;word-break:break-all}
   <section data-panel="sessions" hidden><div class="sess" id="sess"></div></section>
   <section data-panel="feedback" hidden><div class="fbs" id="fbs"></div></section>
   <section data-panel="review" hidden><div class="rv" id="rv"><p class="empty">Loading…</p></div></section>
+  <section data-panel="freeclass" hidden><div class="rv" id="fcl"><p class="empty">Loading…</p></div></section>
   <section data-panel="add" hidden>
     <form class="card addf" id="addF" novalidate>
       <h2 class="sec">Add someone who paid another way</h2>
@@ -321,6 +323,30 @@ td .sub{display:block;color:var(--muted);font-size:13px;word-break:break-all}
     const r = review.find(x => x.id === b.dataset.feature); if (r) r.featured = b.dataset.on === "1"; renderReview();
   });
   loadReview();
+
+  // free class: sign-ups from the landing page ("Join the free class")
+  const FC = (window.MAVEN_FREE_CLASS && window.MAVEN_FREE_CLASS.sessions) || [];
+  let fcl = [];
+  const waShow = n => n && n.startsWith("234") && n.length === 13 ? "0" + n.slice(3, 6) + " " + n.slice(6, 9) + " " + n.slice(9) : "+" + n;
+  async function loadFree() {
+    const { data } = await sb.from("free_class_signups").select("*").order("created_at", { ascending: true });
+    fcl = data || []; renderFree();
+  }
+  function renderFree() {
+    const groups = FC.map(x => ({ x, rows: fcl.filter(r => r.session === x.id) }));
+    const other = fcl.filter(r => !FC.some(x => x.id === r.session));
+    document.getElementById("fcl").innerHTML = `<div class="rv-stats"><div class="card stat"><b>${fcl.length}</b>signed up</div>${groups.map(g => `<div class="card stat"><b>${g.rows.length}</b>${esc(g.x.day)} ${esc(g.x.date)}</div>`).join("")}</div>
+      ${groups.concat(other.length ? [{ x: { id: "other", day: "Other", date: "days" }, rows: other }] : []).map(g => `<article class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+        <div class="rv-head"><h3 class="sec" style="font-size:18px;margin:0">${esc(g.x.day)} ${esc(g.x.date)} · ${g.rows.length}</h3>${g.rows.length ? `<button class="btn sm" type="button" data-fc-copy="${esc(g.x.id)}"><i class="ph ph-copy"></i>Copy numbers</button>` : ""}</div>
+        ${g.rows.length ? g.rows.map(r => `<div class="rv-item" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><b>${esc(r.name)}</b><span class="sub"> · ${esc(waShow(r.whatsapp))}</span>${r.created_at ? `<span class="sub"> · ${esc(day(r.created_at))}</span>` : ""}</div><a class="btn sm" href="https://wa.me/${esc(r.whatsapp)}" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo"></i>WhatsApp</a></div>`).join("") : `<p class="empty">No sign-ups for this day yet.</p>`}
+      </article>`).join("")}`;
+  }
+  document.getElementById("fcl").addEventListener("click", async e => {
+    const b = e.target.closest("[data-fc-copy]"); if (!b) return;
+    const list = fcl.filter(r => b.dataset.fcCopy === "other" ? !FC.some(x => x.id === r.session) : r.session === b.dataset.fcCopy).map(r => "+" + r.whatsapp).join("\n");
+    try { await navigator.clipboard.writeText(list); toast("Numbers copied"); } catch (err) { toast(list); }
+  });
+  loadFree();
 })();
 </script>
 </body>
