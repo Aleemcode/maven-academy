@@ -11,6 +11,10 @@ window.MAVEN_SEATS_SHOW_FROM = 9999; // hidden for Cohort 2: the counter still r
 // section so every new cohort is sold through the website. Change it here once per cohort if the page moves.
 window.MAVEN_REGISTER_URL = "/#price";
 
+// Meta Pixel (Events Manager → Maven Builder Academy dataset). Digits only. While this is empty, no Pixel loads.
+// /assets/meta-pixel.js reads it and sends PageView, InitiateCheckout (Paystack button clicks) and Purchase (/welcome).
+window.MAVEN_META_PIXEL = "1145251538349272";
+
 // Cohort 2 price and payment links. Change the Paystack links here and every button on the site follows.
 // Before foundingUntil the founding price shows; from that date the full price shows automatically (Lagos time).
 window.MAVEN_COHORT = {
