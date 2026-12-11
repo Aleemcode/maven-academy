@@ -38,8 +38,8 @@ window.MAVEN_FREE_CLASS = {
   group: "",   // WhatsApp group invite link for a "Join the class WhatsApp group" button on the sign-up confirmation. Empty hides the button (people message Aleem instead).
   where: "Google Meet",
   sessions: [
-    { id: "sat-19-dec", day: "Saturday", date: "19 December", starts: "2026-12-19T17:00:00+01:00", ends: "2026-12-19T18:00:00+01:00", meet: "https://meet.google.com/kxn-nooh-moo" },
-    { id: "sun-20-dec", day: "Sunday", date: "20 December", starts: "2026-12-20T17:00:00+01:00", ends: "2026-12-20T18:00:00+01:00", meet: "https://meet.google.com/ckx-uwyv-vja" }
+    { id: "sat-19-dec", day: "Saturday", date: "19 December", starts: "2026-12-19T17:00:00+01:00", ends: "2026-12-19T18:00:00+01:00" },
+    { id: "sun-20-dec", day: "Sunday", date: "20 December", starts: "2026-12-20T17:00:00+01:00", ends: "2026-12-20T18:00:00+01:00" }
   ]
 };
 

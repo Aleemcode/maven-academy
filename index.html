@@ -794,7 +794,7 @@ button.btn{cursor:pointer}
         var x=live.filter(function(y){return y.id===s})[0];
         track('lead',s);
         document.getElementById('fc-done-t').textContent="You're in, "+n.split(' ')[0]+'.';
-        document.getElementById('fc-done-p').textContent=x.day+' '+x.date+', '+cfg.time+', on '+cfg.where+'. '+(x.meet?'Save this link to join. We\'ll also send it to your WhatsApp before the class.':'We\'ll send the link to your WhatsApp before the class.');
+        document.getElementById('fc-done-p').textContent=x.day+' '+x.date+', '+cfg.time+', on '+cfg.where+'. '+(x.meet?'Save this link to join. We\'ll also send it to your WhatsApp before the class.':'Message Aleem on WhatsApp below to get your class link.');
         var lk=document.getElementById('fc-link'), la=document.getElementById('fc-link-a');
         if(x.meet){ la.href=x.meet; la.textContent=x.meet.replace(/^https:\/\//,''); document.getElementById('fc-link-l').textContent='Your '+x.day+' class link'; lk.hidden=false; } else lk.hidden=true;
         var gb=document.getElementById('fc-grp'); if(/^https:\/\/chat\.whatsapp\.com\//.test(cfg.group||'')){ gb.href=cfg.group; gb.hidden=false; } else gb.hidden=true;
