@@ -457,12 +457,12 @@ button.btn{cursor:pointer}
   <canvas class="hfield" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <span class="chip"><i></i>Cohort 2 · starts 9 January 2027</span>
-      <h1>Build real products<br><span>with AI.</span></h1>
-      <p class="sub">Stop watching AI demos. In 8 weeks (6 weeks of training, 2 weeks of mentorship) you learn to build with AI, with a designer's eye, and become the person people come to: for online stores, brand designs that aren't AI slop, and running a business from idea to market. No coding. No design tools.</p>
+      <span class="chip" data-after-free="Cohort 2 · starts 9 January 2027"><i></i>Free live class · Sat 19 or Sun 20 Dec</span>
+      <h1>Build a career with AI,<br><span>not just projects.</span></h1>
+      <p class="sub" data-after-free="Learn to use AI to build, design and grow into any role you want. Cohort 2 runs 8 weeks: 6 weeks of training, 2 weeks of mentorship. No coding or design tools needed.">Learn to use AI to build, design and grow into any role you want. See how it works in a free live class this weekend. No coding or design tools needed.</p>
       <div class="ctas">
-        <a class="btn" href="https://paystack.shop/pay/mab-cohort-2" data-pay target="_blank" rel="noopener">Reserve my seat · <span data-price-now>₦50,000</span></a>
-        <button type="button" class="btn ghost" data-free>Join the free class</button>
+        <button type="button" class="btn" data-free>Join the free class</button>
+        <a class="btn ghost" href="https://paystack.shop/pay/mab-cohort-2" data-pay data-after-primary target="_blank" rel="noopener">Reserve my seat · <span data-price-now>₦50,000</span></a>
       </div>
       <p class="note" data-founding-note>Founding price until 3 January · ₦70,000 from 4 January · one payment</p>
       <div class="facts">
@@ -789,7 +789,7 @@ button.btn{cursor:pointer}
 (function(){
   var cfg=window.MAVEN_FREE_CLASS, dlg=document.getElementById('fc'), opens=document.querySelectorAll('[data-free]');
   var live=cfg&&cfg.sessions?cfg.sessions.filter(function(x){return Date.now()<Date.parse(x.ends)}):[];
-  if(!dlg||!live.length||typeof dlg.showModal!=='function'){ opens.forEach(function(b){b.hidden=true}); return; }
+  if(!dlg||!live.length||typeof dlg.showModal!=='function'){ opens.forEach(function(b){b.hidden=true}); document.querySelectorAll('[data-after-free]').forEach(function(el){var i=el.querySelector('i'); el.textContent=el.getAttribute('data-after-free'); if(i) el.insertBefore(i,el.firstChild);}); document.querySelectorAll('[data-after-primary]').forEach(function(el){el.classList.remove('ghost')}); return; }
   var f=document.getElementById('fc-form'), days=document.getElementById('fc-days'), name=f.elements.name, wa=f.elements.whatsapp;
   var btn=f.querySelector('[type=submit]'), formStep=dlg.querySelector('[data-fc-step=form]'), doneStep=dlg.querySelector('[data-fc-step=done]'), opener=null;
   dlg.querySelector('[data-fc-when]').textContent=cfg.time+', on '+cfg.where+'.';
