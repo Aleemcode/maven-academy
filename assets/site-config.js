@@ -31,6 +31,14 @@ window.MAVEN_COHORT = {
   payUrlFull: ""        // optional: ₦70,000 page from 4 January (falls back to payUrl)
 };
 
+// Computer basics class (/computer-basics): the short recorded class people take before Builders Academy.
+// Set payUrl to its Paystack page and every "Join the class" button opens it. While payUrl is empty,
+// the buttons open WhatsApp with a message to Aleem (uses MAVEN_WA above).
+window.MAVEN_BASICS = {
+  price: 10000,
+  payUrl: ""
+};
+
 // Free live taster class. The "Join the free class" buttons on the landing page show until the last session ends.
 // Sign-ups are saved by /api/free-class and listed in the Facilitator page (/app/admin → Free class).
 window.MAVEN_FREE_CLASS = {
