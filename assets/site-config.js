@@ -12,14 +12,14 @@ window.MAVEN_SEATS_SHOW_FROM = 9999; // hidden for Cohort 2: the counter still r
 window.MAVEN_REGISTER_URL = "/#price";
 
 // Meta Pixel (Events Manager → Maven Builder Academy dataset). Digits only. While this is empty, no Pixel loads.
-// /assets/meta-pixel.js reads it and sends PageView, InitiateCheckout (Paystack button clicks) and Purchase (/welcome).
+// /assets/meta-pixel.js reads it and sends PageView, InitiateCheckout (register button clicks) and Purchase (/welcome).
 window.MAVEN_META_PIXEL = "1145251538349272";
 
 // Google Analytics 4 (analytics.google.com → maven-academy property → web stream "maven-web"). While this is empty, no tag loads.
-// /assets/analytics.js reads it and sends page_view, begin_checkout (Paystack button clicks) and purchase (/welcome).
+// /assets/analytics.js reads it and sends page_view, begin_checkout (register button clicks) and purchase (/welcome).
 window.MAVEN_GA_ID = "G-XHR6H5Z4J4";
 
-// Cohort 2 price and payment links. Change the Paystack links here and every button on the site follows.
+// Cohort 2 price and register links. Change the links here and every button on the site follows.
 // Before foundingUntil the founding price shows; from that date the full price shows automatically (Lagos time).
 window.MAVEN_COHORT = {
   name: "Cohort 2",
@@ -27,7 +27,7 @@ window.MAVEN_COHORT = {
   foundingUntil: "2027-01-04",          // founding price ends at the start of 4 January
   foundingPrice: 50000,
   price: 70000,
-  payUrl: "https://paystack.shop/pay/mab-cohort-2",                // ₦50,000 founding page (Cohort 2)
+  payUrl: "https://wa.me/2347031117241?text=Hello%20Aleem%2C%20I%20want%20to%20register%20for%20Maven%20Cohort%202.", // registration goes to WhatsApp (was https://paystack.shop/pay/mab-cohort-2)
   payUrlFull: ""        // optional: ₦70,000 page from 4 January (falls back to payUrl)
 };
 

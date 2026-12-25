@@ -3,7 +3,7 @@
 //
 // Events sent (the same moments the Meta Pixel tracks in /assets/meta-pixel.js):
 //   page_view       every page that includes this file (sent by gtag's config)
-//   begin_checkout  a click on any Paystack "Reserve my seat" / "Join" link (any link to paystack.*)
+//   begin_checkout  a click on any "Reserve my seat" / "Join" link (data-pay, or any link to paystack.*)
 //   purchase        /welcome, when Paystack sends the buyer back with a payment reference (once per reference)
 (function () {
   var id = String(window.MAVEN_GA_ID || "").trim();
@@ -30,10 +30,10 @@
     return { item_id: "mab-" + String(c.name || "cohort").toLowerCase().replace(/\s+/g, "-"), item_name: "Maven Builder Academy " + (c.name || ""), item_category: "Course", price: seatPrice(), quantity: 1 };
   }
 
-  // Reserve / Join buttons: one listener catches every Paystack link, including ones added later (e.g. the Ask Maven chat).
+  // Reserve / Join buttons: one listener catches every register link, including ones added later (e.g. the Ask Maven chat).
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-    if (!a || !/(^|\.)paystack\./i.test(a.hostname || "")) return;
+    if (!a || !(a.hasAttribute("data-pay") || /(^|\.)paystack\./i.test(a.hostname || ""))) return;
     gtag("event", "begin_checkout", { currency: "NGN", value: seatPrice(), items: [item()], transport_type: "beacon" });
   }, true);
 
