@@ -99,6 +99,9 @@ h2{font-size:clamp(34px,4.6vw,56px);margin-top:12px}
 .hero .chip i{width:9px;height:9px;border-radius:50%;background:var(--terra);border:2px solid var(--ink)}
 .hero h1{font-size:clamp(46px,6.4vw,86px);line-height:.94;letter-spacing:-.045em;margin-top:22px}
 .hero h1 span{display:inline-block;background:var(--terra);color:#fff;padding:0 16px 6px;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 #04100B;transform:rotate(-1.5deg);margin-top:8px}
+/* size the headline to its column too, so the orange line never splits on any screen */
+.hero .wrap>div:first-child{container-type:inline-size}
+.hero h1{font-size:min(clamp(46px,6.4vw,86px),calc((100cqi - 48px)/7.2))}
 .hero p.sub{font-size:20px;color:#CFDCD4;margin-top:24px;max-width:560px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .hero .btn{box-shadow:5px 5px 0 #04100B}
@@ -458,8 +461,8 @@ button.btn{cursor:pointer}
   <div class="wrap">
     <div>
       <span class="chip" data-after-free="Cohort 2 · starts 9 January 2027"><i></i>Free live class · Sat 19 or Sun 20 Dec</span>
-      <h1>Build a career with AI,<br><span>not just projects.</span></h1>
-      <p class="sub" data-after-free="Learn to use AI to build, design and grow into any role you want. Cohort 2 runs 8 weeks: 6 weeks of training, 2 weeks of mentorship. No coding or design tools needed.">Learn to use AI to build, design and grow into any role you want. See how it works in a free live class this weekend. No coding or design tools needed.</p>
+      <h1>Build your own<br> idea with AI<br><span>and put it online.</span></h1>
+      <p class="sub" data-after-free="8 weeks, with 6 of training and 2 of mentorship. You finish with your project at a real link you can share.">8 weeks, with 6 of training and 2 of mentorship. You finish with your project at a real link you can share.</p>
       <div class="ctas">
         <button type="button" class="btn" data-free>Join the free class</button>
         <a class="btn ghost" href="https://wa.me/2347031117241?text=Hello%20Aleem%2C%20I%20want%20to%20register%20for%20Maven%20Cohort%202." data-pay data-after-primary target="_blank" rel="noopener">Reserve my seat · <span data-price-now>₦50,000</span></a>
